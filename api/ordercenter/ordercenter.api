@@ -1,0 +1,56 @@
+syntax = "v1"
+
+//创建订单请求结构体
+type CreateOrderReq {
+	UserId    int64 `json:"userId"`
+	ProductId int64 `json:"productId"`
+	Quantity  int   `json:"quantity"`
+}
+
+//订单信息结构体
+type OrderInfo {
+	Id        int64  `json:"id"`
+	UserId    int64  `json:"userId"`
+	ProductId int64  `json:"productId"`
+	Quantity  int    `json:"quantity"`
+	Status    string `json:"status"`
+	CreatedAt string `json:"createdAt"`
+}
+
+//创建订单返回结构体
+type CreateOrderResp {
+	Id    int64     `json:"id"`
+	Order OrderInfo `json:"order"`
+}
+
+//查询订单请求结构体
+type GetOrderReq {
+	Id int64 `path:"id"`
+}
+
+//查询订单返回结构体
+type GetOrderResp {
+	Order OrderInfo `json:"order"`
+}
+
+//自定义方法的返回体
+type OrderCountStatResp {
+	UserId int64  `json:"userId"`
+	Status string `json:"status"`
+	Total  int64  `json:"total"`
+}
+
+//订单服务 定义路由分组，及其handler，api接口，order-api这个名字只是配置内有效
+service ordercenter-api {
+	//按gozero规定，一个rest接口比哦嘘对应一个handler，service代表路由组
+	@handler CreateOrderHandler
+	post /orders/create (CreateOrderReq) returns (CreateOrderResp)
+
+	@handler QueryOrderHandler
+	get /orders/:id (GetOrderReq) returns (GetOrderResp)
+
+	//自定义方法
+	@handler OrderCountStatHandler
+	get /orders/count-stat returns ([]OrderCountStatResp)
+}
+

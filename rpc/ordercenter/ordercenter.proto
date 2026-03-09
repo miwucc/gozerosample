@@ -1,0 +1,80 @@
+syntax = "proto3";
+
+
+//package orderquery 是 Protocol Buffer 的包名，用于定义消息和服务的命名空间，避免命名冲突。代码组织：影响生成的 Go 结构体、接口等的命名空间
+//option go_package="./ordercenter" 是生成 Go 代码时的包名，指定编译后 Go 文件所在的包路径。
+//简单说：前者是 proto 文件内部的命名空间，后者是生成 Go 代码时的包路径。
+
+package ordercenter;
+option go_package="./ordercenter";
+
+message Request {
+  string ping = 1;
+}
+
+message Response {
+  string pong = 1;
+}
+
+message GetOrderReq {
+  int64 id = 1;
+}
+
+message OrderInfo {
+  int64 id = 1;
+  int64 userId = 2;
+  int64 productId = 3;
+  int32 quantity = 4;
+  string status = 5;
+  string createdAt = 6;
+}
+
+message GetOrderResp {
+  OrderInfo order = 1;
+}
+
+// 定义结构体
+message SayHelloReq {}
+
+message SayHelloResp {}
+
+message SendMessageReq{
+  string message = 1;
+}
+message SendMessageResp{
+  int32 status = 1;
+}
+
+message GetMessageReq{
+  int32 id = 1;
+}
+message GetMessageResp{
+  string message = 1;
+}
+
+message GetUserOrdersReq{
+  int64 userId = 1;
+}
+
+message GetUserOrdersResp{
+  repeated OrderInfo orders = 1;
+}
+
+
+// 定义简单rpc接口方法 订单中心服务定义，相当于grpc接口组
+service OrderCenter {
+  // 获取订单信息
+  rpc GetOrder(GetOrderReq) returns (GetOrderResp);
+  // 根据用户ID获取订单列表
+  rpc GetUserOrders(GetUserOrdersReq) returns (GetUserOrdersResp);
+  // 健康检查
+  rpc Ping(Request) returns(Response);
+
+  // 定义客户端流式 rpc stream 是 Protocol Buffers 中用于定义流式 RPC 调用的关键字，表示数据可以以流的形式发送或接收，实现客户端流、服务端流或双向流式通信。
+  rpc SendMessage(stream SendMessageReq) returns (SendMessageResp);
+  // 定义服务端流式 rpc
+  rpc GetMessage(GetMessageReq) returns (stream GetMessageResp);
+  // 定义双向流式 rpc
+  rpc PushMessage(stream SendMessageReq) returns (stream GetMessageResp);
+
+}

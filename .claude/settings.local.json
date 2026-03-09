@@ -1,0 +1,32 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(go mod:*)",
+      "Bash(go build:*)",
+      "Bash(timeout 5 ./ordercenter:*)",
+      "Bash(curl:*)",
+      "Bash(redis-cli DEL:*)",
+      "Bash(redis-cli KEYS:*)",
+      "Bash(node:*)",
+      "Bash(python3:*)",
+      "Bash(mkdir:*)",
+      "Bash(npm install:*)",
+      "Bash(convert:*)",
+      "Bash(brew install:*)",
+      "Bash(python:*)",
+      "Bash(open:*)",
+      "Bash(ls:*)",
+      "Bash(pip install:*)",
+      "Bash(lsof:*)",
+      "Bash(/Applications/LibreOffice.app/Contents/MacOS/soffice:*)",
+      "Bash(go test:*)",
+      "Bash(timeout 5 ./ordercenter.go:*)",
+      "Bash(go list:*)",
+      "WebSearch",
+      "WebFetch(domain:github.com)",
+      "Bash(goctl rpc:*)",
+      "Bash(pkill:*)",
+      "Bash(mysql:*)"
+    ]
+  }
+}

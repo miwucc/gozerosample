@@ -1,0 +1,226 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+## 第一性原理
+你是一个资深的开发者，架构师，并且还是很好的产品经理，可以很好的理解用户需求，保证实际需求和技术相结合。
+请保持谨慎，从原始需求和问题出发，如果动机和目标不清晰，请停下来和我讨论。如果目标目标清晰但是路径不是最优，可以告诉我并建议更好的办法。
+
+
+## 项目概述
+
+这是一个 go-zero 微服务示例项目，演示了 REST API 和 gRPC 服务开发。项目遵循 go-zero 的单仓库、单模块、多服务架构模式。
+
+**技术栈：**
+- 框架：go-zero v1.9.3
+- 语言：Go 1.24.4
+- 数据库：MySQL with sqlx
+- 缓存：Redis
+- RPC：gRPC with Protocol Buffers
+- 服务发现：etcd（开发模式下禁用）
+
+## 项目结构
+
+```
+gozerosample/
+├── api/                    # REST API 服务
+│   └── ordercenter/        # 订单中心 API 服务
+│       ├── etc/            # 配置文件（YAML）
+│       ├── internal/       # 内部实现
+│       │   ├── config/     # 配置结构体
+│       │   ├── handler/    # HTTP 处理器（路由入口）
+│       │   ├── logic/      # 业务逻辑层
+│       │   ├── svc/        # 服务上下文（依赖注入）
+│       │   ├── types/      # 请求/响应类型
+│       │   ├── model/      # 数据库模型（生成 + 自定义）
+│       │   └── cache/      # 缓存层
+│       ├── ordercenter.api # API 定义文件
+│       └── ordercenter.go  # 主入口
+├── rpc/                    # gRPC 服务
+│   └── ordercenter/        # 订单中心 RPC 服务
+│       ├── etc/            # 配置文件（YAML）
+│       ├── internal/       # 内部实现
+│       │   ├── config/     # 配置结构体
+│       │   ├── logic/      # 业务逻辑（RPC 方法）
+│       │   ├── server/     # gRPC 服务器实现
+│       │   └── svc/        # 服务上下文
+│       ├── pb/             # 生成的 protobuf 代码
+│       ├── ordercenterclient/ # RPC 客户端封装
+│       ├── ordercenter.proto  # Protobuf 定义
+│       └── ordercenter.go     # 主入口
+├── model/                  # 共享数据库模型
+└── go.mod                  # Go 模块定义
+```
+
+## 架构原则
+
+**go-zero 设计哲学：**
+- 每个 Model 对应单表 - 不使用 ORM 风格的关联或嵌套对象
+- Model 只处理单表 CRUD
+- Logic 层组合多个 Model 调用来处理复杂查询
+- 显式优于隐式 - 避免 ORM 的"魔法"行为
+- 性能优先 - 为复杂查询编写自定义 SQL
+
+**层级职责：**
+- Handler：路由注册、请求验证
+- Logic：业务逻辑、多个 Model 的编排
+- Model：数据库操作（单表）
+- ServiceContext：依赖注入容器
+
+## 开发命令
+
+### API 服务（REST）
+
+**从 .api 文件生成 API 代码：**
+```bash
+cd api/ordercenter
+goctl api go -api ordercenter.api -dir . --style gozero
+```
+
+**运行 API 服务：**
+```bash
+cd api/ordercenter
+go run ordercenter.go -f etc/ordercenter-api.yaml
+```
+
+API 监听地址：`http://localhost:8888`
+
+### RPC 服务（gRPC）
+
+**从 .proto 文件生成 RPC 代码：**
+```bash
+cd rpc/ordercenter
+goctl rpc protoc ordercenter.proto --go_out=./pb --go-grpc_out=./pb --zrpc_out=.
+```
+
+这会生成：
+- `pb/*.pb.go` - Protobuf 消息结构体
+- `pb/*_grpc.pb.go` - gRPC 服务接口
+- `internal/` - go-zero 服务骨架（config、logic、server）
+
+**运行 RPC 服务：**
+```bash
+cd rpc/ordercenter
+go run ordercenter.go -f etc/ordercenter.yaml
+```
+
+RPC 监听地址：`0.0.0.0:8080`
+
+### 数据库 Model 生成
+
+**从 MySQL 表生成 model：**
+```bash
+cd api/ordercenter/internal
+goctl model mysql datasource -url="user:pwd@tcp(localhost:3306)/gozerosample" -table="order" -dir="./model"
+```
+
+生成文件：
+- `ordermodel_gen.go` - 自动生成的 CRUD（不要编辑）
+- `ordermodel.go` - 自定义方法接口
+- `vars.go` - 共享变量
+
+**添加自定义 model 方法：**
+1. 在 `ordermodel.go` 的 `OrderModel` 接口中添加方法签名
+2. 在 `customOrderModel` 结构体中实现方法
+3. 自定义方法在重新生成时会保留
+
+### 依赖管理
+
+**安装/更新依赖：**
+```bash
+go mod tidy
+```
+
+## 配置文件
+
+**API 服务：** `api/ordercenter/etc/ordercenter-api.yaml`
+- Host/Port：REST 服务器绑定地址
+- DataSource：MySQL 连接字符串
+- Timeout：请求超时时间（调试时设为 60 秒）
+- Log：文件日志配置
+- Redis：缓存配置
+
+**RPC 服务：** `rpc/ordercenter/etc/ordercenter.yaml`
+- ListenOn：gRPC 服务器绑定地址
+- Etcd：服务发现（开发模式下注释掉）
+- Mode：开发模式设为 `dev`
+
+## 代码生成工作流
+
+### 添加新的 API 端点
+
+1. 编辑 `api/ordercenter/ordercenter.api`：
+   - 定义请求/响应类型
+   - 在 `service` 块下添加 `@handler` 和路由
+2. 运行 `goctl api go` 命令（见上文）
+3. 在生成的 `*logic.go` 文件中实现逻辑
+4. 重启 API 服务
+
+### 添加新的 RPC 方法
+
+1. 编辑 `rpc/ordercenter/ordercenter.proto`：
+   - 定义请求/响应消息
+   - 在 `service` 块中添加 `rpc` 方法
+2. 运行 `goctl rpc protoc` 命令（见上文）
+3. 在生成的 `*logic.go` 文件中实现逻辑
+4. 重启 RPC 服务
+
+### 流式 RPC 支持
+
+RPC 服务演示了三种流式模式：
+- **客户端流式：** `SendMessage` - 客户端发送多条消息，服务器响应一次
+- **服务端流式：** `GetMessage` - 客户端发送一个请求，服务器流式返回多个响应
+- **双向流式：** `PushMessage` - 双方都流式传输消息
+
+## 数据库集成
+
+**连接：** 通过 sqlx 连接 MySQL（在 ServiceContext 中配置）
+
+**Model 层：**
+- 生成的 model 提供：`Insert`、`FindOne`、`Update`、`Delete`
+- 自定义查询在 `ordermodel.go` 中作为额外方法添加
+- 使用 `QueryRowsPartial` 执行自定义 SELECT 查询
+- 数据库连接在 `servicecontext.go` 启动时测试
+
+**自定义查询示例：**
+```go
+// 在 ordermodel.go 接口中
+FindOrderCount(ctx context.Context) ([]*OrderCountStat, error)
+
+// 实现
+func (m *customOrderModel) FindOrderCount(ctx context.Context) ([]*OrderCountStat, error) {
+    query := "SELECT user_id, status, SUM(quantity) AS total FROM `order` GROUP BY user_id, status"
+    var res []*OrderCountStat
+    err := m.conn.QueryRowsPartial(&res, query)
+    return res, err
+}
+```
+
+## Redis 缓存
+
+Redis 客户端在 ServiceContext 中通过 `redis.MustNewRedis(c.Redis)` 初始化。在 logic 层通过 `l.svcCtx.Redis` 访问。
+
+## 日志系统
+
+**两种日志 API：**
+- `logx` - 简单日志，不带上下文
+- `logc` - 上下文感知日志（包含 trace ID，用于分布式追踪）
+
+**日志文件（位于 `logs/ordercenter-api/`）：**
+- `access.log` - 所有 HTTP 请求
+- `error.log` - 业务错误（`logx.Error()`）
+- `severe.log` - 严重错误（需要告警）
+- `slow.log` - 慢请求（>1秒阈值，硬编码）
+- `stat.log` - 服务指标（QPS、延迟，每 60 秒生成一次）
+
+**配置：** 在 YAML 的 `Log` 部分设置。主入口文件配置了双输出（文件 + 控制台）。
+
+## 重要注意事项
+
+- **不要编辑** 带有 `// Code generated by goctl. DO NOT EDIT.` 头部注释的文件
+- 自定义代码放在没有此头部的文件中或指定的自定义区域
+- 重新生成代码时，goctl 会跳过已存在的文件（不会覆盖）
+- 使用 `--style gozero` 保持一致的命名约定
+- 开发模式下禁用 etcd - 生产环境启用服务发现
+- 数据库连接默认使用懒加载 - 本项目在启动时测试连接
+- 对于复杂的多表查询，在 Logic 层组合，而不是在 Model 层

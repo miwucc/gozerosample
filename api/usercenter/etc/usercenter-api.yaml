@@ -1,0 +1,57 @@
+Name: usercenter-api
+Host: 0.0.0.0
+Port: 8889
+
+# 在go-zero默认的RestConf中没有etcd配置，只有rpc才需要连etcd，api接口不用被发现，所以这里配置了也没用
+#Etcd:
+#  Hosts:
+#    - 127.0.0.1:2379
+#  Key: usercenter.api
+
+# OrderCenter RPC 配置
+OrderCenterRpc:
+# 配置直连访问地址，静态地址直连一般是开发的时候用
+#  Endpoints:
+#    - 127.0.0.1:8080
+  # 修改后，配置ETCD获取访问地址
+  Etcd:
+    Hosts:
+      - 127.0.0.1:2379
+    Key: ordercenter.rpc
+    Timeout: 2000           # 单次请求超时（毫秒） 远程调用不会重试，grpc没有重试一说
+    KeepaliveTime: 20000    # TCP keepalive ping 间隔（毫秒）
+#    gRPC 客户端将使用底层实现的默认 keepalive 策略（通常由 gRPC 库决定，例如不主动发送 keepalive 探测）。
+#  可能导致长连接在空闲时被防火墙或负载均衡器切断，需依赖服务端或网络环境的重连机制。
+#  若需保持长连接活跃，建议显式设置合理值（如 60s）
+#    超时期间只要约束对应 ctx 即可；go-zero 不会自动重试（防止副作用），如需重试请在业务层实现幂等逻辑后自行封装。
+  #如果要连接多个微服务，则这里可以配置多组rpc
+  # RPC Client 2 - 商品中心
+#  ProductRpc:
+#    Etcd:
+#      Hosts:
+#        - 127.0.0.1:2379
+#      Key: product.rpc
+
+#Kubernetes DNS
+#在 Kubernetes 内部运行时，可以用 Headless Service 的 DNS 名替代 etcd：
+#OrderRpc:
+#  Target: dns:///order-rpc-svc.default.svc.cluster.local:8080
+#
+#  或直接列出 Pod 的 endpoint（适用于 StatefulSet）：
+#
+#OrderRpc:
+#  Endpoints:
+#    - order-rpc-0.order-rpc-svc.default:8080
+#    - order-rpc-1.order-rpc-svc.default:8080
+
+# 日志配置
+Log:
+  Mode: console
+  Level: info
+
+
+#  负载均衡
+#  客户端默认使用 P2C（二选一） 结合 EWMA 延迟算法。每次调用从注册表中随机选两个实例，转发给负载更低的那个——无需任何配置。
+#
+#  平滑扩缩容
+#  新实例启动并注册到 etcd 后，客户端在租约 TTL（默认 10 秒）内感知到新实例。实例优雅退出时（收到 SIGTERM）会先注销自身再停止接受新连接，确保滚动发布期间零请求丢失。

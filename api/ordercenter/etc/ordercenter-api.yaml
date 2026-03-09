@@ -1,0 +1,56 @@
+Name: ordercenter-api
+Host: 0.0.0.0
+Port: 8888
+
+# 在go-zero默认的RestConf中没有etcd配置，只有rpc才需要连etcd，api接口不用被发现，所以这里配置了也没用
+#Etcd:
+#  Hosts:
+#    - 127.0.0.1:2379
+#  Key: ordercenter.api
+
+# Prometheus 监控配置（可选）
+# 启用后，go-zero 会自动暴露 /metrics 端点
+#Prometheus:
+#  Host: 0.0.0.0
+#  Port: 9091
+#  Path: /metrics
+
+#上面是1.4.3版本之前的配置方法，下面是新的，上面已经是建议不使用的了
+#打开开发诊断端口，用于k8s内部健康检查，这个是http检查端口
+DevServer:
+  Enabled: true
+  Port: 9091          # 健康检查独立端口，与业务端口隔离
+  HealthPath: /healthz  # 默认值，可自定义
+  MetricsPath: /metrics # Prometheus 指标路径
+  EnableMetrics: true
+
+
+# 数据库连接
+DataSource: root:123456@tcp(localhost:3306)/gozerosample?charset=utf8&parseTime=true
+Timeout: 60000 # 60秒，仅用于开发调试，以免打断点的时候超时，这个地方好像默认时5秒
+
+
+# 日志配置（非必须，默认已开启）
+Log:
+  Mode: file                      # console / file / volume
+  Encoding: json
+  Path: ./logs/ordercenter-api           # 日志目录
+  Level: info                       # debug, info, error, severe
+  Compress: true
+  KeepDays: 7
+
+# Redis 配置
+Redis:
+  Host: 127.0.0.1:6379  # Redis 服务器地址（占位符，请根据实际环境修改）
+  Pass: ""              # 密码，无密码留空
+  Type: node            # node 或 cluster
+  # 可选配置（go-zero 支持）：
+  # DB: 0               # 数据库索引（默认 0）
+  # MaxIdle: 10         # 最大空闲连接数
+  # MaxActive: 100      # 最大活跃连接数
+  # IdleTimeout: 300    # 空闲连接超时时间（秒）
+
+# 缓存配置 - 各业务域key前缀（必须配置）
+Cache:
+  Order:
+    KeyPrefix: "orderDomain"    # 订单业务域缓存key前缀

@@ -1,0 +1,89 @@
+Name: ordercenter-rpc
+ListenOn: 0.0.0.0:8080
+#本地测试不连接ETCD注释掉
+#如何验证etcd注册成功
+#  etcdctl 是最权威的验证方式，建议装一个。Mac 上直接 brew install etcd 就包含了 etcdctl。
+#  然后执行 etcdctl get ordercenter.rpc --prefix 命令，会列出所有以 ordercenter.rpc  开头的 key。
+Etcd:
+  Hosts:
+  - 127.0.0.1:2379
+  Key: ordercenter.rpc
+
+#  服务 Key 命名约定
+#  约定	示例	说明
+#  <名称>.rpc	order.rpc	标准格式，与 Name 字段一致
+#  <环境>/<名称>.rpc	prod/order.rpc	多环境共用 etcd 时区分环境
+#  <域>.<名称>.rpc	payment.order.rpc	业务域命名空间
+#  服务端的 Etcd.Key 和客户端的 Etcd.Key 必须使用完全相同的字符串。
+
+
+#  开发模式 详细日志输出：会打印更详细的调试日志（包括堆栈信息），方便定位问题，而生产模式（pro）通常只记录关键错误。
+#禁用部分优化：可能会关闭某些性能优化或缓存机制，确保代码修改能即时生效，便于开发调试。
+#宽松的错误处理：在某些中间件或组件中，开发模式可能对非致命错误容忍度更高，或直接返回详细错误信息给客户端。
+#简单来说，就是为了让你在写代码和调试时能看到更多信息，更容易发现 Bug。
+Mode: dev
+
+# 数据库连接
+DataSource: root:123456@tcp(localhost:3306)/gozerosample?charset=utf8&parseTime=true
+
+#打开开发诊断端口，用于k8s内部健康检查，这个是http检查端口
+DevServer:
+  Enabled: true
+  Port: 6470          # 健康检查独立端口，与业务端口隔离
+  HealthPath: /healthz  # 默认值，可自定义
+  MetricsPath: /metrics # Prometheus 指标路径
+  EnableMetrics: true
+
+#grpc端口的检查。k8s的最新版直接原生支持，
+    # K8s 1.24+ 原生支持
+#    livenessProbe:
+#      grpc:
+#        port: 8080
+#  老版本也可以在k8s上配置如下，需要在镜像里面先把grpc_health_probe工具装好：
+#  go-zero RPC 服务端自动实现 gRPC 健康检查协议，可直接用于 Kubernetes 探针：
+#  k8s/order-rpc.yaml
+#livenessProbe:
+#  exec:
+#    command: ["/bin/grpc_health_probe", "-addr=:8080"]
+#  initialDelaySeconds: 5
+#  periodSeconds: 10
+#readinessProbe:
+#  exec:
+#    command: ["/bin/grpc_health_probe", "-addr=:8080"]
+#  initialDelaySeconds: 3
+#  periodSeconds: 5
+
+#  对于 go-zero 的 RPC 服务，直接用 DevServer 的 HTTP /ping 做健康检查就可以了，99% 的场景下这已经足够，没必要额外实现 gRPC Health Protocol。
+# 可以在启动的时候用grpc检查
+#  livenessProbe  → 失败会重启 Pod，代价极大
+#  → 用最可靠的 HTTP DevServer
+#  → 只要进程没死就不重启
+#
+#  readinessProbe → 失败只摘流量，不重启，代价小
+#  → 可以用更严格的 gRPC 探测
+#  → gRPC 端口异常时及时摘除，保护调用方
+#containers:
+#  - name: user-rpc
+#
+#    # ✅ livenessProbe：用 HTTP DevServer
+#    # 只判断进程活没活，轻量可靠
+#    # 进程死了 → 重启 Pod
+#    livenessProbe:
+#      httpGet:
+#        path: /healthz
+#        port: 6470
+#      initialDelaySeconds: 10
+#      periodSeconds: 15
+#      failureThreshold: 3
+#
+#    # ✅ readinessProbe：用 grpc_health_probe 探测 gRPC 端口
+#    # 判断 gRPC 服务是否真正可以接受调用
+#    # 失败 → 从 Service 摘除流量，不重启
+#    readinessProbe:
+#      exec:
+#        command: ["/bin/grpc_health_probe", "-addr=:9000"]
+#      initialDelaySeconds: 5
+#      periodSeconds: 10
+#      failureThreshold: 3
+#  livenessProbe 用 DevServer HTTP 端口，readinessProbe 用 grpc_health_probe 探测 gRPC 端口。 两者职责不同，组合使用才是最完整的 RPC 服务健康检查方案。单独只查 HTTP 健康端口，在 gRPC 端口异常时 K8s 感知不到，流量仍会打进来造成调用失败。
+

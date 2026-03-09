@@ -1,0 +1,19 @@
+{"@timestamp":"2026-02-27T00:13:04.360+08:00","caller":"ordercenter/ordercenter.go:66","content":"logc 错误ERROR消息{error_code 500}","level":"error","path":"/user/info"}
+{"@timestamp":"2026-02-27T00:13:04.360+08:00","caller":"ordercenter/ordercenter.go:71","content":"logx 错误ERROR消息","level":"error"}
+{"@timestamp":"2026-02-27T00:13:31.289+08:00","caller":"cache/redis_cache.go:56","content":"unmarshal error, key: ordercenter-api:order:detail:1, err: unexpected end of JSON input","level":"error","span":"673d2eb3d589636c","trace":"3240706c64732217364bf2b0bd80a67d"}
+{"@timestamp":"2026-02-27T00:13:31.289+08:00","caller":"logic/queryorderlogic.go:71","content":"Failed to query order from cache: unexpected end of JSON input","level":"error","span":"673d2eb3d589636c","trace":"3240706c64732217364bf2b0bd80a67d"}
+{"@timestamp":"2026-02-27T00:14:12.796+08:00","caller":"cache/redis_cache.go:56","content":"unmarshal error, key: ordercenter-api:order:detail:999, err: unexpected end of JSON input","level":"error","span":"4c3c417448a56159","trace":"56e6a6f2887b4bef45a798878cd7b783"}
+{"@timestamp":"2026-02-27T00:14:12.796+08:00","caller":"logic/queryorderlogic.go:71","content":"Failed to query order from cache: unexpected end of JSON input","level":"error","span":"4c3c417448a56159","trace":"56e6a6f2887b4bef45a798878cd7b783"}
+{"@timestamp":"2026-02-27T00:15:30.748+08:00","caller":"ordercenter/ordercenter.go:66","content":"logc 错误ERROR消息{error_code 500}","level":"error","path":"/user/info"}
+{"@timestamp":"2026-02-27T00:15:30.748+08:00","caller":"ordercenter/ordercenter.go:71","content":"logx 错误ERROR消息","level":"error"}
+{"@timestamp":"2026-02-27T00:15:53.714+08:00","caller":"ordercenter/ordercenter.go:66","content":"logc 错误ERROR消息{error_code 500}","level":"error","path":"/user/info"}
+{"@timestamp":"2026-02-27T00:15:53.714+08:00","caller":"ordercenter/ordercenter.go:71","content":"logx 错误ERROR消息","level":"error"}
+{"@timestamp":"2026-02-27T00:16:03.118+08:00","caller":"cache/redis_cache.go:56","content":"unmarshal error, key: ordercenter-api:order:detail:1, err: unexpected end of JSON input","level":"error","span":"e56693f3dbef2293","trace":"9316e608c9499966d6feac342125bda2"}
+{"@timestamp":"2026-02-27T00:16:03.118+08:00","caller":"logic/queryorderlogic.go:71","content":"Failed to query order from cache: unexpected end of JSON input","level":"error","span":"e56693f3dbef2293","trace":"9316e608c9499966d6feac342125bda2"}
+{"@timestamp":"2026-02-27T00:17:58.095+08:00","caller":"cache/redis_cache.go:56","content":"unmarshal error, key: ordercenter-api:order:detail:2, err: unexpected end of JSON input","level":"error","span":"931000336757a53c","trace":"a4f16cefda206a326d507d1a09f1b950"}
+{"@timestamp":"2026-02-27T00:17:58.095+08:00","caller":"logic/queryorderlogic.go:71","content":"Failed to query order from cache: unexpected end of JSON input","level":"error","span":"931000336757a53c","trace":"a4f16cefda206a326d507d1a09f1b950"}
+{"@timestamp":"2026-02-27T00:18:49.780+08:00","caller":"ordercenter/ordercenter.go:66","content":"logc 错误ERROR消息{error_code 500}","level":"error","path":"/user/info"}
+{"@timestamp":"2026-02-27T00:18:49.780+08:00","caller":"ordercenter/ordercenter.go:71","content":"logx 错误ERROR消息","level":"error"}
+{"@timestamp":"2026-02-27T00:21:33.086+08:00","caller":"ordercenter/ordercenter.go:66","content":"logc 错误ERROR消息{error_code 500}","level":"error","path":"/user/info"}
+{"@timestamp":"2026-02-27T00:21:33.086+08:00","caller":"ordercenter/ordercenter.go:71","content":"logx 错误ERROR消息","level":"error"}
+{"@timestamp":"2026-03-07T12:07:47.060+08:00","caller":"rest/server.go:333","content":"listen tcp 0.0.0.0:8888: bind: address already in use","level":"error"}

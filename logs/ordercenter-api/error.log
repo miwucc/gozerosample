@@ -1,0 +1,29 @@
+{"@timestamp":"2026-02-05T17:56:21.897+08:00","caller":"ordercenter/ordercenter.go:84","content":"logc 错误ERROR消息{error_code 500}","level":"error","path":"/user/info"}
+{"@timestamp":"2026-02-05T17:56:21.897+08:00","caller":"ordercenter/ordercenter.go:89","content":"logx 错误ERROR消息","level":"error"}
+{"@timestamp":"2026-02-05T18:02:04.083+08:00","caller":"ordercenter/ordercenter.go:84","content":"logc 错误ERROR消息{error_code 500}","level":"error","path":"/user/info"}
+{"@timestamp":"2026-02-05T18:02:04.083+08:00","caller":"ordercenter/ordercenter.go:89","content":"logx 错误ERROR消息","level":"error"}
+{"@timestamp":"2026-02-05T18:06:09.374+08:00","caller":"ordercenter/ordercenter.go:84","content":"logc 错误ERROR消息{error_code 500}","level":"error","path":"/user/info"}
+{"@timestamp":"2026-02-05T18:06:09.374+08:00","caller":"ordercenter/ordercenter.go:89","content":"logx 错误ERROR消息","level":"error"}
+{"@timestamp":"2026-02-05T21:05:18.250+08:00","caller":"ordercenter/ordercenter.go:66","content":"logc 错误ERROR消息{error_code 500}","level":"error","path":"/user/info"}
+{"@timestamp":"2026-02-05T21:05:18.251+08:00","caller":"ordercenter/ordercenter.go:71","content":"logx 错误ERROR消息","level":"error"}
+{"@timestamp":"2026-02-27T00:27:27.360+08:00","caller":"ordercenter/ordercenter.go:66","content":"logc 错误ERROR消息{error_code 500}","level":"error","path":"/user/info"}
+{"@timestamp":"2026-02-27T00:27:27.360+08:00","caller":"ordercenter/ordercenter.go:71","content":"logx 错误ERROR消息","level":"error"}
+{"@timestamp":"2026-02-27T00:32:06.124+08:00","caller":"cache/redis_cache.go:181","content":"loader error, key: ordercenter-api:order:detail:1111, err: sql: no rows in result set","level":"error","span":"72a6a1e38c5cd0bb","trace":"5bb8e142545b6293b4133703a2976c9d"}
+{"@timestamp":"2026-02-27T00:32:08.334+08:00","caller":"cache/redis_cache.go:181","content":"loader error, key: ordercenter-api:order:detail:1111, err: sql: no rows in result set","level":"error","span":"eab81eb5d33ac92d","trace":"e25b27718173b759ebd3d93cd36da600"}
+{"@timestamp":"2026-02-27T00:32:09.135+08:00","caller":"cache/redis_cache.go:181","content":"loader error, key: ordercenter-api:order:detail:1111, err: sql: no rows in result set","level":"error","span":"659309ee64a3af2e","trace":"57f69e2eb8d86c6434d63b5a5d3ae100"}
+{"@timestamp":"2026-02-27T00:32:09.899+08:00","caller":"cache/redis_cache.go:181","content":"loader error, key: ordercenter-api:order:detail:1111, err: sql: no rows in result set","level":"error","span":"97d0c828fb3613a3","trace":"8f3acb35c517c24a693c15fc8799ec86"}
+{"@timestamp":"2026-02-27T00:32:13.377+08:00","caller":"cache/redis_cache.go:181","content":"loader error, key: ordercenter-api:order:detail:11112, err: sql: no rows in result set","level":"error","span":"ca96f2ae9922a12e","trace":"f324a20ff5e2eba1a1b52b7d8732e024"}
+{"@timestamp":"2026-02-27T00:32:14.298+08:00","caller":"cache/redis_cache.go:181","content":"loader error, key: ordercenter-api:order:detail:11112, err: sql: no rows in result set","level":"error","span":"d1ba01634a93b1bc","trace":"aeba8842678438dd3a5498b98890b4f3"}
+{"@timestamp":"2026-03-07T11:36:36.231+08:00","caller":"sqlx/utils.go:142","content":"Error on getting sql instance of tcp(localhost:3306)/gozerosample?charset=utf8&parseTime=true: dial tcp [::1]:3306: connect: connection refused","level":"error","span":"c943683dbfd4d81d","trace":"c24362a1812981e78d872e5bfa313c77"}
+{"@timestamp":"2026-03-07T11:36:36.232+08:00","caller":"svc/servicecontext.go:34","content":"数据库连接失败: dial tcp [::1]:3306: connect: connection refused","level":"error"}
+{"@timestamp":"2026-03-07T11:43:00.398+08:00","caller":"ordercenter/ordercenter.go:66","content":"logc 错误ERROR消息{error_code 500}","level":"error","path":"/user/info"}
+{"@timestamp":"2026-03-07T11:43:00.398+08:00","caller":"ordercenter/ordercenter.go:71","content":"logx 错误ERROR消息","level":"error"}
+{"@timestamp":"2026-03-09T00:27:18.683+08:00","caller":"ordercenter/ordercenter.go:66","content":"logc 错误ERROR消息{error_code 500}","level":"error","path":"/user/info"}
+{"@timestamp":"2026-03-09T00:27:18.684+08:00","caller":"ordercenter/ordercenter.go:71","content":"logx 错误ERROR消息","level":"error"}
+{"@timestamp":"2026-03-09T00:44:03.496+08:00","caller":"ordercenter/ordercenter.go:66","content":"logc 错误ERROR消息{error_code 500}","level":"error","path":"/user/info"}
+{"@timestamp":"2026-03-09T00:44:03.496+08:00","caller":"ordercenter/ordercenter.go:71","content":"logx 错误ERROR消息","level":"error"}
+{"@timestamp":"2026-03-09T15:33:59.585+08:00","caller":"ordercenter/ordercenter.go:66","content":"logc 错误ERROR消息{error_code 500}","level":"error","path":"/user/info"}
+{"@timestamp":"2026-03-09T15:33:59.585+08:00","caller":"ordercenter/ordercenter.go:71","content":"logx 错误ERROR消息","level":"error"}
+{"@timestamp":"2026-03-09T22:34:47.350+08:00","caller":"prometheus/agent.go:42","content":"listen tcp 0.0.0.0:9091: bind: address already in use","level":"error"}
+{"@timestamp":"2026-03-09T22:34:49.466+08:00","caller":"ordercenter/ordercenter.go:66","content":"logc 错误ERROR消息{error_code 500}","level":"error","path":"/user/info"}
+{"@timestamp":"2026-03-09T22:34:49.467+08:00","caller":"ordercenter/ordercenter.go:71","content":"logx 错误ERROR消息","level":"error"}
