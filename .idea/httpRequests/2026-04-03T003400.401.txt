@@ -1,1 +1,0 @@
-rpc error: code = Unauthenticated desc = missing x-user-id

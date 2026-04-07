@@ -1,6 +1,0 @@
-{
-  "taskId": "task-1775234722765195000-3-426",
-  "taskType": "delay.check",
-  "message": "Beanstalkd delay task published",
-  "scheduledAt": "2026-04-04 00:45:27"
-}

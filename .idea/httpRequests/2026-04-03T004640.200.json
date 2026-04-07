@@ -1,6 +1,0 @@
-{
-  "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE3NzUyMzQ4MDAsImlhdCI6MTc3NTE0ODQwMCwidG9rZW5UeXBlIjoiYWNjZXNzIiwidXNlcklkIjoxfQ.KljUrmd1cJxPExsnBXAwgaelk4lahPjUqvuUWnSL9B4",
-  "expireAt": 1775234800,
-  "refreshToken": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE3NzU3NTMyMDAsImlhdCI6MTc3NTE0ODQwMCwidG9rZW5UeXBlIjoicmVmcmVzaCIsInVzZXJJZCI6MX0.WaQ9azHiLBotHCdbF4TafALe7YF84k4gHrrHXQf53Rc",
-  "refreshExpire": 1775753200
-}

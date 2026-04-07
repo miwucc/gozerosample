@@ -1,0 +1,37 @@
+# AI / assistant workspace files
+.claude/
+.codex-tmp/
+.codex/
+
+# Build artifacts
+.dist/
+dist/
+build/
+out/
+bin/
+*.exe
+*.dll
+*.so
+*.dylib
+*.test
+
+# Go
+*.cover
+*.out
+coverage.out
+
+# Logs and runtime files
+logs/
+tmp/
+temp/
+*.log
+*.pid
+
+# IDE / editor
+.idea/
+.vscode/
+*.iml
+
+# OS files
+.DS_Store
+
