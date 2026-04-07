@@ -1,0 +1,19 @@
+{"@timestamp":"2026-03-31T23:22:41.382+08:00","caller":"p2c/p2c.go:195","content":"p2c - conn: 192.168.124.42:8081, load: 2547, reqs: 1","level":"stat"}
+{"@timestamp":"2026-03-31T23:22:41.398+08:00","caller":"p2c/p2c.go:195","content":"p2c - conn: 192.168.124.42:8081, load: 1, reqs: 0; conn: 192.168.124.42:8080, load: 4026, reqs: 1","level":"stat"}
+{"@timestamp":"2026-03-31T23:25:52.135+08:00","caller":"p2c/p2c.go:195","content":"p2c - conn: 192.168.124.42:8080, load: 2150, reqs: 2","level":"stat"}
+{"@timestamp":"2026-03-31T23:26:20.393+08:00","caller":"stat/usage.go:82","content":"CPU: 0m, MEMORY: Alloc=3.6Mi, TotalAlloc=5.6Mi, Sys=18.6Mi, NumGC=3","level":"stat"}
+{"@timestamp":"2026-03-31T23:26:20.491+08:00","caller":"load/sheddingstat.go:61","content":"(api) shedding_stat [1m], cpu: 0, total: 3, pass: 3, drop: 0","level":"stat"}
+{"@timestamp":"2026-03-31T23:26:52.135+08:00","caller":"stat/metrics.go:210","content":"(grpc-gateway) - qps: 0.1/s, drops: 0, avg time: 7.3ms, med: 14.6ms, 90th: 14.6ms, 99th: 14.6ms, 99.9th: 14.6ms","level":"stat"}
+{"@timestamp":"2026-03-31T23:27:20.391+08:00","caller":"stat/usage.go:82","content":"CPU: 0m, MEMORY: Alloc=3.8Mi, TotalAlloc=5.8Mi, Sys=18.6Mi, NumGC=3","level":"stat"}
+{"@timestamp":"2026-03-31T23:27:20.489+08:00","caller":"load/sheddingstat.go:61","content":"(api) shedding_stat [1m], cpu: 0, total: 0, pass: 0, drop: 0","level":"stat"}
+{"@timestamp":"2026-03-31T23:27:52.132+08:00","caller":"stat/metrics.go:210","content":"(grpc-gateway) - qps: 0.0/s, drops: 0, avg time: 0.0ms, med: 0.0ms, 90th: 0.0ms, 99th: 0.0ms, 99.9th: 0.0ms","level":"stat"}
+{"@timestamp":"2026-03-31T23:28:20.389+08:00","caller":"stat/usage.go:82","content":"CPU: 0m, MEMORY: Alloc=3.9Mi, TotalAlloc=6.3Mi, Sys=18.6Mi, NumGC=4","level":"stat"}
+{"@timestamp":"2026-03-31T23:28:20.486+08:00","caller":"load/sheddingstat.go:61","content":"(api) shedding_stat [1m], cpu: 0, total: 0, pass: 0, drop: 0","level":"stat"}
+{"@timestamp":"2026-03-31T23:28:52.130+08:00","caller":"stat/metrics.go:210","content":"(grpc-gateway) - qps: 0.0/s, drops: 0, avg time: 0.0ms, med: 0.0ms, 90th: 0.0ms, 99th: 0.0ms, 99.9th: 0.0ms","level":"stat"}
+{"@timestamp":"2026-03-31T23:29:20.387+08:00","caller":"stat/usage.go:82","content":"CPU: 0m, MEMORY: Alloc=3.9Mi, TotalAlloc=6.3Mi, Sys=18.6Mi, NumGC=4","level":"stat"}
+{"@timestamp":"2026-03-31T23:29:20.485+08:00","caller":"load/sheddingstat.go:61","content":"(api) shedding_stat [1m], cpu: 0, total: 0, pass: 0, drop: 0","level":"stat"}
+{"@timestamp":"2026-03-31T23:29:42.660+08:00","caller":"p2c/p2c.go:195","content":"p2c - conn: 192.168.124.42:8080, load: 820, reqs: 1","level":"stat"}
+{"@timestamp":"2026-03-31T23:29:52.127+08:00","caller":"stat/metrics.go:210","content":"(grpc-gateway) - qps: 0.1/s, drops: 0, avg time: 2.8ms, med: 1.2ms, 90th: 8.5ms, 99th: 8.5ms, 99.9th: 8.5ms","level":"stat"}
+{"@timestamp":"2026-03-31T23:30:20.384+08:00","caller":"stat/usage.go:82","content":"CPU: 0m, MEMORY: Alloc=3.9Mi, TotalAlloc=6.5Mi, Sys=18.6Mi, NumGC=5","level":"stat"}
+{"@timestamp":"2026-03-31T23:30:20.483+08:00","caller":"load/sheddingstat.go:61","content":"(api) shedding_stat [1m], cpu: 0, total: 4, pass: 4, drop: 0","level":"stat"}
+{"@timestamp":"2026-03-31T23:30:25.746+08:00","caller":"stat/metrics.go:210","content":"(grpc-gateway) - qps: 0.0/s, drops: 0, avg time: 0.0ms, med: 0.0ms, 90th: 0.0ms, 99th: 0.0ms, 99.9th: 0.0ms","level":"stat"}

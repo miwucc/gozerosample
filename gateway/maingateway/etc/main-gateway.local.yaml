@@ -1,0 +1,136 @@
+Name: main-gateway
+Host: 0.0.0.0
+Port: 8890
+Mode: dev
+Timeout: 3000
+
+DevServer:
+  Enabled: true
+  Port: 9095
+  HealthPath: /healthz
+  MetricsPath: /metrics
+  EnableMetrics: true
+
+Log:
+  ServiceName: main-gateway
+  Mode: file
+  Encoding: json
+  Path: ./logs/main-gateway
+  Level: info
+  Rotation: daily
+  KeepDays: 7
+  MaxBackups: 10
+  Compress: true
+  Stat: true
+
+Auth:
+  AccessSecret: "shared-access-secret-change-me"
+
+Upstreams:
+  - Name: usercenter-api
+    Http:
+      # 重要说明：
+      # 1. Http.Target 是后端 HTTP 服务的稳定入口地址。
+      # 2. go-zero 的 Http.Prefix 不是“网关对外前缀”，而是“转发给后端时追加的路径前缀”。
+      # 3. 这意味着如果外部路由想暴露成 /api/usercenter/...，但后端仍保持 /auth/login 这种原路径，
+      #    不能只靠 Prefix 实现，必须像当前工程这样补一层路径重写中间件。
+      # 4. 当前对外路径由下面 Mappings.Path 决定，真正转发前会在 path_rewrite.go 中剥掉域前缀。
+      # 本地开发：127.0.0.1:8889
+      # Docker Compose：usercenter-api:8889
+      # Kubernetes：usercenter-api.default.svc.cluster.local:8889
+      # 传统生产：usercenter-api.internal.company.com:8889
+      Target: 127.0.0.1:8889
+      Timeout: 3000
+    Mappings:
+      - Method: post
+        Path: /api/usercenter/auth/login
+      - Method: post
+        Path: /api/usercenter/auth/refresh
+      - Method: post
+        Path: /api/usercenter/users/register
+      - Method: get
+        Path: /api/usercenter/users/:id
+      - Method: get
+        Path: /api/usercenter/user/:userId/orders
+      - Method: get
+        Path: /api/usercenter/tools/snowflake/next
+  - Name: ordercenter-api
+    Http:
+      # 同上：
+      # 1. Mappings.Path 决定网关对外注册的路由。
+      # 2. Prefix 如果配置，会把当前请求路径继续拼到后端路径前面。
+      # 3. 当前工程的目标是“外部有 /api/ordercenter 前缀，后端保持原路径”，
+      #    所以这里不使用 Prefix，而是使用统一的路径重写中间件。
+      # 本地开发：127.0.0.1:8888
+      # Docker Compose：ordercenter-api:8888
+      # Kubernetes：ordercenter-api.default.svc.cluster.local:8888
+      # 传统生产：ordercenter-api.internal.company.com:8888
+      Target: 127.0.0.1:8888
+      Timeout: 3000
+    Mappings:
+      - Method: post
+        Path: /api/ordercenter/orders/create
+      - Method: get
+        Path: /api/ordercenter/orders/:id
+      - Method: get
+        Path: /api/ordercenter/orders/user/:userId
+      - Method: get
+        Path: /api/ordercenter/orders/code/:orderCode
+      - Method: get
+        Path: /api/ordercenter/order-details/:id
+      - Method: get
+        Path: /api/ordercenter/orders/count-stat
+  - Name: ordercenter-rpc
+    Grpc:
+      # 本地默认直连，避免 etcd 里残留不可达地址导致网关启动失败
+      Endpoints:
+        - 127.0.0.1:8080
+      # 生产推荐改成 etcd 服务发现（按环境切换配置文件即可）：
+      # Etcd:
+      #   Hosts:
+      #     - 127.0.0.1:2379
+      #   Key: ordercenter.rpc
+      Timeout: 3000
+      KeepaliveTime: 20s
+    Mappings:
+      - Method: post
+        Path: /api/rpc/ordercenter/ping
+        RpcPath: ordercenter.OrderCenter/Ping
+      - Method: post
+        Path: /api/rpc/ordercenter/get
+        RpcPath: ordercenter.OrderCenter/GetOrder
+      - Method: post
+        Path: /api/rpc/ordercenter/user-orders
+        RpcPath: ordercenter.OrderCenter/GetUserOrders
+      - Method: post
+        Path: /api/rpc/ordercenter/get-instance
+        RpcPath: ordercenter.OrderCenter/GetInstance
+      - Method: post
+        Path: /api/rpc/ordercenter/sleep
+        RpcPath: ordercenter.OrderCenter/Sleep
+  - Name: ordercenter-rpc-protoset
+    Grpc:
+      Endpoints:
+        - 127.0.0.1:8080
+      # 生产推荐改成 etcd 服务发现（按环境切换配置文件即可）：
+      # Etcd:
+      #   Hosts:
+      #     - 127.0.0.1:2379
+      #   Key: ordercenter.rpc
+      Timeout: 3000
+      KeepaliveTime: 20s
+    # ProtoSets 示例：网关启动时不依赖 reflection 去拉取 RPC 描述，
+    # 而是直接读取本地的 descriptor set 文件。
+    # 生成命令见 tools/smoke/spec9/generate_protoset.sh
+    ProtoSets:
+      - ../protosets/ordercenter.pb
+    Mappings:
+      - Method: post
+        Path: /api/rpc-protoset/ordercenter/ping
+        RpcPath: ordercenter.OrderCenter/Ping
+      - Method: post
+        Path: /api/rpc-protoset/ordercenter/get
+        RpcPath: ordercenter.OrderCenter/GetOrder
+      - Method: post
+        Path: /api/rpc-protoset/ordercenter/user-orders
+        RpcPath: ordercenter.OrderCenter/GetUserOrders

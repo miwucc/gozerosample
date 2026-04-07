@@ -1,0 +1,14 @@
+FROM gcr.io/distroless/base-debian12
+
+WORKDIR /app
+
+# 使用“宿主机先编译好的二进制”，避免镜像构建阶段依赖 golang builder 镜像。
+COPY .dist/usercenter-api /app/usercenter-api
+COPY api/usercenter/etc/usercenter-api-docker.yaml /app/etc/usercenter-api.yaml
+
+USER 0
+
+EXPOSE 8889
+EXPOSE 9092
+
+CMD ["/app/usercenter-api", "-f", "/app/etc/usercenter-api.yaml"]

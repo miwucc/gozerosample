@@ -1,0 +1,28 @@
+Name: ordercenter-rpc
+ListenOn: 0.0.0.0:8080
+Mode: dev
+
+Etcd:
+  Hosts:
+    - host.docker.internal:2379
+  Key: ordercenter.rpc
+
+# 容器环境下建议把实例名留空，go-zero 会回退到主机名/监听地址。
+InstanceName: ""
+
+DataSource: root:123456@tcp(host.docker.internal:3306)/gozerosample?charset=utf8&parseTime=true&loc=Asia%2FShanghai&time_zone=%27%2B08:00%27
+
+Cache:
+  - Host: host.docker.internal:6379
+    Type: node
+    Pass: ""
+
+RpcAuth:
+  AccessSecret: "shared-access-secret-change-me"
+
+DevServer:
+  Enabled: true
+  Port: 6470
+  HealthPath: /healthz
+  MetricsPath: /metrics
+  EnableMetrics: true

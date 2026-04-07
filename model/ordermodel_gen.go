@@ -12,6 +12,8 @@ import (
 	"time"
 
 	"github.com/zeromicro/go-zero/core/stores/builder"
+	"github.com/zeromicro/go-zero/core/stores/cache"
+	"github.com/zeromicro/go-zero/core/stores/sqlc"
 	"github.com/zeromicro/go-zero/core/stores/sqlx"
 	"github.com/zeromicro/go-zero/core/stringx"
 )
@@ -21,18 +23,22 @@ var (
 	orderRows                = strings.Join(orderFieldNames, ",")
 	orderRowsExpectAutoSet   = strings.Join(stringx.Remove(orderFieldNames, "`id`", "`create_at`", "`create_time`", "`created_at`", "`update_at`", "`update_time`", "`updated_at`"), ",")
 	orderRowsWithPlaceHolder = strings.Join(stringx.Remove(orderFieldNames, "`id`", "`create_at`", "`create_time`", "`created_at`", "`update_at`", "`update_time`", "`updated_at`"), "=?,") + "=?"
+
+	cacheGozerosampleOrderIdPrefix        = "cache:gozerosample:order:id:"
+	cacheGozerosampleOrderOrderCodePrefix = "cache:gozerosample:order:orderCode:"
 )
 
 type (
 	orderModel interface {
 		Insert(ctx context.Context, data *Order) (sql.Result, error)
 		FindOne(ctx context.Context, id int64) (*Order, error)
+		FindOneByOrderCode(ctx context.Context, orderCode string) (*Order, error)
 		Update(ctx context.Context, data *Order) error
 		Delete(ctx context.Context, id int64) error
 	}
 
 	defaultOrderModel struct {
-		conn  sqlx.SqlConn
+		sqlc.CachedConn
 		table string
 	}
 
@@ -43,30 +49,63 @@ type (
 		Quantity  int64     `db:"quantity"`
 		Status    string    `db:"status"`
 		CreatedAt time.Time `db:"created_at"`
+		OrderCode string    `db:"order_code"` // 订单编号
 	}
 )
 
-func newOrderModel(conn sqlx.SqlConn) *defaultOrderModel {
+func newOrderModel(conn sqlx.SqlConn, c cache.CacheConf, opts ...cache.Option) *defaultOrderModel {
 	return &defaultOrderModel{
-		conn:  conn,
-		table: "`order`",
+		CachedConn: sqlc.NewConn(conn, c, opts...),
+		table:      "`order`",
 	}
 }
 
 func (m *defaultOrderModel) Delete(ctx context.Context, id int64) error {
-	query := fmt.Sprintf("delete from %s where `id` = ?", m.table)
-	_, err := m.conn.ExecCtx(ctx, query, id)
+	data, err := m.FindOne(ctx, id)
+	if err != nil {
+		return err
+	}
+
+	gozerosampleOrderIdKey := fmt.Sprintf("%s%v", cacheGozerosampleOrderIdPrefix, id)
+	gozerosampleOrderOrderCodeKey := fmt.Sprintf("%s%v", cacheGozerosampleOrderOrderCodePrefix, data.OrderCode)
+	_, err = m.ExecCtx(ctx, func(ctx context.Context, conn sqlx.SqlConn) (result sql.Result, err error) {
+		query := fmt.Sprintf("delete from %s where `id` = ?", m.table)
+		return conn.ExecCtx(ctx, query, id)
+	}, gozerosampleOrderIdKey, gozerosampleOrderOrderCodeKey)
 	return err
 }
 
 func (m *defaultOrderModel) FindOne(ctx context.Context, id int64) (*Order, error) {
-	query := fmt.Sprintf("select %s from %s where `id` = ? limit 1", orderRows, m.table)
+	gozerosampleOrderIdKey := fmt.Sprintf("%s%v", cacheGozerosampleOrderIdPrefix, id)
 	var resp Order
-	err := m.conn.QueryRowCtx(ctx, &resp, query, id)
+	err := m.QueryRowCtx(ctx, &resp, gozerosampleOrderIdKey, func(ctx context.Context, conn sqlx.SqlConn, v any) error {
+		query := fmt.Sprintf("select %s from %s where `id` = ? limit 1", orderRows, m.table)
+		return conn.QueryRowCtx(ctx, v, query, id)
+	})
 	switch err {
 	case nil:
 		return &resp, nil
-	case sqlx.ErrNotFound:
+	case sqlc.ErrNotFound:
+		return nil, ErrNotFound
+	default:
+		return nil, err
+	}
+}
+
+func (m *defaultOrderModel) FindOneByOrderCode(ctx context.Context, orderCode string) (*Order, error) {
+	gozerosampleOrderOrderCodeKey := fmt.Sprintf("%s%v", cacheGozerosampleOrderOrderCodePrefix, orderCode)
+	var resp Order
+	err := m.QueryRowIndexCtx(ctx, &resp, gozerosampleOrderOrderCodeKey, m.formatPrimary, func(ctx context.Context, conn sqlx.SqlConn, v any) (i any, e error) {
+		query := fmt.Sprintf("select %s from %s where `order_code` = ? limit 1", orderRows, m.table)
+		if err := conn.QueryRowCtx(ctx, &resp, query, orderCode); err != nil {
+			return nil, err
+		}
+		return resp.Id, nil
+	}, m.queryPrimary)
+	switch err {
+	case nil:
+		return &resp, nil
+	case sqlc.ErrNotFound:
 		return nil, ErrNotFound
 	default:
 		return nil, err
@@ -74,15 +113,37 @@ func (m *defaultOrderModel) FindOne(ctx context.Context, id int64) (*Order, erro
 }
 
 func (m *defaultOrderModel) Insert(ctx context.Context, data *Order) (sql.Result, error) {
-	query := fmt.Sprintf("insert into %s (%s) values (?, ?, ?, ?)", m.table, orderRowsExpectAutoSet)
-	ret, err := m.conn.ExecCtx(ctx, query, data.UserId, data.ProductId, data.Quantity, data.Status)
+	gozerosampleOrderIdKey := fmt.Sprintf("%s%v", cacheGozerosampleOrderIdPrefix, data.Id)
+	gozerosampleOrderOrderCodeKey := fmt.Sprintf("%s%v", cacheGozerosampleOrderOrderCodePrefix, data.OrderCode)
+	ret, err := m.ExecCtx(ctx, func(ctx context.Context, conn sqlx.SqlConn) (result sql.Result, err error) {
+		query := fmt.Sprintf("insert into %s (%s) values (?, ?, ?, ?, ?)", m.table, orderRowsExpectAutoSet)
+		return conn.ExecCtx(ctx, query, data.UserId, data.ProductId, data.Quantity, data.Status, data.OrderCode)
+	}, gozerosampleOrderIdKey, gozerosampleOrderOrderCodeKey)
 	return ret, err
 }
 
-func (m *defaultOrderModel) Update(ctx context.Context, data *Order) error {
-	query := fmt.Sprintf("update %s set %s where `id` = ?", m.table, orderRowsWithPlaceHolder)
-	_, err := m.conn.ExecCtx(ctx, query, data.UserId, data.ProductId, data.Quantity, data.Status, data.Id)
+func (m *defaultOrderModel) Update(ctx context.Context, newData *Order) error {
+	data, err := m.FindOne(ctx, newData.Id)
+	if err != nil {
+		return err
+	}
+
+	gozerosampleOrderIdKey := fmt.Sprintf("%s%v", cacheGozerosampleOrderIdPrefix, data.Id)
+	gozerosampleOrderOrderCodeKey := fmt.Sprintf("%s%v", cacheGozerosampleOrderOrderCodePrefix, data.OrderCode)
+	_, err = m.ExecCtx(ctx, func(ctx context.Context, conn sqlx.SqlConn) (result sql.Result, err error) {
+		query := fmt.Sprintf("update %s set %s where `id` = ?", m.table, orderRowsWithPlaceHolder)
+		return conn.ExecCtx(ctx, query, newData.UserId, newData.ProductId, newData.Quantity, newData.Status, newData.OrderCode, newData.Id)
+	}, gozerosampleOrderIdKey, gozerosampleOrderOrderCodeKey)
 	return err
+}
+
+func (m *defaultOrderModel) formatPrimary(primary any) string {
+	return fmt.Sprintf("%s%v", cacheGozerosampleOrderIdPrefix, primary)
+}
+
+func (m *defaultOrderModel) queryPrimary(ctx context.Context, conn sqlx.SqlConn, v, primary any) error {
+	query := fmt.Sprintf("select %s from %s where `id` = ? limit 1", orderRows, m.table)
+	return conn.QueryRowCtx(ctx, v, query, primary)
 }
 
 func (m *defaultOrderModel) tableName() string {

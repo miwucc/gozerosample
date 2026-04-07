@@ -1,0 +1,87 @@
+### spec13 Docker 手动冒烟（dev）
+### 使用方式：先启动 compose，再按顺序点每个请求
+
+@gatewayBase = http://127.0.0.1:8890
+@uniq = {{$timestamp}}
+@username = spec13_user_{{uniq}}
+@email = spec13_{{uniq}}@example.com
+
+### 1) 网关健康检查
+GET http://127.0.0.1:9095/healthz
+
+### 2) 注册用户
+POST {{gatewayBase}}/api/usercenter/users/register
+Content-Type: application/json
+
+{
+  "username": "{{username}}",
+  "email": "{{email}}"
+}
+
+> {%
+  client.test("register ok", function() {
+    client.assert(response.status === 200, "register failed");
+  });
+  client.global.set("spec13UserId", response.body.id);
+%}
+
+### 3) 用户登录拿 access/refresh token
+POST {{gatewayBase}}/api/usercenter/auth/login
+Content-Type: application/json
+
+{
+  "userId": {{spec13UserId}}
+}
+
+> {%
+  client.test("login ok", function() {
+    client.assert(response.status === 200, "login failed");
+  });
+  client.global.set("spec13AccessToken", response.body.token);
+  client.global.set("spec13RefreshToken", response.body.refreshToken);
+%}
+
+### 4) refresh token 续期 access token（不需要 access token）
+POST {{gatewayBase}}/api/usercenter/auth/refresh
+Content-Type: application/json
+
+{
+  "refreshToken": "{{spec13RefreshToken}}"
+}
+
+> {%
+  client.test("refresh ok", function() {
+    client.assert(response.status === 200, "refresh failed");
+  });
+  client.global.set("spec13AccessToken", response.body.token);
+%}
+
+### 5) JWT 保护接口：查询用户
+GET {{gatewayBase}}/api/usercenter/users/{{spec13UserId}}
+Authorization: Bearer {{spec13AccessToken}}
+
+### 6) JWT 保护接口：创建订单
+POST {{gatewayBase}}/api/ordercenter/orders/create
+Authorization: Bearer {{spec13AccessToken}}
+Content-Type: application/json
+
+{
+  "userId": {{spec13UserId}},
+  "productId": 10001,
+  "quantity": 2
+}
+
+> {%
+  client.test("create order ok", function() {
+    client.assert(response.status === 200, "create order failed");
+  });
+  client.global.set("spec13OrderId", response.body.order.id);
+%}
+
+### 7) JWT 保护接口：查订单详情
+GET {{gatewayBase}}/api/ordercenter/orders/{{spec13OrderId}}
+Authorization: Bearer {{spec13AccessToken}}
+
+### 8) usercenter -> rpc(ordercenter) 链路：查用户订单
+GET {{gatewayBase}}/api/usercenter/user/{{spec13UserId}}/orders
+Authorization: Bearer {{spec13AccessToken}}

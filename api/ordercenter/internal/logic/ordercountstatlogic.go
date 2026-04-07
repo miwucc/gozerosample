@@ -5,11 +5,11 @@ package logic
 
 import (
 	"context"
+
 	"github.com/zeromicro/go-zero/core/logc"
+	"github.com/zeromicro/go-zero/core/logx"
 	"gozerosample/api/ordercenter/internal/svc"
 	"gozerosample/api/ordercenter/internal/types"
-
-	"github.com/zeromicro/go-zero/core/logx"
 )
 
 type OrderCountStatLogic struct {
@@ -27,29 +27,35 @@ func NewOrderCountStatLogic(ctx context.Context, svcCtx *svc.ServiceContext) *Or
 }
 
 func (l *OrderCountStatLogic) OrderCountStat() (resp []types.OrderCountStatResp, err error) {
-	// todo: add your logic here and delete this line
+	logc.Info(l.ctx, "OrderCountStat called")
 
-	//测试日志打印
-	logc.Info(l.ctx, "logc OrderCountStat is deal!!!!~~~~~~~~~~~~~~")
-	logx.Info("logx OrderCountStat is deal!!!!~~~~~~~~~~~~~~")
-
-	// ✅ 使用缓存层查询订单统计（自动处理缓存逻辑）
-	// 统计数据使用 5 分钟缓存，减少数据库压力
-	// ⚠️ 注意：慢查询的 sleep 应该在数据库查询中，而不是在这里
-	// 第一次请求会触发慢查询（1秒+），第二次请求从缓存读取（毫秒级）
-	orderCountStats, err := l.svcCtx.OrderCache.GetOrderCountStat(l.ctx)
+	// ─── 演示②：cache.Cache.TakeCtx 业务缓存 ────────────────────────
+	//
+	// 订单统计是聚合查询（GROUP BY），不是单行主键查询，
+	// 因此不在 sqlc.CachedConn 的覆盖范围，需要在业务层自行缓存。
+	//
+	// OrderCache.GetOrderCountStat 内部使用 cache.Cache.TakeCtx：
+	//   - 第一次请求：TakeCtx 缓存未命中 → SingleFlight 防击穿 → 查 DB（慢查询约1s）→ 写缓存
+	//   - 后续请求：直接从 Redis 返回（毫秒级）
+	//   - TTL：由 servicecontext 中 cache.WithExpiry 控制
+	//
+	// 可以通过日志观察效果：
+	//   第一次请求日志会有较长延迟（DB 查询）
+	//   后续请求日志几乎无延迟（缓存命中）
+	//   每分钟 stat.log 会输出 cache(ordercenter-biz) 命中率统计
+	stats, err := l.svcCtx.OrderCache.GetOrderCountStat(l.ctx)
 	if err != nil {
-		l.Logger.Errorf("Failed to query order count from cache: %v", err)
+		l.Logger.Errorf("failed to get order count stat: %v", err)
 		return nil, err
 	}
 
-	resp = make([]types.OrderCountStatResp, len(orderCountStats))
-	for i, stat := range orderCountStats {
+	resp = make([]types.OrderCountStatResp, len(stats))
+	for i, s := range stats {
 		resp[i] = types.OrderCountStatResp{
-			UserId: stat.UserId,
-			Status: stat.Status,
-			Total:  stat.Total,
+			UserId: s.UserId,
+			Status: s.Status,
+			Total:  s.Total,
 		}
 	}
-	return
+	return resp, nil
 }

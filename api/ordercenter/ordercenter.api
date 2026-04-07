@@ -1,5 +1,76 @@
 syntax = "v1"
 
+type UploadFileResp {
+	FileName string `json:"fileName"`
+	SavePath string `json:"savePath"`
+	Size     int64  `json:"size"`
+}
+
+type QueryPublicIPResp {
+	IP string `json:"ip"`
+}
+
+type Spec11KafkaPublishReq {
+	UserId     int64  `json:"userId"`
+	OrderCode  string `json:"orderCode,optional"`
+	ShouldFail bool   `json:"shouldFail,optional"`
+	FailTimes  int64  `json:"failTimes,optional"`
+}
+
+type Spec11KafkaPublishResp {
+	EventId string `json:"eventId"`
+	Topic   string `json:"topic"`
+	Message string `json:"message"`
+}
+
+type Spec11KafkaStatusReq {
+	EventId string `path:"eventId"`
+}
+
+type Spec11KafkaStatusResp {
+	EventId     string   `json:"eventId"`
+	EventType   string   `json:"eventType"`
+	BizId       string   `json:"bizId"`
+	Status      string   `json:"status"`
+	LastAttempt int64    `json:"lastAttempt"`
+	RetryCount  int64    `json:"retryCount"`
+	InDlq       bool     `json:"inDlq"`
+	LastError   string   `json:"lastError"`
+	UpdatedAt   string   `json:"updatedAt"`
+	History     []string `json:"history"`
+}
+
+type Spec11DelayTaskReq {
+	TaskName      string `json:"taskName"`
+	Payload       string `json:"payload"`
+	DelaySeconds  int64  `json:"delaySeconds,optional"`
+	ExecuteAtUnix int64  `json:"executeAtUnix,optional"`
+	ShouldFail    bool   `json:"shouldFail,optional"`
+	FailTimes     int64  `json:"failTimes,optional"`
+}
+
+type Spec11TaskResp {
+	TaskId      string `json:"taskId"`
+	TaskType    string `json:"taskType"`
+	Message     string `json:"message"`
+	ScheduledAt string `json:"scheduledAt"`
+}
+
+type Spec11TaskStatusReq {
+	TaskId string `path:"taskId"`
+}
+
+type Spec11TaskStatusResp {
+	TaskId      string   `json:"taskId"`
+	TaskType    string   `json:"taskType"`
+	Status      string   `json:"status"`
+	LastAttempt int64    `json:"lastAttempt"`
+	LastError   string   `json:"lastError"`
+	ScheduledAt string   `json:"scheduledAt"`
+	UpdatedAt   string   `json:"updatedAt"`
+	History     []string `json:"history"`
+}
+
 //创建订单请求结构体
 type CreateOrderReq {
 	UserId    int64 `json:"userId"`
@@ -10,6 +81,7 @@ type CreateOrderReq {
 //订单信息结构体
 type OrderInfo {
 	Id        int64  `json:"id"`
+	OrderCode string `json:"orderCode"`
 	UserId    int64  `json:"userId"`
 	ProductId int64  `json:"productId"`
 	Quantity  int    `json:"quantity"`
@@ -19,8 +91,9 @@ type OrderInfo {
 
 //创建订单返回结构体
 type CreateOrderResp {
-	Id    int64     `json:"id"`
-	Order OrderInfo `json:"order"`
+	Id       int64     `json:"id"`
+	DetailId int64     `json:"detailId"`
+	Order    OrderInfo `json:"order"`
 }
 
 //查询订单请求结构体
@@ -33,6 +106,42 @@ type GetOrderResp {
 	Order OrderInfo `json:"order"`
 }
 
+//按用户查询订单列表请求
+type GetOrdersByUserReq {
+	UserId int64 `path:"userId"`
+}
+
+//按用户查询订单列表返回
+type GetOrdersByUserResp {
+	Orders []OrderInfo `json:"orders"`
+}
+
+//按订单编号查询请求
+type GetOrderByCodeReq {
+	OrderCode string `path:"orderCode"`
+}
+
+//按订单编号查询返回
+type GetOrderByCodeResp {
+	Order OrderInfo `json:"order"`
+}
+
+//查询订单详情请求
+type GetOrderDetailReq {
+	Id int64 `path:"id"`
+}
+
+//查询订单详情返回
+type GetOrderDetailResp {
+	Id        int64  `json:"id"`
+	OrderId   int64  `json:"orderId"`
+	SkuId     int64  `json:"skuId"`
+	SkuName   string `json:"skuName"`
+	UnitPrice int64  `json:"unitPrice"`
+	Quantity  int64  `json:"quantity"`
+	CreatedAt string `json:"createdAt"`
+}
+
 //自定义方法的返回体
 type OrderCountStatResp {
 	UserId int64  `json:"userId"`
@@ -40,7 +149,33 @@ type OrderCountStatResp {
 	Total  int64  `json:"total"`
 }
 
+// ─── 第一个 service：不需要 JWT 的公开接口 ──────────────
 //订单服务 定义路由分组，及其handler，api接口，order-api这个名字只是配置内有效
+service ordercenter-api {
+	@handler UploadFileHandler
+	post /files/upload returns (UploadFileResp)
+
+	@handler QueryPublicIPHandler
+	get /tools/public-ip returns (QueryPublicIPResp)
+
+//kafka消息发送
+	@handler Spec11KafkaPublishHandler
+	post /tools/spec11/kafka/publish (Spec11KafkaPublishReq) returns (Spec11KafkaPublishResp)
+//Kafka消息状态查询，这个消息数据在redis里存了一份
+	@handler Spec11KafkaStatusHandler
+	get /tools/spec11/kafka/events/:eventId (Spec11KafkaStatusReq) returns (Spec11KafkaStatusResp)
+//beanstalkd延时消息发送（Delay / At）
+	@handler Spec11DelayTaskHandler
+	post /tools/spec11/tasks/delay (Spec11DelayTaskReq) returns (Spec11TaskResp)
+//beanstalkd状态查询，这个消息数据在redis里存了一份
+	@handler Spec11TaskStatusHandler
+	get /tools/spec11/tasks/:taskId (Spec11TaskStatusReq) returns (Spec11TaskStatusResp)
+}
+
+// ─── 第二个 service：需要 JWT 的受保护接口 ──────────────
+@server (
+	jwt: Auth
+)
 service ordercenter-api {
 	//按gozero规定，一个rest接口比哦嘘对应一个handler，service代表路由组
 	@handler CreateOrderHandler
@@ -49,8 +184,16 @@ service ordercenter-api {
 	@handler QueryOrderHandler
 	get /orders/:id (GetOrderReq) returns (GetOrderResp)
 
+	@handler QueryOrdersByUserHandler
+	get /orders/user/:userId (GetOrdersByUserReq) returns (GetOrdersByUserResp)
+
+	@handler QueryOrderByCodeHandler
+	get /orders/code/:orderCode (GetOrderByCodeReq) returns (GetOrderByCodeResp)
+
+	@handler QueryOrderDetailHandler
+	get /order-details/:id (GetOrderDetailReq) returns (GetOrderDetailResp)
+
 	//自定义方法
 	@handler OrderCountStatHandler
 	get /orders/count-stat returns ([]OrderCountStatResp)
 }
-

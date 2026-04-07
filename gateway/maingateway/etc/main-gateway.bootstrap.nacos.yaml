@@ -1,0 +1,15 @@
+Source: nacos
+
+ConfigCenter:
+  Type: yaml
+  Log: true
+
+Nacos:
+  Endpoint: http://127.0.0.1:8848
+  Namespace: ""
+  Group: DEFAULT_GROUP
+  DataID: gozerosample.gateway.maingateway.local.yaml
+  Username: nacos
+  Password: nacos
+  PollIntervalSeconds: 5
+  TimeoutMs: 3000

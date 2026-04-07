@@ -1,0 +1,42 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: spec12-print-shard-0
+  namespace: spec12
+  labels:
+    app: spec12-job
+spec:
+  schedule: "0 */2 * * *"
+  concurrencyPolicy: Forbid
+  startingDeadlineSeconds: 300
+  successfulJobsHistoryLimit: 3
+  failedJobsHistoryLimit: 3
+  suspend: true
+  jobTemplate:
+    spec:
+      backoffLimit: 1
+      template:
+        metadata:
+          labels:
+            app: spec12-job
+        spec:
+          restartPolicy: Never
+          containers:
+            - name: spec12-job
+              image: spec12-job:dev
+              imagePullPolicy: IfNotPresent
+              env:
+                - name: POD_NAME
+                  valueFrom:
+                    fieldRef:
+                      fieldPath: metadata.name
+              command: ["/app/spec12-job"]
+              args:
+                - "-f"
+                - "/app/etc/spec12-job.yaml"
+                - "print-demo"
+                - "--job-name=spec12-cron-shard-0"
+                - "--shard-total=4"
+                - "--shard-index=0"
+                - "--sleep-seconds=1"
+

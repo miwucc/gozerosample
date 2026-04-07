@@ -14,6 +14,10 @@ import (
 )
 
 type (
+	FailReq           = ordercenter.FailReq
+	FailResp          = ordercenter.FailResp
+	GetInstanceReq    = ordercenter.GetInstanceReq
+	GetInstanceResp   = ordercenter.GetInstanceResp
 	GetMessageReq     = ordercenter.GetMessageReq
 	GetMessageResp    = ordercenter.GetMessageResp
 	GetOrderReq       = ordercenter.GetOrderReq
@@ -27,6 +31,8 @@ type (
 	SayHelloResp      = ordercenter.SayHelloResp
 	SendMessageReq    = ordercenter.SendMessageReq
 	SendMessageResp   = ordercenter.SendMessageResp
+	SleepReq          = ordercenter.SleepReq
+	SleepResp         = ordercenter.SleepResp
 
 	OrderCenter interface {
 		// 获取订单信息
@@ -35,6 +41,12 @@ type (
 		GetUserOrders(ctx context.Context, in *GetUserOrdersReq, opts ...grpc.CallOption) (*GetUserOrdersResp, error)
 		// 健康检查
 		Ping(ctx context.Context, in *Request, opts ...grpc.CallOption) (*Response, error)
+		// 返回当前实例信息，用于负载均衡观测
+		GetInstance(ctx context.Context, in *GetInstanceReq, opts ...grpc.CallOption) (*GetInstanceResp, error)
+		// 人为慢接口，用于超时演示
+		Sleep(ctx context.Context, in *SleepReq, opts ...grpc.CallOption) (*SleepResp, error)
+		// 人为失败接口，用于熔断/降级演示
+		Fail(ctx context.Context, in *FailReq, opts ...grpc.CallOption) (*FailResp, error)
 		// 定义客户端流式 rpc stream 是 Protocol Buffers 中用于定义流式 RPC 调用的关键字，表示数据可以以流的形式发送或接收，实现客户端流、服务端流或双向流式通信。
 		SendMessage(ctx context.Context, opts ...grpc.CallOption) (ordercenter.OrderCenter_SendMessageClient, error)
 		// 定义服务端流式 rpc
@@ -70,6 +82,24 @@ func (m *defaultOrderCenter) GetUserOrders(ctx context.Context, in *GetUserOrder
 func (m *defaultOrderCenter) Ping(ctx context.Context, in *Request, opts ...grpc.CallOption) (*Response, error) {
 	client := ordercenter.NewOrderCenterClient(m.cli.Conn())
 	return client.Ping(ctx, in, opts...)
+}
+
+// 返回当前实例信息，用于负载均衡观测
+func (m *defaultOrderCenter) GetInstance(ctx context.Context, in *GetInstanceReq, opts ...grpc.CallOption) (*GetInstanceResp, error) {
+	client := ordercenter.NewOrderCenterClient(m.cli.Conn())
+	return client.GetInstance(ctx, in, opts...)
+}
+
+// 人为慢接口，用于超时演示
+func (m *defaultOrderCenter) Sleep(ctx context.Context, in *SleepReq, opts ...grpc.CallOption) (*SleepResp, error) {
+	client := ordercenter.NewOrderCenterClient(m.cli.Conn())
+	return client.Sleep(ctx, in, opts...)
+}
+
+// 人为失败接口，用于熔断/降级演示
+func (m *defaultOrderCenter) Fail(ctx context.Context, in *FailReq, opts ...grpc.CallOption) (*FailResp, error) {
+	client := ordercenter.NewOrderCenterClient(m.cli.Conn())
+	return client.Fail(ctx, in, opts...)
 }
 
 // 定义客户端流式 rpc stream 是 Protocol Buffers 中用于定义流式 RPC 调用的关键字，表示数据可以以流的形式发送或接收，实现客户端流、服务端流或双向流式通信。

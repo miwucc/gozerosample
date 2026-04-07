@@ -1,0 +1,84 @@
+### spec14 K8s 手动冒烟
+### 前置：kubectl -n spec14 port-forward svc/main-gateway-svc 8890:8890
+
+@gatewayBase = http://127.0.0.1:8890
+@uniq = {{$timestamp}}
+@username = spec14_user_{{uniq}}
+@email = spec14_{{uniq}}@example.com
+
+### 1) 注册用户
+POST {{gatewayBase}}/api/usercenter/users/register
+Content-Type: application/json
+
+{
+  "username": "{{username}}",
+  "email": "{{email}}"
+}
+
+> {%
+  client.test("register ok", function() {
+    client.assert(response.status === 200, "register failed");
+  });
+  client.global.set("spec14UserId", response.body.id);
+%}
+
+### 2) 登录获取 access/refresh token
+POST {{gatewayBase}}/api/usercenter/auth/login
+Content-Type: application/json
+
+{
+  "userId": {{spec14UserId}}
+}
+
+> {%
+  client.test("login ok", function() {
+    client.assert(response.status === 200, "login failed");
+  });
+  client.global.set("spec14AccessToken", response.body.token);
+  client.global.set("spec14RefreshToken", response.body.refreshToken);
+%}
+
+### 3) refresh token 续期 access token
+POST {{gatewayBase}}/api/usercenter/auth/refresh
+Content-Type: application/json
+
+{
+  "refreshToken": "{{spec14RefreshToken}}"
+}
+
+> {%
+  client.test("refresh ok", function() {
+    client.assert(response.status === 200, "refresh failed");
+  });
+  client.global.set("spec14AccessToken", response.body.token);
+%}
+
+### 4) JWT 保护接口：查询用户
+GET {{gatewayBase}}/api/usercenter/users/{{spec14UserId}}
+Authorization: Bearer {{spec14AccessToken}}
+
+### 5) JWT 保护接口：创建订单
+POST {{gatewayBase}}/api/ordercenter/orders/create
+Authorization: Bearer {{spec14AccessToken}}
+Content-Type: application/json
+
+{
+  "userId": {{spec14UserId}},
+  "productId": 10001,
+  "quantity": 2
+}
+
+> {%
+  client.test("create order ok", function() {
+    client.assert(response.status === 200, "create order failed");
+  });
+  client.global.set("spec14OrderId", response.body.order.id);
+%}
+
+### 6) 查询订单详情
+GET {{gatewayBase}}/api/ordercenter/orders/{{spec14OrderId}}
+Authorization: Bearer {{spec14AccessToken}}
+
+### 7) usercenter -> rpc(ordercenter) 依赖链路
+GET {{gatewayBase}}/api/usercenter/user/{{spec14UserId}}/orders
+Authorization: Bearer {{spec14AccessToken}}

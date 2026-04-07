@@ -1,0 +1,140 @@
+@gatewayBase = http://127.0.0.1:8890
+@gatewayDev = http://127.0.0.1:9095
+@timestamp = {{$timestamp}}
+
+### 1) Main Gateway 健康检查
+GET {{gatewayDev}}/healthz
+
+### 2) Main Gateway 指标端点
+GET {{gatewayDev}}/metrics
+
+### 3) 通过统一网关注册用户
+POST {{gatewayBase}}/api/usercenter/users/register
+Content-Type: application/json
+
+{
+  "username": "spec9_{{timestamp}}",
+  "email": "spec9_{{timestamp}}@example.com"
+}
+
+> {%
+client.test("register ok", function() {
+  client.assert(response.status === 200, "status is not 200")
+  client.assert(response.body.id > 0, "id should be > 0")
+})
+client.global.set("spec9UserId", response.body.id)
+%}
+
+### 4) 通过统一网关登录
+POST {{gatewayBase}}/api/usercenter/auth/login
+Content-Type: application/json
+
+{
+  "userId": {{spec9UserId}}
+}
+
+> {%
+client.test("login ok", function() {
+  client.assert(response.status === 200, "status is not 200")
+  client.assert(response.body.token && response.body.token.length > 0, "token missing")
+  client.assert(response.body.refreshToken && response.body.refreshToken.length > 0, "refreshToken missing")
+})
+client.global.set("spec9Token", response.body.token)
+client.global.set("spec9RefreshToken", response.body.refreshToken)
+%}
+
+### 5) 通过统一网关查询用户
+GET {{gatewayBase}}/api/usercenter/users/{{spec9UserId}}
+Authorization: Bearer {{spec9Token}}
+
+### 6) 通过统一网关刷新 access token
+POST {{gatewayBase}}/api/usercenter/auth/refresh
+Content-Type: application/json
+
+{
+  "refreshToken": "{{spec9RefreshToken}}"
+}
+
+### 7) 通过统一网关创建订单
+POST {{gatewayBase}}/api/ordercenter/orders/create
+Content-Type: application/json
+Authorization: Bearer {{spec9Token}}
+
+{
+  "userId": {{spec9UserId}},
+  "productId": 1001,
+  "quantity": 2
+}
+
+> {%
+client.test("create order ok", function() {
+  client.assert(response.status === 200, "status is not 200")
+  client.assert(response.body.id > 0, "order id should be > 0")
+})
+client.global.set("spec9OrderId", response.body.id)
+%}
+
+### 8) 通过统一网关查询订单
+GET {{gatewayBase}}/api/ordercenter/orders/{{spec9OrderId}}
+Authorization: Bearer {{spec9Token}}
+
+### 9) 通过统一网关调用 gRPC Ping
+POST {{gatewayBase}}/api/rpc/ordercenter/ping
+Content-Type: application/json
+Authorization: Bearer {{spec9Token}}
+
+{
+  "ping": "gateway"
+}
+
+### 10) 通过统一网关查询 gRPC 订单
+POST {{gatewayBase}}/api/rpc/ordercenter/get
+Content-Type: application/json
+Authorization: Bearer {{spec9Token}}
+
+{
+  "id": {{spec9OrderId}}
+}
+
+### 11) 通过统一网关查询 gRPC 用户订单列表
+POST {{gatewayBase}}/api/rpc/ordercenter/user-orders
+Content-Type: application/json
+Authorization: Bearer {{spec9Token}}
+
+{
+  "userId": {{spec9UserId}}
+}
+
+### 12) 通过统一网关查询当前 RPC 实例
+POST {{gatewayBase}}/api/rpc/ordercenter/get-instance
+Content-Type: application/json
+Authorization: Bearer {{spec9Token}}
+
+{}
+
+### 13) 通过统一网关调用 ProtoSets Ping
+POST {{gatewayBase}}/api/rpc-protoset/ordercenter/ping
+Content-Type: application/json
+Authorization: Bearer {{spec9Token}}
+
+{
+  "ping": "gateway-protoset"
+}
+
+### 14) 通过统一网关查询 ProtoSets 订单
+POST {{gatewayBase}}/api/rpc-protoset/ordercenter/get
+Content-Type: application/json
+Authorization: Bearer {{spec9Token}}
+
+{
+  "id": {{spec9OrderId}}
+}
+
+### 15) 通过统一网关查询 ProtoSets 用户订单列表
+POST {{gatewayBase}}/api/rpc-protoset/ordercenter/user-orders
+Content-Type: application/json
+Authorization: Bearer {{spec9Token}}
+
+{
+  "userId": {{spec9UserId}}
+}

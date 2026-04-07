@@ -1,0 +1,19 @@
+{
+  "taskId": "task-1775234736210111000-4-902",
+  "taskType": "delay.check",
+  "status": "consumed",
+  "lastAttempt": 2,
+  "lastError": "simulated task failure, attempt=1 failTimes=2",
+  "scheduledAt": "2026-04-04 00:45:37",
+  "updatedAt": "2026-04-04 00:45:42",
+  "history": [
+    "2026-04-04 00:45:42 | task finished, attempt=2",
+    "2026-04-04 00:45:42 | task started, attempt=2",
+    "2026-04-04 00:45:39 | task failed, republish retry attempt=2 delay=3s reason=simulated task failure, attempt=1 failTimes=2",
+    "2026-04-04 00:45:39 | task started, attempt=1",
+    "2026-04-04 00:45:36 | task failed, republish retry attempt=1 delay=3s reason=simulated task failure, attempt=0 failTimes=2",
+    "2026-04-04 00:45:36 | task started, attempt=0",
+    "2026-04-04 00:45:36 | delay task scheduled by delay",
+    "2026-04-04 00:45:36 | task queued, type=delay.check"
+  ]
+}

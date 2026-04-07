@@ -27,3 +27,35 @@
 {"@timestamp":"2026-03-09T22:34:47.350+08:00","caller":"prometheus/agent.go:42","content":"listen tcp 0.0.0.0:9091: bind: address already in use","level":"error"}
 {"@timestamp":"2026-03-09T22:34:49.466+08:00","caller":"ordercenter/ordercenter.go:66","content":"logc 错误ERROR消息{error_code 500}","level":"error","path":"/user/info"}
 {"@timestamp":"2026-03-09T22:34:49.467+08:00","caller":"ordercenter/ordercenter.go:71","content":"logx 错误ERROR消息","level":"error"}
+{"@timestamp":"2026-03-13T21:30:11.488+08:00","caller":"devserver/server.go:73","content":"listen tcp :9091: bind: address already in use","level":"error"}
+{"@timestamp":"2026-03-13T21:30:11.489+08:00","caller":"rest/server.go:333","content":"listen tcp 0.0.0.0:8888: bind: address already in use","level":"error"}
+{"@timestamp":"2026-03-13T21:31:28.894+08:00","caller":"ordercenter/ordercenter.go:66","content":"logc 错误ERROR消息{error_code 500}","level":"error","path":"/user/info"}
+{"@timestamp":"2026-03-13T21:31:28.895+08:00","caller":"ordercenter/ordercenter.go:71","content":"logx 错误ERROR消息","level":"error"}
+{"@timestamp":"2026-03-14T11:28:34.707+08:00","caller":"ordercenter/ordercenter.go:66","content":"logc 错误ERROR消息{error_code 500}","level":"error","path":"/user/info"}
+{"@timestamp":"2026-03-14T11:28:34.708+08:00","caller":"ordercenter/ordercenter.go:71","content":"logx 错误ERROR消息","level":"error"}
+{"@timestamp":"2026-03-25T23:46:44.517+08:00","caller":"devserver/server.go:73","content":"listen tcp :9091: bind: operation not permitted","level":"error"}
+{"@timestamp":"2026-03-25T23:46:44.518+08:00","caller":"rest/server.go:333","content":"listen tcp 0.0.0.0:8888: bind: operation not permitted","level":"error"}
+{"@timestamp":"2026-03-25T23:47:11.465+08:00","caller":"ordercenter/ordercenter.go:66","content":"logc 错误ERROR消息{error_code 500}","level":"error","path":"/user/info"}
+{"@timestamp":"2026-03-25T23:47:11.465+08:00","caller":"ordercenter/ordercenter.go:71","content":"logx 错误ERROR消息","level":"error"}
+{"@timestamp":"2026-03-25T23:51:50.658+08:00","caller":"ordercenter/ordercenter.go:66","content":"logc 错误ERROR消息{error_code 500}","level":"error","path":"/user/info"}
+{"@timestamp":"2026-03-25T23:51:50.658+08:00","caller":"ordercenter/ordercenter.go:71","content":"logx 错误ERROR消息","level":"error"}
+{"@timestamp":"2026-03-25T23:53:23.509+08:00","caller":"ordercenter/ordercenter.go:66","content":"logc 错误ERROR消息{error_code 500}","level":"error","path":"/user/info"}
+{"@timestamp":"2026-03-25T23:53:23.509+08:00","caller":"ordercenter/ordercenter.go:71","content":"logx 错误ERROR消息","level":"error"}
+{"@timestamp":"2026-03-26T00:01:04.569+08:00","caller":"ordercenter/ordercenter.go:66","content":"logc 错误ERROR消息{error_code 500}","level":"error","path":"/user/info"}
+{"@timestamp":"2026-03-26T00:01:04.569+08:00","caller":"ordercenter/ordercenter.go:71","content":"logx 错误ERROR消息","level":"error"}
+{"@timestamp":"2026-03-26T18:17:20.744+08:00","caller":"ordercenter/ordercenter.go:66","content":"logc 错误ERROR消息{error_code 500}","level":"error","path":"/user/info"}
+{"@timestamp":"2026-03-26T18:17:20.744+08:00","caller":"ordercenter/ordercenter.go:71","content":"logx 错误ERROR消息","level":"error"}
+{"@timestamp":"2026-03-26T18:53:19.825+08:00","caller":"ordercenter/ordercenter.go:66","content":"logc 错误ERROR消息{error_code 500}","level":"error","path":"/user/info"}
+{"@timestamp":"2026-03-26T18:53:19.825+08:00","caller":"ordercenter/ordercenter.go:71","content":"logx 错误ERROR消息","level":"error"}
+{"@timestamp":"2026-03-31T15:45:52.642+08:00","caller":"ordercenter/ordercenter.go:71","content":"logc 错误ERROR消息{error_code 500}","level":"error","listenOn":"0.0.0.0:8888","path":"/user/info","service":"ordercenter-api"}
+{"@timestamp":"2026-03-31T15:45:52.642+08:00","caller":"ordercenter/ordercenter.go:76","content":"logx 错误ERROR消息","level":"error","listenOn":"0.0.0.0:8888","service":"ordercenter-api"}
+{"@timestamp":"2026-03-31T23:21:47.991+08:00","caller":"ordercenter/ordercenter.go:71","content":"logc 错误ERROR消息{error_code 500}","level":"error","listenOn":"0.0.0.0:8888","path":"/user/info","service":"ordercenter-api"}
+{"@timestamp":"2026-03-31T23:21:47.991+08:00","caller":"ordercenter/ordercenter.go:76","content":"logx 错误ERROR消息","level":"error","listenOn":"0.0.0.0:8888","service":"ordercenter-api"}
+{"@timestamp":"2026-03-31T23:25:14.781+08:00","caller":"ordercenter/ordercenter.go:71","content":"logc 错误ERROR消息{error_code 500}","level":"error","listenOn":"0.0.0.0:8888","path":"/user/info","service":"ordercenter-api"}
+{"@timestamp":"2026-03-31T23:25:14.781+08:00","caller":"ordercenter/ordercenter.go:76","content":"logx 错误ERROR消息","level":"error","listenOn":"0.0.0.0:8888","service":"ordercenter-api"}
+{"@timestamp":"2026-04-03T16:31:51.440+08:00","caller":"ordercenter/ordercenter.go:71","content":"logc 错误ERROR消息{error_code 500}","level":"error","listenOn":"0.0.0.0:8888","path":"/user/info","service":"ordercenter-api"}
+{"@timestamp":"2026-04-03T16:31:51.440+08:00","caller":"ordercenter/ordercenter.go:76","content":"logx 错误ERROR消息","level":"error","listenOn":"0.0.0.0:8888","service":"ordercenter-api"}
+{"@timestamp":"2026-04-03T16:39:59.557+08:00","caller":"ordercenter/ordercenter.go:71","content":"logc 错误ERROR消息{error_code 500}","level":"error","listenOn":"0.0.0.0:8888","path":"/user/info","service":"ordercenter-api"}
+{"@timestamp":"2026-04-03T16:39:59.557+08:00","caller":"ordercenter/ordercenter.go:76","content":"logx 错误ERROR消息","level":"error","listenOn":"0.0.0.0:8888","service":"ordercenter-api"}
+{"@timestamp":"2026-04-06T07:24:56.906Z","caller":"ordercenter/ordercenter.go:71","content":"logc 错误ERROR消息{error_code 500}","level":"error","listenOn":"0.0.0.0:8888","path":"/user/info","service":"ordercenter-api"}
+{"@timestamp":"2026-04-06T07:24:56.907Z","caller":"ordercenter/ordercenter.go:76","content":"logx 错误ERROR消息","level":"error","listenOn":"0.0.0.0:8888","service":"ordercenter-api"}

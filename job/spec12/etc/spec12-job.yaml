@@ -1,0 +1,17 @@
+Log:
+  ServiceName: spec12-job
+  Mode: console
+  Level: info
+  Encoding: plain
+  TimeFormat: 2006-01-02T15:04:05.000Z07:00
+
+Job:
+  Name: spec12-print-demo
+  ShardTotal: 4
+  ShardIndex: 0
+  SleepSeconds: 1
+  #是否模拟错误。设为 true 时，任务执行会故意抛出异常，通常用于测试错误处理或重试机制。
+  SimulateError: false
+  #是否开启详细日志。设为 true 时，会输出更详细的调试信息或执行过程日志。
+  Verbose: true
+

@@ -1,0 +1,91 @@
+@orderBase = http://127.0.0.1:8888
+@runAtUnix = 2000000000
+
+### 1) Kafka 成功链路：发布订单事件
+POST {{orderBase}}/tools/spec11/kafka/publish
+Content-Type: application/json
+
+{
+  "userId": 1001,
+  "orderCode": "SPEC11-KAFKA-OK",
+  "failTimes": 0
+}
+
+> {%
+  client.global.set("spec11KafkaEventId", response.body.eventId);
+%}
+
+### 2) Kafka 成功链路：查询事件状态
+GET {{orderBase}}/tools/spec11/kafka/events/{{spec11KafkaEventId}}
+
+### 3) Kafka DLQ 链路：发布一个必然失败到 DLQ 的事件
+POST {{orderBase}}/tools/spec11/kafka/publish
+Content-Type: application/json
+
+{
+  "userId": 1002,
+  "orderCode": "SPEC11-KAFKA-DLQ",
+  "failTimes": 9
+}
+
+> {%
+  client.global.set("spec11KafkaDlqEventId", response.body.eventId);
+%}
+
+### 4) Kafka DLQ 链路：查询事件状态，最终应看到 dlq_consumed
+GET {{orderBase}}/tools/spec11/kafka/events/{{spec11KafkaDlqEventId}}
+
+### 5) Beanstalkd 延时任务：使用 Delay 方式投递成功任务
+POST {{orderBase}}/tools/spec11/tasks/delay
+Content-Type: application/json
+
+{
+  "taskName": "check-order-timeout",
+  "payload": "delay-demo",
+  "delaySeconds": 5,
+  "failTimes": 0
+}
+
+> {%
+  client.global.set("spec11DelayTaskId", response.body.taskId);
+%}
+
+### 6) Beanstalkd 延时任务：查询 Delay 任务状态
+GET {{orderBase}}/tools/spec11/tasks/{{spec11DelayTaskId}}
+
+### 7) Beanstalkd 延时任务：发布一个需要重试 2 次的 Delay 任务
+POST {{orderBase}}/tools/spec11/tasks/delay
+Content-Type: application/json
+
+{
+  "taskName": "check-order-timeout-retry",
+  "payload": "delay-retry",
+  "delaySeconds": 1,
+  "failTimes": 2
+}
+
+> {%
+  client.global.set("spec11DelayRetryTaskId", response.body.taskId);
+%}
+
+### 8) Beanstalkd 延时任务：查询重试任务状态，History 中应能看到 retry
+GET {{orderBase}}/tools/spec11/tasks/{{spec11DelayRetryTaskId}}
+
+### 9) Beanstalkd 延时任务：使用 At（executeAtUnix精确时间） 方式投递
+# 执行前把 runAtUnix 改成“当前时间戳 + 5 秒”。
+POST {{orderBase}}/tools/spec11/tasks/delay
+Content-Type: application/json
+
+{
+  "taskName": "check-order-timeout-at",
+  "payload": "delay-at-demo",
+  "executeAtUnix": {{runAtUnix}},
+  "failTimes": 0
+}
+
+> {%
+  client.global.set("spec11DelayAtTaskId", response.body.taskId);
+%}
+
+### 10) Beanstalkd 延时任务：查询 At 任务状态
+GET {{orderBase}}/tools/spec11/tasks/{{spec11DelayAtTaskId}}

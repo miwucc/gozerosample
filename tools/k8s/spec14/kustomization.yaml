@@ -1,0 +1,18 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+resources:
+  - namespace.yaml
+  - secret-app.yaml
+  - configmap-ordercenter-rpc.yaml
+  - configmap-ordercenter-api.yaml
+  - configmap-usercenter-api.yaml
+  - configmap-main-gateway.yaml
+  - service-ordercenter-rpc.yaml
+  - service-ordercenter-api.yaml
+  - service-usercenter-api.yaml
+  - service-main-gateway.yaml
+  - deployment-ordercenter-rpc.yaml
+  - deployment-ordercenter-api.yaml
+  - deployment-usercenter-api.yaml
+  - deployment-main-gateway.yaml

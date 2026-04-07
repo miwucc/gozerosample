@@ -622,6 +622,278 @@ func (x *GetUserOrdersResp) GetOrders() []*OrderInfo {
 	return nil
 }
 
+type GetInstanceReq struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetInstanceReq) Reset() {
+	*x = GetInstanceReq{}
+	mi := &file_ordercenter_proto_msgTypes[13]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetInstanceReq) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetInstanceReq) ProtoMessage() {}
+
+func (x *GetInstanceReq) ProtoReflect() protoreflect.Message {
+	mi := &file_ordercenter_proto_msgTypes[13]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetInstanceReq.ProtoReflect.Descriptor instead.
+func (*GetInstanceReq) Descriptor() ([]byte, []int) {
+	return file_ordercenter_proto_rawDescGZIP(), []int{13}
+}
+
+type GetInstanceResp struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Instance      string                 `protobuf:"bytes,1,opt,name=instance,proto3" json:"instance,omitempty"`
+	ListenOn      string                 `protobuf:"bytes,2,opt,name=listenOn,proto3" json:"listenOn,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetInstanceResp) Reset() {
+	*x = GetInstanceResp{}
+	mi := &file_ordercenter_proto_msgTypes[14]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetInstanceResp) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetInstanceResp) ProtoMessage() {}
+
+func (x *GetInstanceResp) ProtoReflect() protoreflect.Message {
+	mi := &file_ordercenter_proto_msgTypes[14]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetInstanceResp.ProtoReflect.Descriptor instead.
+func (*GetInstanceResp) Descriptor() ([]byte, []int) {
+	return file_ordercenter_proto_rawDescGZIP(), []int{14}
+}
+
+func (x *GetInstanceResp) GetInstance() string {
+	if x != nil {
+		return x.Instance
+	}
+	return ""
+}
+
+func (x *GetInstanceResp) GetListenOn() string {
+	if x != nil {
+		return x.ListenOn
+	}
+	return ""
+}
+
+type SleepReq struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	SleepMs       int64                  `protobuf:"varint,1,opt,name=sleepMs,proto3" json:"sleepMs,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *SleepReq) Reset() {
+	*x = SleepReq{}
+	mi := &file_ordercenter_proto_msgTypes[15]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SleepReq) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SleepReq) ProtoMessage() {}
+
+func (x *SleepReq) ProtoReflect() protoreflect.Message {
+	mi := &file_ordercenter_proto_msgTypes[15]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SleepReq.ProtoReflect.Descriptor instead.
+func (*SleepReq) Descriptor() ([]byte, []int) {
+	return file_ordercenter_proto_rawDescGZIP(), []int{15}
+}
+
+func (x *SleepReq) GetSleepMs() int64 {
+	if x != nil {
+		return x.SleepMs
+	}
+	return 0
+}
+
+type SleepResp struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Instance      string                 `protobuf:"bytes,1,opt,name=instance,proto3" json:"instance,omitempty"`
+	SleptMs       int64                  `protobuf:"varint,2,opt,name=sleptMs,proto3" json:"sleptMs,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *SleepResp) Reset() {
+	*x = SleepResp{}
+	mi := &file_ordercenter_proto_msgTypes[16]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SleepResp) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SleepResp) ProtoMessage() {}
+
+func (x *SleepResp) ProtoReflect() protoreflect.Message {
+	mi := &file_ordercenter_proto_msgTypes[16]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SleepResp.ProtoReflect.Descriptor instead.
+func (*SleepResp) Descriptor() ([]byte, []int) {
+	return file_ordercenter_proto_rawDescGZIP(), []int{16}
+}
+
+func (x *SleepResp) GetInstance() string {
+	if x != nil {
+		return x.Instance
+	}
+	return ""
+}
+
+func (x *SleepResp) GetSleptMs() int64 {
+	if x != nil {
+		return x.SleptMs
+	}
+	return 0
+}
+
+type FailReq struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Reason        string                 `protobuf:"bytes,1,opt,name=reason,proto3" json:"reason,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *FailReq) Reset() {
+	*x = FailReq{}
+	mi := &file_ordercenter_proto_msgTypes[17]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *FailReq) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*FailReq) ProtoMessage() {}
+
+func (x *FailReq) ProtoReflect() protoreflect.Message {
+	mi := &file_ordercenter_proto_msgTypes[17]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use FailReq.ProtoReflect.Descriptor instead.
+func (*FailReq) Descriptor() ([]byte, []int) {
+	return file_ordercenter_proto_rawDescGZIP(), []int{17}
+}
+
+func (x *FailReq) GetReason() string {
+	if x != nil {
+		return x.Reason
+	}
+	return ""
+}
+
+type FailResp struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Ok            bool                   `protobuf:"varint,1,opt,name=ok,proto3" json:"ok,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *FailResp) Reset() {
+	*x = FailResp{}
+	mi := &file_ordercenter_proto_msgTypes[18]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *FailResp) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*FailResp) ProtoMessage() {}
+
+func (x *FailResp) ProtoReflect() protoreflect.Message {
+	mi := &file_ordercenter_proto_msgTypes[18]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use FailResp.ProtoReflect.Descriptor instead.
+func (*FailResp) Descriptor() ([]byte, []int) {
+	return file_ordercenter_proto_rawDescGZIP(), []int{18}
+}
+
+func (x *FailResp) GetOk() bool {
+	if x != nil {
+		return x.Ok
+	}
+	return false
+}
+
 var File_ordercenter_proto protoreflect.FileDescriptor
 
 const file_ordercenter_proto_rawDesc = "" +
@@ -655,11 +927,27 @@ const file_ordercenter_proto_rawDesc = "" +
 	"\x10GetUserOrdersReq\x12\x16\n" +
 	"\x06userId\x18\x01 \x01(\x03R\x06userId\"C\n" +
 	"\x11GetUserOrdersResp\x12.\n" +
-	"\x06orders\x18\x01 \x03(\v2\x16.ordercenter.OrderInfoR\x06orders2\xb5\x03\n" +
+	"\x06orders\x18\x01 \x03(\v2\x16.ordercenter.OrderInfoR\x06orders\"\x10\n" +
+	"\x0eGetInstanceReq\"I\n" +
+	"\x0fGetInstanceResp\x12\x1a\n" +
+	"\binstance\x18\x01 \x01(\tR\binstance\x12\x1a\n" +
+	"\blistenOn\x18\x02 \x01(\tR\blistenOn\"$\n" +
+	"\bSleepReq\x12\x18\n" +
+	"\asleepMs\x18\x01 \x01(\x03R\asleepMs\"A\n" +
+	"\tSleepResp\x12\x1a\n" +
+	"\binstance\x18\x01 \x01(\tR\binstance\x12\x18\n" +
+	"\asleptMs\x18\x02 \x01(\x03R\asleptMs\"!\n" +
+	"\aFailReq\x12\x16\n" +
+	"\x06reason\x18\x01 \x01(\tR\x06reason\"\x1a\n" +
+	"\bFailResp\x12\x0e\n" +
+	"\x02ok\x18\x01 \x01(\bR\x02ok2\xec\x04\n" +
 	"\vOrderCenter\x12?\n" +
 	"\bGetOrder\x12\x18.ordercenter.GetOrderReq\x1a\x19.ordercenter.GetOrderResp\x12N\n" +
 	"\rGetUserOrders\x12\x1d.ordercenter.GetUserOrdersReq\x1a\x1e.ordercenter.GetUserOrdersResp\x123\n" +
-	"\x04Ping\x12\x14.ordercenter.Request\x1a\x15.ordercenter.Response\x12J\n" +
+	"\x04Ping\x12\x14.ordercenter.Request\x1a\x15.ordercenter.Response\x12H\n" +
+	"\vGetInstance\x12\x1b.ordercenter.GetInstanceReq\x1a\x1c.ordercenter.GetInstanceResp\x126\n" +
+	"\x05Sleep\x12\x15.ordercenter.SleepReq\x1a\x16.ordercenter.SleepResp\x123\n" +
+	"\x04Fail\x12\x14.ordercenter.FailReq\x1a\x15.ordercenter.FailResp\x12J\n" +
 	"\vSendMessage\x12\x1b.ordercenter.SendMessageReq\x1a\x1c.ordercenter.SendMessageResp(\x01\x12G\n" +
 	"\n" +
 	"GetMessage\x12\x1a.ordercenter.GetMessageReq\x1a\x1b.ordercenter.GetMessageResp0\x01\x12K\n" +
@@ -677,7 +965,7 @@ func file_ordercenter_proto_rawDescGZIP() []byte {
 	return file_ordercenter_proto_rawDescData
 }
 
-var file_ordercenter_proto_msgTypes = make([]protoimpl.MessageInfo, 13)
+var file_ordercenter_proto_msgTypes = make([]protoimpl.MessageInfo, 19)
 var file_ordercenter_proto_goTypes = []any{
 	(*Request)(nil),           // 0: ordercenter.Request
 	(*Response)(nil),          // 1: ordercenter.Response
@@ -692,6 +980,12 @@ var file_ordercenter_proto_goTypes = []any{
 	(*GetMessageResp)(nil),    // 10: ordercenter.GetMessageResp
 	(*GetUserOrdersReq)(nil),  // 11: ordercenter.GetUserOrdersReq
 	(*GetUserOrdersResp)(nil), // 12: ordercenter.GetUserOrdersResp
+	(*GetInstanceReq)(nil),    // 13: ordercenter.GetInstanceReq
+	(*GetInstanceResp)(nil),   // 14: ordercenter.GetInstanceResp
+	(*SleepReq)(nil),          // 15: ordercenter.SleepReq
+	(*SleepResp)(nil),         // 16: ordercenter.SleepResp
+	(*FailReq)(nil),           // 17: ordercenter.FailReq
+	(*FailResp)(nil),          // 18: ordercenter.FailResp
 }
 var file_ordercenter_proto_depIdxs = []int32{
 	3,  // 0: ordercenter.GetOrderResp.order:type_name -> ordercenter.OrderInfo
@@ -699,17 +993,23 @@ var file_ordercenter_proto_depIdxs = []int32{
 	2,  // 2: ordercenter.OrderCenter.GetOrder:input_type -> ordercenter.GetOrderReq
 	11, // 3: ordercenter.OrderCenter.GetUserOrders:input_type -> ordercenter.GetUserOrdersReq
 	0,  // 4: ordercenter.OrderCenter.Ping:input_type -> ordercenter.Request
-	7,  // 5: ordercenter.OrderCenter.SendMessage:input_type -> ordercenter.SendMessageReq
-	9,  // 6: ordercenter.OrderCenter.GetMessage:input_type -> ordercenter.GetMessageReq
-	7,  // 7: ordercenter.OrderCenter.PushMessage:input_type -> ordercenter.SendMessageReq
-	4,  // 8: ordercenter.OrderCenter.GetOrder:output_type -> ordercenter.GetOrderResp
-	12, // 9: ordercenter.OrderCenter.GetUserOrders:output_type -> ordercenter.GetUserOrdersResp
-	1,  // 10: ordercenter.OrderCenter.Ping:output_type -> ordercenter.Response
-	8,  // 11: ordercenter.OrderCenter.SendMessage:output_type -> ordercenter.SendMessageResp
-	10, // 12: ordercenter.OrderCenter.GetMessage:output_type -> ordercenter.GetMessageResp
-	10, // 13: ordercenter.OrderCenter.PushMessage:output_type -> ordercenter.GetMessageResp
-	8,  // [8:14] is the sub-list for method output_type
-	2,  // [2:8] is the sub-list for method input_type
+	13, // 5: ordercenter.OrderCenter.GetInstance:input_type -> ordercenter.GetInstanceReq
+	15, // 6: ordercenter.OrderCenter.Sleep:input_type -> ordercenter.SleepReq
+	17, // 7: ordercenter.OrderCenter.Fail:input_type -> ordercenter.FailReq
+	7,  // 8: ordercenter.OrderCenter.SendMessage:input_type -> ordercenter.SendMessageReq
+	9,  // 9: ordercenter.OrderCenter.GetMessage:input_type -> ordercenter.GetMessageReq
+	7,  // 10: ordercenter.OrderCenter.PushMessage:input_type -> ordercenter.SendMessageReq
+	4,  // 11: ordercenter.OrderCenter.GetOrder:output_type -> ordercenter.GetOrderResp
+	12, // 12: ordercenter.OrderCenter.GetUserOrders:output_type -> ordercenter.GetUserOrdersResp
+	1,  // 13: ordercenter.OrderCenter.Ping:output_type -> ordercenter.Response
+	14, // 14: ordercenter.OrderCenter.GetInstance:output_type -> ordercenter.GetInstanceResp
+	16, // 15: ordercenter.OrderCenter.Sleep:output_type -> ordercenter.SleepResp
+	18, // 16: ordercenter.OrderCenter.Fail:output_type -> ordercenter.FailResp
+	8,  // 17: ordercenter.OrderCenter.SendMessage:output_type -> ordercenter.SendMessageResp
+	10, // 18: ordercenter.OrderCenter.GetMessage:output_type -> ordercenter.GetMessageResp
+	10, // 19: ordercenter.OrderCenter.PushMessage:output_type -> ordercenter.GetMessageResp
+	11, // [11:20] is the sub-list for method output_type
+	2,  // [2:11] is the sub-list for method input_type
 	2,  // [2:2] is the sub-list for extension type_name
 	2,  // [2:2] is the sub-list for extension extendee
 	0,  // [0:2] is the sub-list for field type_name
@@ -726,7 +1026,7 @@ func file_ordercenter_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_ordercenter_proto_rawDesc), len(file_ordercenter_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   13,
+			NumMessages:   19,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

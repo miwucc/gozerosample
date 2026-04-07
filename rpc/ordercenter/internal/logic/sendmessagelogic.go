@@ -47,7 +47,7 @@ func (l *SendMessageLogic) SendMessage(stream ordercenter.OrderCenter_SendMessag
 		}
 		count++ // 计数器递增
 		messages = append(messages, req.GetMessage())
-		logx.Info("Received message %d: %s", count, req.GetMessage()) // 打印计数和消息内容
+		logx.Infof("Received message %d: %s", count, req.GetMessage()) // 打印计数和消息内容
 	}
 
 	// 处理业务逻辑

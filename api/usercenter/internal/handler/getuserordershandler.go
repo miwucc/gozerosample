@@ -10,6 +10,7 @@ import (
 	"gozerosample/api/usercenter/internal/logic"
 	"gozerosample/api/usercenter/internal/svc"
 	"gozerosample/api/usercenter/internal/types"
+	"gozerosample/rpc/ordercenter/ordercenterclient"
 )
 
 func GetUserOrdersHandler(svcCtx *svc.ServiceContext) http.HandlerFunc {
@@ -19,13 +20,28 @@ func GetUserOrdersHandler(svcCtx *svc.ServiceContext) http.HandlerFunc {
 			httpx.ErrorCtx(r.Context(), w, err)
 			return
 		}
-
-		l := logic.NewGetUserOrdersLogic(r.Context(), svcCtx)
-		resp, err := l.GetUserOrders(&req)
+		jwtUserID, err := userIDFromJwtContext(r.Context())
 		if err != nil {
 			httpx.ErrorCtx(r.Context(), w, err)
+			return
+		}
+		if req.UserId != jwtUserID {
+			http.Error(w, "forbidden: userId mismatch", http.StatusForbidden)
+			return
+		}
+
+		// Per-request metadata overrides default rpc metadata in client interceptor.
+		ctx := ordercenterclient.WithCallMeta(r.Context(), ordercenterclient.Meta{
+			JwtToken: bearerToken(r.Header.Get("Authorization")),
+			UserId:   jwtUserID,
+		})
+
+		l := logic.NewGetUserOrdersLogic(ctx, svcCtx)
+		resp, err := l.GetUserOrders(&req)
+		if err != nil {
+			httpx.ErrorCtx(ctx, w, err)
 		} else {
-			httpx.OkJsonCtx(r.Context(), w, resp)
+			httpx.OkJsonCtx(ctx, w, resp)
 		}
 	}
 }

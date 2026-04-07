@@ -1,0 +1,16 @@
+{
+  "eventId": "evt-1775234520430665000-1-250",
+  "eventType": "order.created",
+  "bizId": "SPEC11-KAFKA-OK",
+  "status": "consumed",
+  "lastAttempt": 0,
+  "retryCount": 0,
+  "inDlq": false,
+  "lastError": "",
+  "updatedAt": "2026-04-04 00:42:01",
+  "history": [
+    "2026-04-04 00:42:01 | message consumed successfully, attempt=0",
+    "2026-04-04 00:42:01 | consumer received message, attempt=0",
+    "2026-04-04 00:42:00 | published to kafka topic"
+  ]
+}

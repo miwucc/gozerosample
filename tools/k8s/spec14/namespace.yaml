@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: spec14
+  labels:
+    app.kubernetes.io/part-of: gozerosample
+    app.kubernetes.io/name: spec14

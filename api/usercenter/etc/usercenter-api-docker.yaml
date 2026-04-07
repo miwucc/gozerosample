@@ -1,0 +1,73 @@
+Name: usercenter-api
+Host: 0.0.0.0
+Port: 8889
+Timeout: 3000
+
+DevServer:
+  Enabled: true
+  Port: 9092
+  HealthPath: /healthz
+  MetricsPath: /metrics
+  EnableMetrics: true
+
+DB:
+  # 外部中间件模式：通过宿主机端口访问你单独启动的 MySQL。
+  DataSource: root:123456@tcp(host.docker.internal:3306)/gozerosample?charset=utf8&parseTime=true&loc=Asia%2FShanghai&time_zone=%27%2B08:00%27
+  Replicas:
+    - root:123456@tcp(host.docker.internal:3306)/gozerosample?charset=utf8&parseTime=true&loc=Asia%2FShanghai&time_zone=%27%2B08:00%27
+  Policy: round-robin
+
+Auth:
+  AccessSecret: "shared-access-secret-change-me"
+  AccessExpire: 86400
+  RefreshSecret: "shared-refresh-secret-change-me"
+  RefreshExpire: 604800
+
+IdGen:
+  Etcd:
+    Enabled: true
+    Endpoints:
+      - host.docker.internal:2379
+    DialTimeoutMs: 3000
+    LeaseTTL: 30
+    Prefix: /gozerosample/idgen/snowflake/workers
+    WorkerIDBits: 10
+    SequenceBits: 12
+    EpochMs: 1704067200000
+
+OrderCenterRpc:
+  Etcd:
+    Hosts:
+      - host.docker.internal:2379
+    Key: ordercenter.rpc
+    Timeout: 2000
+    KeepaliveTime: 20000
+
+Log:
+  ServiceName: usercenter-api
+  Mode: file
+  Encoding: json
+  Path: /app/logs/usercenter-api
+  Level: info
+  Rotation: daily
+  KeepDays: 7
+  MaxBackups: 10
+  Compress: true
+  Stat: true
+
+Spec5:
+  RateLimit:
+    Enabled: true
+    Debug: true
+    Redis:
+      Host: host.docker.internal:6379
+      Type: node
+      Pass: ""
+    Token:
+      Rate: 5
+      Burst: 10
+      KeyPrefix: "spec5:rl:token:"
+    Period:
+      PeriodSeconds: 10
+      Quota: 5
+      KeyPrefix: "spec5:rl:period:"

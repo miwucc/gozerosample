@@ -17,3 +17,34 @@
 {"@timestamp":"2026-02-27T00:21:33.086+08:00","caller":"ordercenter/ordercenter.go:66","content":"logc 错误ERROR消息{error_code 500}","level":"error","path":"/user/info"}
 {"@timestamp":"2026-02-27T00:21:33.086+08:00","caller":"ordercenter/ordercenter.go:71","content":"logx 错误ERROR消息","level":"error"}
 {"@timestamp":"2026-03-07T12:07:47.060+08:00","caller":"rest/server.go:333","content":"listen tcp 0.0.0.0:8888: bind: address already in use","level":"error"}
+{"@timestamp":"2026-03-11T11:38:01.985+08:00","caller":"ordercenter/ordercenter.go:66","content":"logc 错误ERROR消息{error_code 500}","level":"error","path":"/user/info"}
+{"@timestamp":"2026-03-11T11:38:01.985+08:00","caller":"ordercenter/ordercenter.go:71","content":"logx 错误ERROR消息","level":"error"}
+{"@timestamp":"2026-03-11T11:38:35.376+08:00","caller":"devserver/server.go:73","content":"listen tcp :9091: bind: address already in use","level":"error"}
+{"@timestamp":"2026-03-11T11:38:35.376+08:00","caller":"rest/server.go:333","content":"listen tcp 0.0.0.0:8888: bind: address already in use","level":"error"}
+{"@timestamp":"2026-03-11T11:41:41.222+08:00","caller":"ordercenter/ordercenter.go:66","content":"logc 错误ERROR消息{error_code 500}","level":"error","path":"/user/info"}
+{"@timestamp":"2026-03-11T11:41:41.222+08:00","caller":"ordercenter/ordercenter.go:71","content":"logx 错误ERROR消息","level":"error"}
+{"@timestamp":"2026-03-26T20:20:20.011+08:00","caller":"ordercenter/ordercenter.go:66","content":"logc 错误ERROR消息{error_code 500}","level":"error","path":"/user/info"}
+{"@timestamp":"2026-03-26T20:20:20.011+08:00","caller":"ordercenter/ordercenter.go:71","content":"logx 错误ERROR消息","level":"error"}
+{"@timestamp":"2026-03-26T20:23:32.789+08:00","caller":"ordercenter/ordercenter.go:66","content":"logc 错误ERROR消息{error_code 500}","level":"error","path":"/user/info"}
+{"@timestamp":"2026-03-26T20:23:32.789+08:00","caller":"ordercenter/ordercenter.go:71","content":"logx 错误ERROR消息","level":"error"}
+{"@timestamp":"2026-03-26T21:27:54.528+08:00","caller":"ordercenter/ordercenter.go:66","content":"logc 错误ERROR消息{error_code 500}","level":"error","path":"/user/info"}
+{"@timestamp":"2026-03-26T21:27:54.528+08:00","caller":"ordercenter/ordercenter.go:71","content":"logx 错误ERROR消息","level":"error"}
+{"@timestamp":"2026-03-26T21:34:46.966+08:00","caller":"ordercenter/ordercenter.go:66","content":"logc 错误ERROR消息{error_code 500}","level":"error","path":"/user/info"}
+{"@timestamp":"2026-03-26T21:34:46.966+08:00","caller":"ordercenter/ordercenter.go:71","content":"logx 错误ERROR消息","level":"error"}
+{"@timestamp":"2026-03-26T22:00:24.513+08:00","caller":"handler/authhandler.go:103","content":"authorize failed: no token present in request\n=> GET /orders/1 HTTP/1.1\r\nHost: 127.0.0.1:8888\r\nAccept: */*\r\nAccept-Encoding: br, deflate, gzip, x-gzip\r\nUser-Agent: IntelliJ HTTP Client/GoLand 2025.1.7\r\n\r\n","level":"error","span":"1d21cd3b25dea018","trace":"9bf0714d9c859cc4938d50b9018841c6"}
+{"@timestamp":"2026-03-30T00:39:12.035+08:00","caller":"ordercenter/ordercenter.go:66","content":"logc 错误ERROR消息{error_code 500}","level":"error","path":"/user/info"}
+{"@timestamp":"2026-03-30T00:39:12.035+08:00","caller":"ordercenter/ordercenter.go:71","content":"logx 错误ERROR消息","level":"error"}
+{"@timestamp":"2026-03-30T00:50:08.852+08:00","caller":"ordercenter/ordercenter.go:66","content":"logc 错误ERROR消息{error_code 500}","level":"error","path":"/user/info"}
+{"@timestamp":"2026-03-30T00:50:08.852+08:00","caller":"ordercenter/ordercenter.go:71","content":"logx 错误ERROR消息","level":"error"}
+{"@timestamp":"2026-03-30T15:07:17.489+08:00","caller":"ordercenter/ordercenter.go:66","content":"logc 错误ERROR消息{error_code 500}","level":"error","path":"/user/info"}
+{"@timestamp":"2026-03-30T15:07:17.489+08:00","caller":"ordercenter/ordercenter.go:71","content":"logx 错误ERROR消息","level":"error"}
+{"@timestamp":"2026-03-31T16:15:53.206+08:00","caller":"ordercenter/ordercenter.go:71","content":"logc 错误ERROR消息{error_code 500}","level":"error","listenOn":"0.0.0.0:8888","path":"/user/info","service":"ordercenter-api"}
+{"@timestamp":"2026-03-31T16:15:53.207+08:00","caller":"ordercenter/ordercenter.go:76","content":"logx 错误ERROR消息","level":"error","listenOn":"0.0.0.0:8888","service":"ordercenter-api"}
+{"@timestamp":"2026-04-01T23:19:46.676+08:00","caller":"ordercenter/ordercenter.go:71","content":"logc 错误ERROR消息{error_code 500}","level":"error","listenOn":"0.0.0.0:8888","path":"/user/info","service":"ordercenter-api"}
+{"@timestamp":"2026-04-01T23:19:46.677+08:00","caller":"ordercenter/ordercenter.go:76","content":"logx 错误ERROR消息","level":"error","listenOn":"0.0.0.0:8888","service":"ordercenter-api"}
+{"@timestamp":"2026-04-03T20:47:21.241+08:00","caller":"ordercenter/ordercenter.go:71","content":"logc 错误ERROR消息{error_code 500}","level":"error","listenOn":"0.0.0.0:8888","path":"/user/info","service":"ordercenter-api"}
+{"@timestamp":"2026-04-03T20:47:21.241+08:00","caller":"ordercenter/ordercenter.go:76","content":"logx 错误ERROR消息","level":"error","listenOn":"0.0.0.0:8888","service":"ordercenter-api"}
+{"@timestamp":"2026-04-04T00:40:59.636+08:00","caller":"ordercenter/ordercenter.go:71","content":"logc 错误ERROR消息{error_code 500}","level":"error","listenOn":"0.0.0.0:8888","path":"/user/info","service":"ordercenter-api"}
+{"@timestamp":"2026-04-04T00:40:59.637+08:00","caller":"ordercenter/ordercenter.go:76","content":"logx 错误ERROR消息","level":"error","listenOn":"0.0.0.0:8888","service":"ordercenter-api"}
+{"@timestamp":"2026-04-04T00:41:31.391+08:00","caller":"ordercenter/ordercenter.go:71","content":"logc 错误ERROR消息{error_code 500}","level":"error","listenOn":"0.0.0.0:8888","path":"/user/info","service":"ordercenter-api"}
+{"@timestamp":"2026-04-04T00:41:31.391+08:00","caller":"ordercenter/ordercenter.go:76","content":"logx 错误ERROR消息","level":"error","listenOn":"0.0.0.0:8888","service":"ordercenter-api"}

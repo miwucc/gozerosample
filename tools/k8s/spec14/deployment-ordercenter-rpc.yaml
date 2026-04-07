@@ -1,0 +1,75 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ordercenter-rpc
+  namespace: spec14
+  labels:
+    app: ordercenter-rpc
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: ordercenter-rpc
+  template:
+    metadata:
+      labels:
+        app: ordercenter-rpc
+    spec:
+      containers:
+        - name: ordercenter-rpc
+          image: gozerosample/ordercenter-rpc:dev
+          imagePullPolicy: IfNotPresent
+          command: ["/app/ordercenter-rpc"]
+          args: ["-f", "/app/etc/ordercenter-rpc-k8s.yaml"]
+          env:
+            - name: ACCESS_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: app-secrets
+                  key: access-secret
+          ports:
+            - containerPort: 8080
+              name: grpc
+            - containerPort: 6470
+              name: health
+          volumeMounts:
+            - name: config
+              mountPath: /app/etc/ordercenter-rpc-k8s.yaml
+              subPath: ordercenter-rpc-k8s.yaml
+            - name: logs
+              mountPath: /app/logs
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: 6470
+            initialDelaySeconds: 10
+            periodSeconds: 10
+            timeoutSeconds: 3
+            failureThreshold: 3
+          readinessProbe:
+            httpGet:
+              path: /healthz
+              port: 6470
+            initialDelaySeconds: 5
+            periodSeconds: 5
+            timeoutSeconds: 3
+            failureThreshold: 3
+          startupProbe:
+            httpGet:
+              path: /healthz
+              port: 6470
+            failureThreshold: 30
+            periodSeconds: 2
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: 500m
+              memory: 512Mi
+      volumes:
+        - name: config
+          configMap:
+            name: ordercenter-rpc-config
+        - name: logs
+          emptyDir: {}

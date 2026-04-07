@@ -15,9 +15,54 @@ func RegisterHandlers(server *rest.Server, serverCtx *svc.ServiceContext) {
 	server.AddRoutes(
 		[]rest.Route{
 			{
+				Method:  http.MethodPost,
+				Path:    "/files/upload",
+				Handler: UploadFileHandler(serverCtx),
+			},
+			{
+				Method:  http.MethodGet,
+				Path:    "/tools/public-ip",
+				Handler: QueryPublicIPHandler(serverCtx),
+			},
+			{
+				Method:  http.MethodGet,
+				Path:    "/tools/spec11/kafka/events/:eventId",
+				Handler: Spec11KafkaStatusHandler(serverCtx),
+			},
+			{
+				Method:  http.MethodPost,
+				Path:    "/tools/spec11/kafka/publish",
+				Handler: Spec11KafkaPublishHandler(serverCtx),
+			},
+			{
+				Method:  http.MethodGet,
+				Path:    "/tools/spec11/tasks/:taskId",
+				Handler: Spec11TaskStatusHandler(serverCtx),
+			},
+			{
+				Method:  http.MethodPost,
+				Path:    "/tools/spec11/tasks/delay",
+				Handler: Spec11DelayTaskHandler(serverCtx),
+			},
+		},
+	)
+
+	server.AddRoutes(
+		[]rest.Route{
+			{
+				Method:  http.MethodGet,
+				Path:    "/order-details/:id",
+				Handler: QueryOrderDetailHandler(serverCtx),
+			},
+			{
 				Method:  http.MethodGet,
 				Path:    "/orders/:id",
 				Handler: QueryOrderHandler(serverCtx),
+			},
+			{
+				Method:  http.MethodGet,
+				Path:    "/orders/code/:orderCode",
+				Handler: QueryOrderByCodeHandler(serverCtx),
 			},
 			{
 				Method:  http.MethodGet,
@@ -29,6 +74,12 @@ func RegisterHandlers(server *rest.Server, serverCtx *svc.ServiceContext) {
 				Path:    "/orders/create",
 				Handler: CreateOrderHandler(serverCtx),
 			},
+			{
+				Method:  http.MethodGet,
+				Path:    "/orders/user/:userId",
+				Handler: QueryOrdersByUserHandler(serverCtx),
+			},
 		},
+		rest.WithJwt(serverCtx.Config.Auth.AccessSecret),
 	)
 }

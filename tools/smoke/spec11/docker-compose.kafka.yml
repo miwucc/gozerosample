@@ -1,0 +1,34 @@
+services:
+  kafka-v25-3-10:
+    image: docker.redpanda.com/redpandadata/redpanda:v25.3.10
+    container_name: kafka-v25-3-10
+    platform: linux/arm64/v8
+    command:
+      - redpanda
+      - start
+      - --overprovisioned
+      - --smp
+      - "1"
+      - --memory
+      - 512M
+      - --reserve-memory
+      - 0M
+      - --check=false
+      - --kafka-addr
+      - INTERNAL://0.0.0.0:9092,EXTERNAL://0.0.0.0:29092
+      - --advertise-kafka-addr
+      - INTERNAL://kafka-v25-3-10:9092,EXTERNAL://127.0.0.1:29092
+    ports:
+      - "29092:29092"
+
+  kafka-ui-v0-7-2:
+    image: provectuslabs/kafka-ui:v0.7.2
+    container_name: kafka-ui-v0-7-2
+    platform: linux/arm64/v8
+    depends_on:
+      - kafka-v25-3-10
+    ports:
+      - "8086:8080"
+    environment:
+      KAFKA_CLUSTERS_0_NAME: kafka-v25-3-10
+      KAFKA_CLUSTERS_0_BOOTSTRAPSERVERS: kafka-v25-3-10:9092

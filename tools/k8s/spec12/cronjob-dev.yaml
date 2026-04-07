@@ -1,0 +1,43 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: spec12-print-dev
+  namespace: spec12
+  labels:
+    app: spec12-job
+spec:
+  schedule: "*/2 * * * *"
+  # Forbid: 上一次未完成时不启动下一次，避免重叠执行。
+  concurrencyPolicy: Forbid
+  startingDeadlineSeconds: 120
+  successfulJobsHistoryLimit: 3
+  failedJobsHistoryLimit: 3
+  suspend: false
+  jobTemplate:
+    spec:
+      backoffLimit: 1
+      template:
+        metadata:
+          labels:
+            app: spec12-job
+        spec:
+          restartPolicy: Never
+          containers:
+            - name: spec12-job
+              image: spec12-job:dev
+              imagePullPolicy: IfNotPresent
+              env:
+                - name: POD_NAME
+                  valueFrom:
+                    fieldRef:
+                      fieldPath: metadata.name
+              command: ["/app/spec12-job"]
+              args:
+                - "-f"
+                - "/app/etc/spec12-job.yaml"
+                - "print-demo"
+                - "--job-name=spec12-cron-dev"
+                - "--shard-total=4"
+                - "--shard-index=0"
+                - "--sleep-seconds=1"
+

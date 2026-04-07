@@ -1,0 +1,23 @@
+{
+  "eventId": "evt-1775234553659164000-2-687",
+  "eventType": "order.created",
+  "bizId": "SPEC11-KAFKA-DLQ",
+  "status": "dlq_consumed",
+  "lastAttempt": 3,
+  "retryCount": 3,
+  "inDlq": true,
+  "lastError": "simulated kafka consume failure, attempt=3 failTimes=9",
+  "updatedAt": "2026-04-04 00:42:40",
+  "history": [
+    "2026-04-04 00:42:40 | dlq consumer received message",
+    "2026-04-04 00:42:40 | message sent to dlq, reason=simulated kafka consume failure, attempt=3 failTimes=9",
+    "2026-04-04 00:42:39 | consumer received message, attempt=3",
+    "2026-04-04 00:42:38 | consume failed, republish retry attempt=3, reason=simulated kafka consume failure, attempt=2 failTimes=9",
+    "2026-04-04 00:42:37 | consumer received message, attempt=2",
+    "2026-04-04 00:42:37 | consume failed, republish retry attempt=2, reason=simulated kafka consume failure, attempt=1 failTimes=9",
+    "2026-04-04 00:42:36 | consumer received message, attempt=1",
+    "2026-04-04 00:42:35 | consume failed, republish retry attempt=1, reason=simulated kafka consume failure, attempt=0 failTimes=9",
+    "2026-04-04 00:42:34 | consumer received message, attempt=0",
+    "2026-04-04 00:42:33 | published to kafka topic"
+  ]
+}

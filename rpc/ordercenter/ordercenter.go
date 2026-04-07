@@ -3,8 +3,11 @@ package main
 import (
 	"flag"
 	"fmt"
+	"os"
+	"strings"
 
 	"gozerosample/rpc/ordercenter/internal/config"
+	"gozerosample/rpc/ordercenter/internal/interceptor"
 	"gozerosample/rpc/ordercenter/internal/server"
 	"gozerosample/rpc/ordercenter/internal/svc"
 	"gozerosample/rpc/ordercenter/pb/ordercenter"
@@ -24,6 +27,7 @@ func main() {
 	var c config.Config
 	//把配置文件信息读取到config.Config的变量c中
 	conf.MustLoad(*configFile, &c)
+	applyEnvOverrides(&c)
 	//创建一个ServiceContext
 	ctx := svc.NewServiceContext(c)
 
@@ -42,9 +46,29 @@ func main() {
 			reflection.Register(grpcServer)
 		}
 	})
+
+	// Custom interceptor chain for spec4:
+	// auth first, then structured logging.
+	//一元拦截器链注册
+	s.AddUnaryInterceptors(
+		interceptor.UnaryAuthInterceptor(c.RpcAuth),
+		interceptor.UnaryLogInterceptor,
+	)
+	//流式拦截器链注册
+	s.AddStreamInterceptors(
+		interceptor.StreamAuthInterceptor(c.RpcAuth),
+		interceptor.StreamLogInterceptor,
+	)
 	// 确保在函数退出时停止服务器
 	defer s.Stop()
 
 	fmt.Printf("Starting rpc server at %s...\n", c.ListenOn)
 	s.Start()
+}
+
+func applyEnvOverrides(c *config.Config) {
+	// K8s 发布时通过 Secret 注入 RPC 认证密钥，避免写死在配置文件。
+	if v := strings.TrimSpace(os.Getenv("ACCESS_SECRET")); v != "" {
+		c.RpcAuth.AccessSecret = v
+	}
 }

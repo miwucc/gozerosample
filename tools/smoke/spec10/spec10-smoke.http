@@ -1,0 +1,101 @@
+### spec10 手动冒烟（配置中心：etcd + nacos）
+### 先确保 usercenter-api / ordercenter-api / ordercenter-rpc 已启动
+### 然后按 README 中命令分别启动 gateway（etcd 或 nacos 模式）
+### 这份文件分两段：
+### A. 基础链路验证
+### B. 配置中心变更验证（重启网关后观察：成功 -> 失败 -> 恢复）
+
+@gatewayBase = http://127.0.0.1:8890
+@userId = 1
+
+### 1) 通过网关登录（适用于 etcd 模式 / nacos 模式）
+POST {{gatewayBase}}/api/usercenter/auth/login
+Content-Type: application/json
+
+{
+  "userId": {{userId}}
+}
+
+> {%
+client.global.set("spec10Token", response.body.token);
+%}
+
+### 2) 通过网关调用 gRPC ping（验证 HTTP -> gRPC 链路）
+POST {{gatewayBase}}/api/rpc/ordercenter/ping
+Content-Type: application/json
+Authorization: Bearer {{spec10Token}}
+
+{
+  "ping": "spec10-manual"
+}
+
+### 3) 查看网关健康检查
+GET http://127.0.0.1:9095/healthz
+
+### -----------------------------
+### B. 动态变更验证（etcd / nacos 二选一）
+### -----------------------------
+### 4) 先确认当前 token 可以调用成功（期望 200）
+POST {{gatewayBase}}/api/rpc/ordercenter/ping
+Content-Type: application/json
+Authorization: Bearer {{spec10Token}}
+
+{
+  "ping": "before-secret-change"
+}
+
+### 5) 在终端执行（etcd 模式）：
+###    1) 把 tools/smoke/spec10/gateway-config.yaml 里的 Auth.AccessSecret 改成错误值
+###    2) ./tools/smoke/spec10/publish_etcd_config.sh
+###    3) 重启 gateway（仍然使用 etcd bootstrap）
+###
+###    或（nacos 模式）：
+###    1) 把 tools/smoke/spec10/gateway-config.yaml 里的 Auth.AccessSecret 改成错误值
+###    2) ./tools/smoke/spec10/publish_nacos_config.sh
+###    3) 重启 gateway（仍然使用 nacos bootstrap）
+###
+###    再重新登录拿 token（因为旧 token 可能已过期或状态不一致）
+POST {{gatewayBase}}/api/usercenter/auth/login
+Content-Type: application/json
+
+{
+  "userId": {{userId}}
+}
+
+> {%
+client.global.set("spec10TokenAfterBadSecret", response.body.token);
+%}
+
+### 6) 再调 ping（期望非 200，通常是 401/50x）
+POST {{gatewayBase}}/api/rpc/ordercenter/ping
+Content-Type: application/json
+Authorization: Bearer {{spec10TokenAfterBadSecret}}
+
+{
+  "ping": "after-bad-secret-change"
+}
+
+### 7) 把 Auth.AccessSecret 改回 shared-access-secret-change-me 并重新发布
+###    etcd:  ./tools/smoke/spec10/publish_etcd_config.sh
+###    nacos: ./tools/smoke/spec10/publish_nacos_config.sh
+###    然后重启 gateway（使用原 bootstrap）
+###    再登录拿 token
+POST {{gatewayBase}}/api/usercenter/auth/login
+Content-Type: application/json
+
+{
+  "userId": {{userId}}
+}
+
+> {%
+client.global.set("spec10TokenRecovered", response.body.token);
+%}
+
+### 8) 再调 ping（期望恢复 200）
+POST {{gatewayBase}}/api/rpc/ordercenter/ping
+Content-Type: application/json
+Authorization: Bearer {{spec10TokenRecovered}}
+
+{
+  "ping": "after-secret-restore"
+}

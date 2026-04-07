@@ -15,10 +15,109 @@ func RegisterHandlers(server *rest.Server, serverCtx *svc.ServiceContext) {
 	server.AddRoutes(
 		[]rest.Route{
 			{
+				Method:  http.MethodPost,
+				Path:    "/auth/login",
+				Handler: LoginHandler(serverCtx),
+			},
+			{
+				Method:  http.MethodPost,
+				Path:    "/auth/refresh",
+				Handler: RefreshTokenHandler(serverCtx),
+			},
+			{
+				Method:  http.MethodGet,
+				Path:    "/tools/snowflake/next",
+				Handler: SnowflakeNextHandler(serverCtx),
+			},
+			{
+				Method:  http.MethodGet,
+				Path:    "/tools/spec5/http/sleep",
+				Handler: Spec5HttpSleepHandler(serverCtx),
+			},
+			{
+				Method:  http.MethodGet,
+				Path:    "/tools/spec5/load/work",
+				Handler: Spec5LoadWorkHandler(serverCtx),
+			},
+			{
+				Method:  http.MethodGet,
+				Path:    "/tools/spec8/observe/busy",
+				Handler: Spec8ObserveBusyHandler(serverCtx),
+			},
+			{
+				Method:  http.MethodPost,
+				Path:    "/users/register",
+				Handler: UserRegisterHandler(serverCtx),
+			},
+		},
+	)
+
+	server.AddRoutes(
+		[]rest.Route{
+			{
+				Method:  http.MethodGet,
+				Path:    "/tools/spec5/breaker/fallback",
+				Handler: Spec5BreakerFallbackHandler(serverCtx),
+			},
+			{
+				Method:  http.MethodGet,
+				Path:    "/tools/spec5/breaker/raw",
+				Handler: Spec5BreakerRawHandler(serverCtx),
+			},
+			{
+				Method:  http.MethodGet,
+				Path:    "/tools/spec5/lb/instances",
+				Handler: Spec5LbInstancesHandler(serverCtx),
+			},
+			{
+				Method:  http.MethodGet,
+				Path:    "/tools/spec5/timeout/rpc",
+				Handler: Spec5RpcTimeoutHandler(serverCtx),
+			},
+			{
+				Method:  http.MethodGet,
+				Path:    "/tools/spec6/log/demo",
+				Handler: Spec6LogDemoHandler(serverCtx),
+			},
+			{
 				Method:  http.MethodGet,
 				Path:    "/user/:userId/orders",
 				Handler: GetUserOrdersHandler(serverCtx),
 			},
+			{
+				Method:  http.MethodGet,
+				Path:    "/users/:id",
+				Handler: QueryUserHandler(serverCtx),
+			},
 		},
+		rest.WithJwt(serverCtx.Config.Auth.AccessSecret),
+	)
+
+	server.AddRoutes(
+		rest.WithMiddlewares(
+			[]rest.Middleware{serverCtx.Spec5TokenLimit},
+			[]rest.Route{
+				{
+					Method:  http.MethodGet,
+					Path:    "/tools/spec5/ratelimit/token",
+					Handler: Spec5RateLimitTokenHandler(serverCtx),
+				},
+			}...,
+		),
+		rest.WithJwt(serverCtx.Config.Auth.AccessSecret),
+	)
+
+	server.AddRoutes(
+		rest.WithMiddlewares(
+			[]rest.Middleware{serverCtx.Spec5PeriodLimit},
+			[]rest.Route{
+				{
+					Method:  http.MethodGet,
+					Path:    "/tools/spec5/ratelimit/period",
+					Handler: Spec5RateLimitPeriodHandler(serverCtx),
+				},
+			}...,
+		),
+		rest.WithJwt(serverCtx.Config.Auth.AccessSecret),
 	)
 }

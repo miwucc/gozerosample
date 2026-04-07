@@ -1,0 +1,56 @@
+Name: ordercenter-api
+Host: 0.0.0.0
+Port: 8888
+Timeout: 60000
+
+DevServer:
+  Enabled: true
+  Port: 9091
+  HealthPath: /healthz
+  MetricsPath: /metrics
+  EnableMetrics: true
+
+DB:
+  # 外部中间件模式：通过宿主机端口访问你单独启动的 MySQL。
+  DataSource: root:123456@tcp(host.docker.internal:3306)/gozerosample?charset=utf8&parseTime=true&loc=Asia%2FShanghai&time_zone=%27%2B08:00%27
+  Replicas:
+    - root:123456@tcp(host.docker.internal:3306)/gozerosample?charset=utf8&parseTime=true&loc=Asia%2FShanghai&time_zone=%27%2B08:00%27
+  Policy: round-robin
+
+Auth:
+  AccessSecret: "shared-access-secret-change-me"
+
+Upload:
+  Dir: /app/uploads
+  MaxSizeMB: 10
+
+Log:
+  Mode: file
+  Encoding: json
+  Path: /app/logs/ordercenter-api
+  Level: info
+  Compress: true
+  KeepDays: 7
+
+Cache:
+  - Host: host.docker.internal:6379
+    Type: node
+    Pass: ""
+
+Spec11:
+  # spec13 主要验证 Docker 部署链路，默认关闭 MQ 依赖，避免额外启动 Kafka/Beanstalkd。
+  Enabled: false
+  Kafka:
+    Brokers:
+      - redpanda:29092
+    Topic: spec11.order.created
+    DlqTopic: spec11.order.created.dlq
+    MaxRetry: 3
+  Dq:
+    Endpoint: beanstalkd:11300
+    DelayTube: spec11.delay.check
+    RetryDelaySeconds: 3
+  State:
+    Redis:
+      Host: host.docker.internal:6379
+      Type: node

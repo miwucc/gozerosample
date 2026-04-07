@@ -10,8 +10,31 @@ type CreateOrderReq struct {
 }
 
 type CreateOrderResp struct {
-	Id    int64     `json:"id"`
+	Id       int64     `json:"id"`
+	DetailId int64     `json:"detailId"`
+	Order    OrderInfo `json:"order"`
+}
+
+type GetOrderByCodeReq struct {
+	OrderCode string `path:"orderCode"`
+}
+
+type GetOrderByCodeResp struct {
 	Order OrderInfo `json:"order"`
+}
+
+type GetOrderDetailReq struct {
+	Id int64 `path:"id"`
+}
+
+type GetOrderDetailResp struct {
+	Id        int64  `json:"id"`
+	OrderId   int64  `json:"orderId"`
+	SkuId     int64  `json:"skuId"`
+	SkuName   string `json:"skuName"`
+	UnitPrice int64  `json:"unitPrice"`
+	Quantity  int64  `json:"quantity"`
+	CreatedAt string `json:"createdAt"`
 }
 
 type GetOrderReq struct {
@@ -22,6 +45,14 @@ type GetOrderResp struct {
 	Order OrderInfo `json:"order"`
 }
 
+type GetOrdersByUserReq struct {
+	UserId int64 `path:"userId"`
+}
+
+type GetOrdersByUserResp struct {
+	Orders []OrderInfo `json:"orders"`
+}
+
 type OrderCountStatResp struct {
 	UserId int64  `json:"userId"`
 	Status string `json:"status"`
@@ -30,9 +61,81 @@ type OrderCountStatResp struct {
 
 type OrderInfo struct {
 	Id        int64  `json:"id"`
+	OrderCode string `json:"orderCode"`
 	UserId    int64  `json:"userId"`
 	ProductId int64  `json:"productId"`
 	Quantity  int    `json:"quantity"`
 	Status    string `json:"status"`
 	CreatedAt string `json:"createdAt"`
+}
+
+type QueryPublicIPResp struct {
+	IP string `json:"ip"`
+}
+
+type Spec11DelayTaskReq struct {
+	TaskName      string `json:"taskName"`
+	Payload       string `json:"payload"`
+	DelaySeconds  int64  `json:"delaySeconds,optional"`
+	ExecuteAtUnix int64  `json:"executeAtUnix,optional"`
+	ShouldFail    bool   `json:"shouldFail,optional"`
+	FailTimes     int64  `json:"failTimes,optional"`
+}
+
+type Spec11KafkaPublishReq struct {
+	UserId     int64  `json:"userId"`
+	OrderCode  string `json:"orderCode,optional"`
+	ShouldFail bool   `json:"shouldFail,optional"`
+	FailTimes  int64  `json:"failTimes,optional"`
+}
+
+type Spec11KafkaPublishResp struct {
+	EventId string `json:"eventId"`
+	Topic   string `json:"topic"`
+	Message string `json:"message"`
+}
+
+type Spec11KafkaStatusReq struct {
+	EventId string `path:"eventId"`
+}
+
+type Spec11KafkaStatusResp struct {
+	EventId     string   `json:"eventId"`
+	EventType   string   `json:"eventType"`
+	BizId       string   `json:"bizId"`
+	Status      string   `json:"status"`
+	LastAttempt int64    `json:"lastAttempt"`
+	RetryCount  int64    `json:"retryCount"`
+	InDlq       bool     `json:"inDlq"`
+	LastError   string   `json:"lastError"`
+	UpdatedAt   string   `json:"updatedAt"`
+	History     []string `json:"history"`
+}
+
+type Spec11TaskResp struct {
+	TaskId      string `json:"taskId"`
+	TaskType    string `json:"taskType"`
+	Message     string `json:"message"`
+	ScheduledAt string `json:"scheduledAt"`
+}
+
+type Spec11TaskStatusReq struct {
+	TaskId string `path:"taskId"`
+}
+
+type Spec11TaskStatusResp struct {
+	TaskId      string   `json:"taskId"`
+	TaskType    string   `json:"taskType"`
+	Status      string   `json:"status"`
+	LastAttempt int64    `json:"lastAttempt"`
+	LastError   string   `json:"lastError"`
+	ScheduledAt string   `json:"scheduledAt"`
+	UpdatedAt   string   `json:"updatedAt"`
+	History     []string `json:"history"`
+}
+
+type UploadFileResp struct {
+	FileName string `json:"fileName"`
+	SavePath string `json:"savePath"`
+	Size     int64  `json:"size"`
 }

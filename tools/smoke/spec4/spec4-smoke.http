@@ -1,0 +1,71 @@
+@userBase = http://127.0.0.1:8889
+@rpcTarget = 127.0.0.1:8080
+
+### 1) 登录（获取 access token）
+POST {{userBase}}/auth/login
+Content-Type: application/json
+
+{
+  "userId": 1001
+}
+
+> {%
+client.test("login ok", function() {
+  client.assert(response.status === 200, "status is not 200")
+})
+client.global.set("accessToken", response.body.token)
+%}
+
+### 2) 验证 usercenter 通过 RPC 获取用户订单（JWT 保护）
+GET {{userBase}}/user/1001/orders
+Authorization: Bearer {{accessToken}}
+
+### 3) 非法 userId（与 token userId 不一致，预期 403）
+GET {{userBase}}/user/999999/orders
+Authorization: Bearer {{accessToken}}
+
+### 4) gRPC Unary: Ping
+GRPC {{rpcTarget}}/ordercenter.OrderCenter/Ping
+authorization: Bearer {{accessToken}}
+x-user-id: 1001
+
+{
+  "ping": "ping"
+}
+
+### 5) gRPC Unary: GetUserOrders
+GRPC {{rpcTarget}}/ordercenter.OrderCenter/GetUserOrders
+authorization: Bearer {{accessToken}}
+x-user-id: 1001
+
+{
+  "userId": 1001
+}
+
+### 6) gRPC Server Stream: GetMessage（注意：GetMessageReq 需要 id 字段）
+GRPC {{rpcTarget}}/ordercenter.OrderCenter/GetMessage
+authorization: Bearer {{accessToken}}
+x-user-id: 1001
+
+{
+  "id": 1
+}
+
+### 7) gRPC Auth Fail（预期 Unauthenticated）
+GRPC {{rpcTarget}}/ordercenter.OrderCenter/Ping
+authorization: Bearer wrong-token
+x-user-id: 1001
+
+{
+  "ping": "ping"
+}
+
+### 8) 由于 GoLand HTTP Client 当前仅支持 unary + server-streaming，
+###    client-streaming(send) 与 bidi-streaming(push) 请在终端运行（见 README）
+# RPC_TARGET=127.0.0.1:8080 RPC_JWT_TOKEN=<access-token> RPC_USER_ID=<token-userId> go run ./scripts/smoke/spec4/rpc_stream_smoke.go
+
+### 9) 手动验证 client-streaming: SendMessage（终端执行）
+# RPC_SMOKE_CASE=send RPC_TARGET=127.0.0.1:8080 RPC_JWT_TOKEN={{accessToken}} RPC_USER_ID=1001 go run ./scripts/smoke/spec4/rpc_stream_smoke.go
+
+### 10) 手动验证 bidi-streaming: PushMessage（终端执行）
+# RPC_SMOKE_CASE=push RPC_TARGET=127.0.0.1:8080 RPC_JWT_TOKEN={{accessToken}} RPC_USER_ID=1001 go run ./scripts/smoke/spec4/rpc_stream_smoke.go

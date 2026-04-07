@@ -1,5 +1,50 @@
 syntax = "v1"
 
+type LoginReq {
+	UserId int64 `json:"userId"`
+}
+
+type LoginResp {
+	Token         string `json:"token"`
+	ExpireAt      int64  `json:"expireAt"`
+	RefreshToken  string `json:"refreshToken"`
+	RefreshExpire int64  `json:"refreshExpire"`
+}
+
+type RefreshTokenReq {
+	RefreshToken string `json:"refreshToken"`
+}
+
+type RefreshTokenResp {
+	Token    string `json:"token"`
+	ExpireAt int64  `json:"expireAt"`
+}
+
+type UserRegisterReq {
+	Username string `json:"username"`
+	Email    string `json:"email"`
+}
+
+type UserRegisterResp {
+	Id       int64  `json:"id"`
+	Username string `json:"username"`
+	Email    string `json:"email"`
+	Status   string `json:"status"`
+}
+
+type QueryUserReq {
+	Id int64 `path:"id"`
+}
+
+type QueryUserResp {
+	Id        int64  `json:"id"`
+	Username  string `json:"username"`
+	Email     string `json:"email"`
+	Status    string `json:"status"`
+	CreatedAt string `json:"createdAt"`
+	UpdatedAt string `json:"updatedAt"`
+}
+
 type OrderInfo {
 	Id        int64  `json:"id"`
 	UserId    int64  `json:"userId"`
@@ -17,8 +62,191 @@ type GetUserOrdersResponse {
 	Orders []OrderInfo `json:"orders"`
 }
 
-service usercenter-api {
-	@handler GetUserOrders
-	get /user/:userId/orders (GetUserOrdersRequest) returns (GetUserOrdersResponse)
+type SnowflakeNextResp {
+	Id        int64 `json:"id"`
+	WorkerId  int64 `json:"workerId"`
+	Timestamp int64 `json:"timestamp"`
+	Sequence  int64 `json:"sequence"`
 }
 
+type SnowflakeNextReq {
+	Count int64 `form:"count,optional"`
+}
+
+type Spec5LbInstancesReq {
+	Times int64 `form:"times,optional"`
+}
+
+type Spec5LbHit {
+	Instance string `json:"instance"`
+	ListenOn string `json:"listenOn"`
+	Count    int64  `json:"count"`
+}
+
+type Spec5LbInstancesResp {
+	Total    int64        `json:"total"`
+	Unique   int64        `json:"unique"`
+	Hits     []Spec5LbHit `json:"hits"`
+	Sequence []string     `json:"sequence"`
+}
+
+type Spec5RpcTimeoutReq {
+	SleepMs   int64 `form:"sleepMs,optional"`
+	TimeoutMs int64 `form:"timeoutMs,optional"`
+}
+
+type Spec5RpcTimeoutResp {
+	SleepMs      int64  `json:"sleepMs"`
+	TimeoutMs    int64  `json:"timeoutMs"`
+	ElapsedMs    int64  `json:"elapsedMs"`
+	TimedOut     bool   `json:"timedOut"`
+	FallbackUsed bool   `json:"fallbackUsed"`
+	Instance     string `json:"instance"`
+	Message      string `json:"message"`
+}
+
+type Spec5HttpSleepReq {
+	SleepMs int64 `form:"sleepMs,optional"`
+}
+
+type Spec5HttpSleepResp {
+	SleptMs int64  `json:"sleptMs"`
+	Message string `json:"message"`
+}
+
+type Spec5BreakerReq {
+	Reason string `form:"reason,optional"`
+	Repeat int64  `form:"repeat,optional"`
+}
+
+type Spec5BreakerRawResp {
+	Attempts        int64  `json:"attempts"`
+	Failed          int64  `json:"failed"`
+	BreakerRejected int64  `json:"breakerRejected"`
+	LastError       string `json:"lastError"`
+}
+
+type Spec5BreakerFallbackResp {
+	FallbackUsed bool   `json:"fallbackUsed"`
+	Message      string `json:"message"`
+	Source       string `json:"source"`
+}
+
+type Spec5RateLimitTokenResp {
+	Message string `json:"message"`
+	NowUnix int64  `json:"nowUnix"`
+}
+
+type Spec5RateLimitPeriodResp {
+	Message string `json:"message"`
+	NowUnix int64  `json:"nowUnix"`
+}
+
+type Spec5LoadWorkReq {
+	SleepMs int64 `form:"sleepMs,optional"`
+}
+
+type Spec5LoadWorkResp {
+	SleptMs int64  `json:"sleptMs"`
+	Message string `json:"message"`
+}
+
+type Spec6LogDemoReq {
+	Name      string `form:"name,optional"`
+	Phone     string `form:"phone,optional"`
+	Email     string `form:"email,optional"`
+	Secret    string `form:"secret,optional"`
+	Repeat    int64  `form:"repeat,optional"`
+	SleepMs   int64  `form:"sleepMs,optional"`
+	EmitError bool   `form:"emitError,optional"`
+}
+
+type Spec6LogDemoResp {
+	Message     string `json:"message"`
+	UserId      int64  `json:"userId"`
+	MaskedPhone string `json:"maskedPhone"`
+	MaskedEmail string `json:"maskedEmail"`
+	Repeat      int64  `json:"repeat"`
+}
+
+type Spec8ObserveBusyReq {
+	CpuMs   int64 `form:"cpuMs,optional"`
+	AllocMb int64 `form:"allocMb,optional"`
+}
+
+type Spec8ObserveBusyResp {
+	Message      string `json:"message"`
+	CpuMs        int64  `json:"cpuMs"`
+	AllocMb      int64  `json:"allocMb"`
+	Iterations   int64  `json:"iterations"`
+	Checksum     uint64 `json:"checksum"`
+	AllocatedLen int    `json:"allocatedLen"`
+}
+
+service usercenter-api {
+	@handler LoginHandler
+	post /auth/login (LoginReq) returns (LoginResp)
+
+	@handler RefreshTokenHandler
+	post /auth/refresh (RefreshTokenReq) returns (RefreshTokenResp)
+
+	@handler UserRegister
+	post /users/register (UserRegisterReq) returns (UserRegisterResp)
+
+	@handler SnowflakeNext
+	get /tools/snowflake/next (SnowflakeNextReq) returns ([]SnowflakeNextResp)
+
+	@handler Spec5HttpSleep
+	get /tools/spec5/http/sleep (Spec5HttpSleepReq) returns (Spec5HttpSleepResp)
+
+	@handler Spec5LoadWork
+	get /tools/spec5/load/work (Spec5LoadWorkReq) returns (Spec5LoadWorkResp)
+
+	@handler Spec8ObserveBusy
+	get /tools/spec8/observe/busy (Spec8ObserveBusyReq) returns (Spec8ObserveBusyResp)
+}
+
+@server (
+	jwt: Auth
+)
+service usercenter-api {
+	@handler QueryUser
+	get /users/:id (QueryUserReq) returns (QueryUserResp)
+
+	@handler GetUserOrders
+	get /user/:userId/orders (GetUserOrdersRequest) returns (GetUserOrdersResponse)
+
+	//下面是spece5的演示用api接口
+	@handler Spec5LbInstances
+	get /tools/spec5/lb/instances (Spec5LbInstancesReq) returns (Spec5LbInstancesResp)
+
+	@handler Spec5RpcTimeout
+	get /tools/spec5/timeout/rpc (Spec5RpcTimeoutReq) returns (Spec5RpcTimeoutResp)
+
+	@handler Spec5BreakerRaw
+	get /tools/spec5/breaker/raw (Spec5BreakerReq) returns (Spec5BreakerRawResp)
+
+	@handler Spec5BreakerFallback
+	get /tools/spec5/breaker/fallback (Spec5BreakerReq) returns (Spec5BreakerFallbackResp)
+
+	@handler Spec6LogDemo
+	get /tools/spec6/log/demo (Spec6LogDemoReq) returns (Spec6LogDemoResp)
+}
+
+@server (
+	jwt:        Auth
+	middleware: Spec5TokenLimit
+)
+service usercenter-api {
+	@handler Spec5RateLimitToken
+	get /tools/spec5/ratelimit/token returns (Spec5RateLimitTokenResp)
+}
+
+@server (
+	jwt:        Auth
+	middleware: Spec5PeriodLimit
+)
+service usercenter-api {
+	@handler Spec5RateLimitPeriod
+	get /tools/spec5/ratelimit/period returns (Spec5RateLimitPeriodResp)
+}

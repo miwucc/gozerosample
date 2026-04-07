@@ -1,0 +1,5 @@
+{
+  "eventId": "evt-1775220671345503000-1-195",
+  "topic": "spec11.order.created",
+  "message": "Kafka event published"
+}

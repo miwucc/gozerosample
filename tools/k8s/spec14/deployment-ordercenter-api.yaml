@@ -1,0 +1,79 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ordercenter-api
+  namespace: spec14
+  labels:
+    app: ordercenter-api
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: ordercenter-api
+  template:
+    metadata:
+      labels:
+        app: ordercenter-api
+    spec:
+      containers:
+        - name: ordercenter-api
+          image: gozerosample/ordercenter-api:dev
+          imagePullPolicy: IfNotPresent
+          command: ["/app/ordercenter-api"]
+          args: ["-f", "/app/etc/ordercenter-api-k8s.yaml"]
+          env:
+            - name: ACCESS_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: app-secrets
+                  key: access-secret
+          ports:
+            - containerPort: 8888
+              name: http
+            - containerPort: 9091
+              name: health
+          volumeMounts:
+            - name: config
+              mountPath: /app/etc/ordercenter-api-k8s.yaml
+              subPath: ordercenter-api-k8s.yaml
+            - name: logs
+              mountPath: /app/logs
+            - name: uploads
+              mountPath: /app/uploads
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: 9091
+            initialDelaySeconds: 10
+            periodSeconds: 10
+            timeoutSeconds: 3
+            failureThreshold: 3
+          readinessProbe:
+            httpGet:
+              path: /healthz
+              port: 9091
+            initialDelaySeconds: 5
+            periodSeconds: 5
+            timeoutSeconds: 3
+            failureThreshold: 3
+          startupProbe:
+            httpGet:
+              path: /healthz
+              port: 9091
+            failureThreshold: 30
+            periodSeconds: 2
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: 500m
+              memory: 512Mi
+      volumes:
+        - name: config
+          configMap:
+            name: ordercenter-api-config
+        - name: logs
+          emptyDir: {}
+        - name: uploads
+          emptyDir: {}

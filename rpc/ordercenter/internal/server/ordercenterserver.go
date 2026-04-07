@@ -41,6 +41,24 @@ func (s *OrderCenterServer) Ping(ctx context.Context, in *ordercenter.Request) (
 	return l.Ping(in)
 }
 
+// 返回当前实例信息，用于负载均衡观测
+func (s *OrderCenterServer) GetInstance(ctx context.Context, in *ordercenter.GetInstanceReq) (*ordercenter.GetInstanceResp, error) {
+	l := logic.NewGetInstanceLogic(ctx, s.svcCtx)
+	return l.GetInstance(in)
+}
+
+// 人为慢接口，用于超时演示
+func (s *OrderCenterServer) Sleep(ctx context.Context, in *ordercenter.SleepReq) (*ordercenter.SleepResp, error) {
+	l := logic.NewSleepLogic(ctx, s.svcCtx)
+	return l.Sleep(in)
+}
+
+// 人为失败接口，用于熔断/降级演示
+func (s *OrderCenterServer) Fail(ctx context.Context, in *ordercenter.FailReq) (*ordercenter.FailResp, error) {
+	l := logic.NewFailLogic(ctx, s.svcCtx)
+	return l.Fail(in)
+}
+
 // 定义客户端流式 rpc stream 是 Protocol Buffers 中用于定义流式 RPC 调用的关键字，表示数据可以以流的形式发送或接收，实现客户端流、服务端流或双向流式通信。
 func (s *OrderCenterServer) SendMessage(stream ordercenter.OrderCenter_SendMessageServer) error {
 	l := logic.NewSendMessageLogic(stream.Context(), s.svcCtx)

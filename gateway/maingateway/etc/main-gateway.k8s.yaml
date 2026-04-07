@@ -1,0 +1,109 @@
+Name: main-gateway
+Host: 0.0.0.0
+Port: 8890
+Mode: pro
+Timeout: 3000
+
+DevServer:
+  Enabled: true
+  Port: 9095
+  HealthPath: /healthz
+  MetricsPath: /metrics
+  EnableMetrics: true
+
+Log:
+  ServiceName: main-gateway
+  Mode: file
+  Encoding: json
+  Path: ./logs/main-gateway
+  Level: info
+  Rotation: daily
+  KeepDays: 7
+  MaxBackups: 10
+  Compress: true
+  Stat: true
+
+Auth:
+  AccessSecret: "shared-access-secret-change-me"
+
+Upstreams:
+  - Name: usercenter-api
+    Http:
+      # Kubernetes service DNS (same namespace can use short name: usercenter-api:8889).
+      Target: usercenter-api.default.svc.cluster.local:8889
+      Timeout: 3000
+    Mappings:
+      - Method: post
+        Path: /api/usercenter/auth/login
+      - Method: post
+        Path: /api/usercenter/auth/refresh
+      - Method: post
+        Path: /api/usercenter/users/register
+      - Method: get
+        Path: /api/usercenter/users/:id
+      - Method: get
+        Path: /api/usercenter/user/:userId/orders
+      - Method: get
+        Path: /api/usercenter/tools/snowflake/next
+  - Name: ordercenter-api
+    Http:
+      Target: ordercenter-api.default.svc.cluster.local:8888
+      Timeout: 3000
+    Mappings:
+      - Method: post
+        Path: /api/ordercenter/orders/create
+      - Method: get
+        Path: /api/ordercenter/orders/:id
+      - Method: get
+        Path: /api/ordercenter/orders/user/:userId
+      - Method: get
+        Path: /api/ordercenter/orders/code/:orderCode
+      - Method: get
+        Path: /api/ordercenter/order-details/:id
+      - Method: get
+        Path: /api/ordercenter/orders/count-stat
+  - Name: ordercenter-rpc
+    Grpc:
+      # Kubernetes production-style: discover RPC instances by etcd.
+      Etcd:
+        Hosts:
+          - etcd.default.svc.cluster.local:2379
+        Key: ordercenter.rpc
+      Timeout: 3000
+      KeepaliveTime: 20s
+    Mappings:
+      - Method: post
+        Path: /api/rpc/ordercenter/ping
+        RpcPath: ordercenter.OrderCenter/Ping
+      - Method: post
+        Path: /api/rpc/ordercenter/get
+        RpcPath: ordercenter.OrderCenter/GetOrder
+      - Method: post
+        Path: /api/rpc/ordercenter/user-orders
+        RpcPath: ordercenter.OrderCenter/GetUserOrders
+      - Method: post
+        Path: /api/rpc/ordercenter/get-instance
+        RpcPath: ordercenter.OrderCenter/GetInstance
+      - Method: post
+        Path: /api/rpc/ordercenter/sleep
+        RpcPath: ordercenter.OrderCenter/Sleep
+  - Name: ordercenter-rpc-protoset
+    Grpc:
+      Etcd:
+        Hosts:
+          - etcd.default.svc.cluster.local:2379
+        Key: ordercenter.rpc
+      Timeout: 3000
+      KeepaliveTime: 20s
+    ProtoSets:
+      - ../protosets/ordercenter.pb
+    Mappings:
+      - Method: post
+        Path: /api/rpc-protoset/ordercenter/ping
+        RpcPath: ordercenter.OrderCenter/Ping
+      - Method: post
+        Path: /api/rpc-protoset/ordercenter/get
+        RpcPath: ordercenter.OrderCenter/GetOrder
+      - Method: post
+        Path: /api/rpc-protoset/ordercenter/user-orders
+        RpcPath: ordercenter.OrderCenter/GetUserOrders

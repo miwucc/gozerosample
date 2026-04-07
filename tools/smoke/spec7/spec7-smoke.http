@@ -1,0 +1,167 @@
+@userBase = http://127.0.0.1:8889
+@orderBase = http://127.0.0.1:8888
+@timestamp = {{$timestamp}}
+
+### 1) 注册一个新用户
+POST {{userBase}}/users/register
+Content-Type: application/json
+
+{
+  "username": "spec7_{{timestamp}}",
+  "email": "spec7_{{timestamp}}@example.com"
+}
+
+> {%
+client.test("register ok", function() {
+  client.assert(response.status === 200, "status is not 200")
+  client.assert(response.body.id > 0, "id should be > 0")
+})
+client.global.set("spec7UserId", response.body.id)
+%}
+
+### 2) 登录拿 access token
+POST {{userBase}}/auth/login
+Content-Type: application/json
+
+{
+  "userId": {{spec7UserId}}
+}
+
+> {%
+client.test("login ok", function() {
+  client.assert(response.status === 200, "status is not 200")
+  client.assert(response.body.token && response.body.token.length > 0, "token missing")
+})
+client.global.set("spec7Token", response.body.token)
+%}
+
+### 3) 读取当前用户订单列表基线
+GET {{orderBase}}/orders/user/{{spec7UserId}}
+Authorization: Bearer {{spec7Token}}
+
+> {%
+client.test("initial list ok", function() {
+  client.assert(response.status === 200, "status is not 200")
+  client.assert(Array.isArray(response.body.orders), "orders should be array")
+})
+client.global.set("spec7InitialOrderCount", response.body.orders.length)
+%}
+
+### 4) 创建第 1 笔订单
+POST {{orderBase}}/orders/create
+Authorization: Bearer {{spec7Token}}
+Content-Type: application/json
+
+{
+  "userId": {{spec7UserId}},
+  "productId": 1001,
+  "quantity": 2
+}
+
+> {%
+client.test("create order #1 ok", function() {
+  client.assert(response.status === 200, "status is not 200")
+  client.assert(response.body.id > 0, "order id missing")
+  client.assert(response.body.detailId > 0, "detail id missing")
+  client.assert(response.body.order.orderCode && response.body.order.orderCode.length > 0, "orderCode missing")
+})
+client.global.set("spec7OrderId", response.body.id)
+client.global.set("spec7DetailId", response.body.detailId)
+client.global.set("spec7OrderCode", response.body.order.orderCode)
+%}
+
+### 5) 主键缓存演示：按 id 查询订单
+GET {{orderBase}}/orders/{{spec7OrderId}}
+Authorization: Bearer {{spec7Token}}
+
+> {%
+client.test("get by id ok", function() {
+  client.assert(response.status === 200, "status is not 200")
+  client.assert(response.body.order.id === client.global.get("spec7OrderId"), "order id mismatch")
+})
+%}
+
+### 6) 唯一索引双层缓存演示：按 orderCode 查询订单
+GET {{orderBase}}/orders/code/{{spec7OrderCode}}
+Authorization: Bearer {{spec7Token}}
+
+> {%
+client.test("get by code ok", function() {
+  client.assert(response.status === 200, "status is not 200")
+  client.assert(response.body.order.orderCode === client.global.get("spec7OrderCode"), "orderCode mismatch")
+})
+%}
+
+### 7) 业务 Redis 缓存演示：按用户查询订单列表
+GET {{orderBase}}/orders/user/{{spec7UserId}}
+Authorization: Bearer {{spec7Token}}
+
+> {%
+client.test("list by user ok", function() {
+  client.assert(response.status === 200, "status is not 200")
+  client.assert(Array.isArray(response.body.orders), "orders should be array")
+  client.assert(response.body.orders.length === client.global.get("spec7InitialOrderCount") + 1, "order count should increase by 1")
+})
+client.global.set("spec7AfterFirstCreateCount", response.body.orders.length)
+%}
+
+### 8) 聚合统计缓存演示
+GET {{orderBase}}/orders/count-stat
+Authorization: Bearer {{spec7Token}}
+
+> {%
+client.test("count stat ok", function() {
+  client.assert(response.status === 200, "status is not 200")
+  client.assert(Array.isArray(response.body), "response should be array")
+})
+%}
+
+### 9) 二级缓存演示：订单详情查询
+GET {{orderBase}}/order-details/{{spec7DetailId}}
+Authorization: Bearer {{spec7Token}}
+
+> {%
+client.test("order detail ok", function() {
+  client.assert(response.status === 200, "status is not 200")
+  client.assert(response.body.id === client.global.get("spec7DetailId"), "detail id mismatch")
+})
+%}
+
+### 10) 再创建第 2 笔订单，触发 Cache-Aside 失效
+POST {{orderBase}}/orders/create
+Authorization: Bearer {{spec7Token}}
+Content-Type: application/json
+
+{
+  "userId": {{spec7UserId}},
+  "productId": 1002,
+  "quantity": 1
+}
+
+> {%
+client.test("create order #2 ok", function() {
+  client.assert(response.status === 200, "status is not 200")
+  client.assert(response.body.id > 0, "order id missing")
+})
+%}
+
+### 11) 再查用户订单列表，验证失效后已重新回填
+GET {{orderBase}}/orders/user/{{spec7UserId}}
+Authorization: Bearer {{spec7Token}}
+
+> {%
+client.test("list after invalidation ok", function() {
+  client.assert(response.status === 200, "status is not 200")
+  client.assert(Array.isArray(response.body.orders), "orders should be array")
+  client.assert(response.body.orders.length === client.global.get("spec7AfterFirstCreateCount") + 1, "order count should increase again after second create")
+})
+%}
+
+### 12) 再查统计缓存，观察删除后重建
+GET {{orderBase}}/orders/count-stat
+Authorization: Bearer {{spec7Token}}
+
+### 13) 可选：重复执行 5 / 6 / 7 / 8 / 9
+# 目的：
+# - 进一步体会主键缓存、索引缓存、业务缓存、二级缓存的重复读取行为
+# - 如本机装了 redis-cli，也可配合 docs/7-缓存方案.md 中的命令观察 Redis key

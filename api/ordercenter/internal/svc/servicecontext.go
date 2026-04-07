@@ -4,96 +4,96 @@
 package svc
 
 import (
-	"fmt"
+	"time"
 
-	"github.com/zeromicro/go-zero/core/logx"
+	"github.com/zeromicro/go-queue/dq"
+	"github.com/zeromicro/go-queue/kq"
+	"github.com/zeromicro/go-zero/core/collection"
+	"github.com/zeromicro/go-zero/core/stores/cache"
 	"github.com/zeromicro/go-zero/core/stores/redis"
 	"github.com/zeromicro/go-zero/core/stores/sqlx"
-	"gozerosample/api/ordercenter/internal/cache"
+	"github.com/zeromicro/go-zero/core/syncx"
+	orderCache "gozerosample/api/ordercenter/internal/cache"
 	"gozerosample/api/ordercenter/internal/config"
 	"gozerosample/model"
-	commonCache "gozerosample/common/cache"
 )
 
 // ServiceContext 服务上下文，管理所有依赖资源
 type ServiceContext struct {
-	Config     config.Config
-	OrderModel model.OrderModel
-	// Redis 客户端（原始）
-	Redis *redis.Redis
-	// OrderCache 订单缓存层（业务封装）
-	OrderCache *cache.OrderCache
+	Config config.Config
+
+	DBConn sqlx.SqlConn
+
+	OrderModel       model.OrderModel
+	OrderDetailModel model.OrderDetailModel
+
+	OrderCache       *orderCache.OrderCache
+	OrderDetailCache *orderCache.OrderDetailCache
+	LocalCache       *collection.Cache
+
+	Spec11StateRedis  *redis.Redis
+	Spec11KafkaPusher *kq.Pusher
+	Spec11DelayPusher dq.Producer
 }
 
 func NewServiceContext(c config.Config) *ServiceContext {
+	//如果不是读写分离，简单的一库配置则是这种
+	//conn := sqlx.NewMysql(c.DataSource)
 
-	// ✅ 主动测试数据库连接
-	db := sqlx.NewMysql(c.DataSource)
-	//执行select 1测试连通性
-	if err := testDBConnection(db); err != nil {
-		logx.Errorf("数据库连接失败: %v", err)
-		panic("failed to connect database") // 或 os.Exit(1)
-	}
+	// 官方读写分离写法：单 Conn 注入，读写由 ctx 上的策略决定。
+	// 默认走主库；显式 sqlx.WithReadReplica(ctx) 才会走从库。
+	conn := sqlx.MustNewConn(c.DB)
 
-	// 创建 OrderModel
-	orderModel := model.NewOrderModel(sqlx.NewMysql(c.DataSource))
+	orderModel := model.NewOrderModel(conn, c.Cache)
+	orderDetailModel := model.NewOrderDetailModel(conn)
 
-	// 创建 Redis 客户端
-	rds := redis.MustNewRedis(c.Redis)
-
-	// 测试 Redis 连接
-	if err := testRedisConnection(rds); err != nil {
-		logx.Errorf("Redis 连接失败: %v", err)
-		panic("failed to connect redis")
-	}
-
-	// 👇 检查订单业务域缓存前缀配置（必须配置，不配置则报错）
-	orderPrefix := c.Cache.Order.KeyPrefix
-	if orderPrefix == "" {
-		logx.Errorf("缓存配置错误: Cache.Order.KeyPrefix 未配置，必须在配置文件中设置业务域缓存前缀")
-		panic("Cache.Order.KeyPrefix is required, please configure it in etc/ordercenter-api.yaml")
-	}
-
-	// 创建通用缓存实例（不带前缀，由业务层各自控制）
-	baseCache := commonCache.NewRedisCache(
-		rds,
-		commonCache.WithDefaultTTL(3600),                     // 默认 1 小时
-		commonCache.WithEmptyTTL(60),                         // 空值缓存 1 分钟
-		commonCache.WithRandomTTL(true),                      // 启用随机 TTL 防雪崩
-		commonCache.WithNullCache(true),                      // 启用空值缓存防穿透
-		commonCache.WithMetrics(true),                        // 启用内存指标
-		commonCache.WithPrometheus(true),                     // 启用 Prometheus 指标导出
-		commonCache.WithMetricsNamespace("gozerosample"),     // 指标命名空间
-		commonCache.WithMetricsSubsystem("ordercenter_cache"), // 指标子系统
+	bizCache := cache.NewNode(
+		redis.MustNewRedis(c.Cache[0].RedisConf),
+		syncx.NewSingleFlight(),
+		cache.NewStat("ordercenter-biz"),
+		model.ErrNotFound,
+		cache.WithExpiry(time.Hour),
+		cache.WithNotFoundExpiry(time.Minute),
 	)
 
-	// 创建订单缓存层（业务封装）
-	orderCache := cache.NewOrderCache(baseCache, orderModel, orderPrefix)
+	localCache, err := collection.NewCache(
+		5*time.Minute,
+		collection.WithLimit(1000),
+		collection.WithName("ordercenter-local"),
+	)
+	if err != nil {
+		panic("failed to create local cache: " + err.Error())
+	}
+
+	oc := orderCache.NewOrderCache(bizCache, orderModel)
+	odc := orderCache.NewOrderDetailCache(bizCache, localCache, orderDetailModel)
+
+	stateRedis := redis.MustNewRedis(c.Spec11.State.Redis)
+	//创建kafka生产者
+	kafkaPusher := kq.NewPusher(
+		c.Spec11.Kafka.Brokers,
+		c.Spec11.Kafka.Topic,
+		kq.WithSyncPush(),
+		kq.WithAllowAutoTopicCreation(),
+	)
+	//创建 beanstalkd 延时任务生产者
+	delayPusher := dq.NewProducerNode(c.Spec11.Dq.Endpoint, c.Spec11.Dq.DelayTube)
 
 	return &ServiceContext{
-		Config:     c,
-		OrderModel: orderModel,
-		Redis:      rds,
-		OrderCache: orderCache,
-	}
-}
+		Config: c,
 
-// testDBConnection 测试数据库连接
-// 在启动时主动测试，避免懒加载导致的延迟发现问题
-func testDBConnection(db sqlx.SqlConn) error {
-	var count int64
-	// 使用最轻量的查询（避免依赖具体表）
-	err := db.QueryRowPartial(&count, "SELECT 1")
-	return err
-}
+		DBConn: conn,
 
-// testRedisConnection 测试 Redis 连接
-// 在启动时主动测试，确保 Redis 可用
-func testRedisConnection(rds *redis.Redis) error {
-	// 执行 PING 命令测试连通性
-	ok := rds.Ping()
-	if !ok {
-		return fmt.Errorf("redis ping failed")
+		OrderModel:       orderModel,
+		OrderDetailModel: orderDetailModel,
+
+		OrderCache:       oc,
+		OrderDetailCache: odc,
+		LocalCache:       localCache,
+
+		//用于mq的组件
+		Spec11StateRedis:  stateRedis,
+		Spec11KafkaPusher: kafkaPusher,
+		Spec11DelayPusher: delayPusher,
 	}
-	return nil
 }

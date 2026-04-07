@@ -1,0 +1,19 @@
+global:
+  scrape_interval: 5s
+  evaluation_interval: 5s
+
+scrape_configs:
+  - job_name: "usercenter-api-devserver"
+    static_configs:
+      - targets:
+          - "host.docker.internal:9092"
+
+  - job_name: "ordercenter-rpc-devserver-1"
+    static_configs:
+      - targets:
+          - "host.docker.internal:6470"
+
+  - job_name: "ordercenter-rpc-devserver-2"
+    static_configs:
+      - targets:
+          - "host.docker.internal:6471"

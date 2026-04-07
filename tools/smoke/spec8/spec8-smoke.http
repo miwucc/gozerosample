@@ -1,0 +1,82 @@
+@userBase = http://127.0.0.1:8889
+@userDev = http://127.0.0.1:9092
+@rpcDev1 = http://127.0.0.1:6470
+@rpcDev2 = http://127.0.0.1:6471
+@jaegerBase = http://127.0.0.1:16686
+@promBase = http://127.0.0.1:9090
+@grafanaBase = http://127.0.0.1:3000
+@pyroscopeBase = http://127.0.0.1:4040
+@timestamp = {{$timestamp}}
+
+### 1) usercenter-api 健康检查
+GET {{userDev}}/healthz
+
+### 2) usercenter-api 指标端点
+GET {{userDev}}/metrics
+
+### 3) ordercenter-rpc 实例1 健康检查
+GET {{rpcDev1}}/healthz
+
+### 4) ordercenter-rpc 实例1 指标端点
+GET {{rpcDev1}}/metrics
+
+### 5) ordercenter-rpc 实例2 健康检查
+GET {{rpcDev2}}/healthz
+
+### 6) ordercenter-rpc 实例2 指标端点
+GET {{rpcDev2}}/metrics
+
+### 7) 注册测试用户
+POST {{userBase}}/users/register
+Content-Type: application/json
+
+{
+  "username": "spec8_{{timestamp}}",
+  "email": "spec8_{{timestamp}}@example.com"
+}
+
+> {%
+client.test("register ok", function() {
+  client.assert(response.status === 200, "status is not 200")
+  client.assert(response.body.id > 0, "id should be > 0")
+})
+client.global.set("spec8UserId", response.body.id)
+%}
+
+### 8) 登录拿 access token
+POST {{userBase}}/auth/login
+Content-Type: application/json
+
+{
+  "userId": {{spec8UserId}}
+}
+
+> {%
+client.test("login ok", function() {
+  client.assert(response.status === 200, "status is not 200")
+  client.assert(response.body.token && response.body.token.length > 0, "token missing")
+})
+client.global.set("spec8Token", response.body.token)
+%}
+
+### 9) 触发跨服务链路 tracing：usercenter-api -> ordercenter-rpc
+GET {{userBase}}/user/{{spec8UserId}}/orders
+Authorization: Bearer {{spec8Token}}
+
+### 10) 触发 profiling 演示负载
+GET {{userBase}}/tools/spec8/observe/busy?cpuMs=1500&allocMb=32
+
+### 11) 再触发一次 profiling 演示负载
+GET {{userBase}}/tools/spec8/observe/busy?cpuMs=1500&allocMb=32
+
+### 12) 检查 Prometheus UI
+GET {{promBase}}/-/ready
+
+### 13) 检查 Grafana 健康状态
+GET {{grafanaBase}}/api/health
+
+### 14) 检查 Jaeger 服务列表接口
+GET {{jaegerBase}}/api/services
+
+### 15) 检查 Pyroscope 首页
+GET {{pyroscopeBase}}/

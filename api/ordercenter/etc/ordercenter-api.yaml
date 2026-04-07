@@ -19,38 +19,79 @@ Port: 8888
 #打开开发诊断端口，用于k8s内部健康检查，这个是http检查端口
 DevServer:
   Enabled: true
-  Port: 9091          # 健康检查独立端口，与业务端口隔离
-  HealthPath: /healthz  # 默认值，可自定义
-  MetricsPath: /metrics # Prometheus 指标路径
+  Port: 9091
+  HealthPath: /healthz
+  MetricsPath: /metrics
   EnableMetrics: true
 
+# 数据库连接（go-zero 官方 SqlConf 读写分离）
+DB:
+  DataSource: root:123456@tcp(localhost:3306)/gozerosample?charset=utf8&parseTime=true&loc=Asia%2FShanghai&time_zone=%27%2B08:00%27
+  Replicas:
+    - root:123456@tcp(localhost:3306)/gozerosample?charset=utf8&parseTime=true&loc=Asia%2FShanghai&time_zone=%27%2B08:00%27
+#  Policy还有 random：随机选择一个从库。
+#  weight：根据配置的权重比例选择从库（需在 Replicas 中配置 Weight 字段）。
+  Policy: round-robin
 
-# 数据库连接
-DataSource: root:123456@tcp(localhost:3306)/gozerosample?charset=utf8&parseTime=true
-Timeout: 60000 # 60秒，仅用于开发调试，以免打断点的时候超时，这个地方好像默认时5秒
+# JWT 认证配置（共享密钥，HS256）
+Auth:
+  AccessSecret: "shared-access-secret-change-me"
 
+# 文件上传配置
+Upload:
+  Dir: ./uploads
+  MaxSizeMB: 10
 
-# 日志配置（非必须，默认已开启）
+Timeout: 60000 # 60秒，仅用于开发调试
+
+# 日志配置
 Log:
-  Mode: file                      # console / file / volume
+  Mode: file
   Encoding: json
-  Path: ./logs/ordercenter-api           # 日志目录
-  Level: info                       # debug, info, error, severe
+  Path: ./logs/ordercenter-api
+  Level: info
   Compress: true
   KeepDays: 7
 
-# Redis 配置
-Redis:
-  Host: 127.0.0.1:6379  # Redis 服务器地址（占位符，请根据实际环境修改）
-  Pass: ""              # 密码，无密码留空
-  Type: node            # node 或 cluster
-  # 可选配置（go-zero 支持）：
-  # DB: 0               # 数据库索引（默认 0）
-  # MaxIdle: 10         # 最大空闲连接数
-  # MaxActive: 100      # 最大活跃连接数
-  # IdleTimeout: 300    # 空闲连接超时时间（秒）
-
-# 缓存配置 - 各业务域key前缀（必须配置）
+# ✅ go-zero 标准缓存配置（cache.CacheConf）
+# 直接传给 model.NewOrderModel(conn, c.Cache)，框架自动处理：
+#   - SingleFlight（防击穿）
+#   - 空值占位符 "*"（防穿透，notFoundExpiry 默认 1 分钟）
+#   - 随机 TTL ±5%（防雪崩）
+#   - 统计日志（命中率每分钟输出到 stat.log）
+# 单节点写法：
 Cache:
-  Order:
-    KeyPrefix: "orderDomain"    # 订单业务域缓存key前缀
+  - Host: 127.0.0.1:6379
+    Type: node
+    Pass: ""
+# 集群写法（多节点按一致性哈希分片）：
+# Cache:
+#   - Host: 127.0.0.1:6379
+#     Type: node
+#     Weight: 100
+#   - Host: 127.0.0.1:6380
+#     Type: node
+#     Weight: 100
+
+Spec11:
+  #开启true则会去连MQ
+  Enabled: true
+  Kafka:
+    Brokers:
+      - 127.0.0.1:29092
+    #普通topic
+    Topic: spec11.order.created
+    #死信topic
+    DlqTopic: spec11.order.created.dlq
+    MaxRetry: 3
+  #延迟队列MQ，用的beanstalkd
+  Dq:
+    Endpoint: 127.0.0.1:11300
+    #延时任务tube
+    DelayTube: spec11.delay.check
+    RetryDelaySeconds: 3
+  #redis存储消息状态-演示用
+  State:
+    Redis:
+      Host: 127.0.0.1:6379
+      Type: node

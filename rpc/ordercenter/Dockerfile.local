@@ -1,0 +1,14 @@
+FROM gcr.io/distroless/base-debian12
+
+WORKDIR /app
+
+# 使用“宿主机先编译好的二进制”，避免镜像构建阶段依赖 golang builder 镜像。
+COPY .dist/ordercenter-rpc /app/ordercenter-rpc
+COPY rpc/ordercenter/etc/ordercenter-rpc-docker.yaml /app/etc/ordercenter-rpc.yaml
+
+USER 0
+
+EXPOSE 8080
+EXPOSE 6470
+
+CMD ["/app/ordercenter-rpc", "-f", "/app/etc/ordercenter-rpc.yaml"]

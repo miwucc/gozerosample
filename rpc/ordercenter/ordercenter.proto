@@ -60,6 +60,30 @@ message GetUserOrdersResp{
   repeated OrderInfo orders = 1;
 }
 
+message GetInstanceReq {}
+
+message GetInstanceResp {
+  string instance = 1;
+  string listenOn = 2;
+}
+
+message SleepReq {
+  int64 sleepMs = 1;
+}
+
+message SleepResp {
+  string instance = 1;
+  int64 sleptMs = 2;
+}
+
+message FailReq {
+  string reason = 1;
+}
+
+message FailResp {
+  bool ok = 1;
+}
+
 
 // 定义简单rpc接口方法 订单中心服务定义，相当于grpc接口组
 service OrderCenter {
@@ -69,6 +93,12 @@ service OrderCenter {
   rpc GetUserOrders(GetUserOrdersReq) returns (GetUserOrdersResp);
   // 健康检查
   rpc Ping(Request) returns(Response);
+  // 返回当前实例信息，用于负载均衡观测
+  rpc GetInstance(GetInstanceReq) returns (GetInstanceResp);
+  // 人为慢接口，用于超时演示
+  rpc Sleep(SleepReq) returns (SleepResp);
+  // 人为失败接口，用于熔断/降级演示
+  rpc Fail(FailReq) returns (FailResp);
 
   // 定义客户端流式 rpc stream 是 Protocol Buffers 中用于定义流式 RPC 调用的关键字，表示数据可以以流的形式发送或接收，实现客户端流、服务端流或双向流式通信。
   rpc SendMessage(stream SendMessageReq) returns (SendMessageResp);

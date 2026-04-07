@@ -1,0 +1,28 @@
+Name: ordercenter-rpc
+ListenOn: 0.0.0.0:8081
+Etcd:
+  Hosts:
+    - 127.0.0.1:2379
+  Key: ordercenter.rpc
+
+Mode: dev
+# 实例名建议通过环境变量注入（本地双实例可不填，靠 ListenOn 区分）：
+# 优先级：INSTANCE_NAME > POD_NAME > HOSTNAME > ListenOn
+# InstanceName: ""
+
+DataSource: root:123456@tcp(localhost:3306)/gozerosample?charset=utf8&parseTime=true&loc=Asia%2FShanghai&time_zone=%27%2B08:00%27
+
+Cache:
+  - Host: 127.0.0.1:6379
+    Type: node
+    Pass: ""
+
+RpcAuth:
+  AccessSecret: "shared-access-secret-change-me"
+
+DevServer:
+  Enabled: true
+  Port: 6471
+  HealthPath: /healthz
+  MetricsPath: /metrics
+  EnableMetrics: true

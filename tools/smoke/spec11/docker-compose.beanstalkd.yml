@@ -1,0 +1,7 @@
+services:
+  beanstalkd-v1-13:
+    image: websmurf/beanstalkd:1.13-alpine-3.23.2
+    container_name: beanstalkd-v1-13-alpine-3-23-2
+    platform: linux/arm64/v8
+    ports:
+      - "11300:11300"

@@ -1,0 +1,48 @@
+name: gozerosample-test
+
+services:
+  # test 环境通常由 CI 先构建并推送镜像，部署时只拉镜像，不在服务器现场编译。
+  ordercenter-rpc:
+    image: ${REGISTRY}/gozerosample/ordercenter-rpc:${IMAGE_TAG}
+    restart: unless-stopped
+    env_file:
+      - ../env/test.env
+    ports:
+      - "8080:8080"
+      - "6470:6470"
+    volumes:
+      - /data/gozerosample/logs/ordercenter-rpc:/app/logs/ordercenter-rpc
+
+  ordercenter-api:
+    image: ${REGISTRY}/gozerosample/ordercenter-api:${IMAGE_TAG}
+    restart: unless-stopped
+    env_file:
+      - ../env/test.env
+    ports:
+      - "8888:8888"
+      - "9091:9091"
+    volumes:
+      - /data/gozerosample/logs/ordercenter-api:/app/logs/ordercenter-api
+      - /data/gozerosample/uploads:/app/uploads
+
+  usercenter-api:
+    image: ${REGISTRY}/gozerosample/usercenter-api:${IMAGE_TAG}
+    restart: unless-stopped
+    env_file:
+      - ../env/test.env
+    ports:
+      - "8889:8889"
+      - "9092:9092"
+    volumes:
+      - /data/gozerosample/logs/usercenter-api:/app/logs/usercenter-api
+
+  main-gateway:
+    image: ${REGISTRY}/gozerosample/main-gateway:${IMAGE_TAG}
+    restart: unless-stopped
+    env_file:
+      - ../env/test.env
+    ports:
+      - "8890:8890"
+      - "9095:9095"
+    volumes:
+      - /data/gozerosample/logs/main-gateway:/app/logs/main-gateway

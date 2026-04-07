@@ -1,0 +1,430 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="ALL" />
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="3b4c3396-d78e-431c-876b-b12575c09a39" name="Changes" comment="">
+      <change afterPath="$PROJECT_DIR$/.claude/ai-context" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.claude/skills/zero-skills" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.gitmodules" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/docs/1-工程需求说明.md" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/docs/2-model模型层.md" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/spec/10-配置中心.md" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/spec/12.分布式定时任务.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.claude/settings.local.json" beforeDir="false" afterPath="$PROJECT_DIR$/.claude/settings.local.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/api/ordercenter/etc/ordercenter-api.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/api/ordercenter/etc/ordercenter-api.yaml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/api/ordercenter/internal/cache/keys.go" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/api/ordercenter/internal/cache/order_cache.go" beforeDir="false" afterPath="$PROJECT_DIR$/api/ordercenter/internal/cache/order_cache.go" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/api/ordercenter/internal/cache/order_cache_test.go" beforeDir="false" afterPath="$PROJECT_DIR$/api/ordercenter/internal/cache/order_cache_test.go" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/api/ordercenter/internal/config/config.go" beforeDir="false" afterPath="$PROJECT_DIR$/api/ordercenter/internal/config/config.go" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/api/ordercenter/internal/config/config_test.go" beforeDir="false" afterPath="$PROJECT_DIR$/api/ordercenter/internal/config/config_test.go" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/api/ordercenter/internal/handler/routes.go" beforeDir="false" afterPath="$PROJECT_DIR$/api/ordercenter/internal/handler/routes.go" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/api/ordercenter/internal/logic/createorderlogic.go" beforeDir="false" afterPath="$PROJECT_DIR$/api/ordercenter/internal/logic/createorderlogic.go" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/api/ordercenter/internal/logic/ordercountstatlogic.go" beforeDir="false" afterPath="$PROJECT_DIR$/api/ordercenter/internal/logic/ordercountstatlogic.go" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/api/ordercenter/internal/logic/queryorderlogic.go" beforeDir="false" afterPath="$PROJECT_DIR$/api/ordercenter/internal/logic/queryorderlogic.go" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/api/ordercenter/internal/model/ordermodel.go" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/api/ordercenter/internal/model/ordermodel_gen.go" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/api/ordercenter/internal/model/vars.go" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/api/ordercenter/internal/svc/servicecontext.go" beforeDir="false" afterPath="$PROJECT_DIR$/api/ordercenter/internal/svc/servicecontext.go" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/api/ordercenter/internal/types/types.go" beforeDir="false" afterPath="$PROJECT_DIR$/api/ordercenter/internal/types/types.go" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/api/ordercenter/logs/ordercenter-api/access.log" beforeDir="false" afterPath="$PROJECT_DIR$/api/ordercenter/logs/ordercenter-api/access.log" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/api/ordercenter/logs/ordercenter-api/error.log" beforeDir="false" afterPath="$PROJECT_DIR$/api/ordercenter/logs/ordercenter-api/error.log" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/api/ordercenter/logs/ordercenter-api/slow.log" beforeDir="false" afterPath="$PROJECT_DIR$/api/ordercenter/logs/ordercenter-api/slow.log" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/api/ordercenter/logs/ordercenter-api/stat.log" beforeDir="false" afterPath="$PROJECT_DIR$/api/ordercenter/logs/ordercenter-api/stat.log" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/api/ordercenter/ordercenter.api" beforeDir="false" afterPath="$PROJECT_DIR$/api/ordercenter/ordercenter.api" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/api/ordercenter/ordercenter.go" beforeDir="false" afterPath="$PROJECT_DIR$/api/ordercenter/ordercenter.go" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/api/usercenter/etc/usercenter-api.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/api/usercenter/etc/usercenter-api.yaml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/api/usercenter/internal/config/config.go" beforeDir="false" afterPath="$PROJECT_DIR$/api/usercenter/internal/config/config.go" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/api/usercenter/internal/handler/getuserordershandler.go" beforeDir="false" afterPath="$PROJECT_DIR$/api/usercenter/internal/handler/getuserordershandler.go" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/api/usercenter/internal/handler/routes.go" beforeDir="false" afterPath="$PROJECT_DIR$/api/usercenter/internal/handler/routes.go" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/api/usercenter/internal/svc/servicecontext.go" beforeDir="false" afterPath="$PROJECT_DIR$/api/usercenter/internal/svc/servicecontext.go" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/api/usercenter/internal/types/types.go" beforeDir="false" afterPath="$PROJECT_DIR$/api/usercenter/internal/types/types.go" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/api/usercenter/usercenter.api" beforeDir="false" afterPath="$PROJECT_DIR$/api/usercenter/usercenter.api" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/api/usercenter/usercenter.go" beforeDir="false" afterPath="$PROJECT_DIR$/api/usercenter/usercenter.go" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/common/cache/interface.go" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/common/cache/key_builder.go" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/common/cache/metrics/metrics.go" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/common/cache/metrics/metrics_test.go" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/common/cache/metrics_test.go" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/common/cache/options.go" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/common/cache/redis_cache.go" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/common/cache/serializer.go" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/common/cache/strategy/cache_aside.go" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/docs/METRICS_FILTERING_GUIDE.md" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/go.mod" beforeDir="false" afterPath="$PROJECT_DIR$/go.mod" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/go.sum" beforeDir="false" afterPath="$PROJECT_DIR$/go.sum" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/logs/ordercenter-api/access.log" beforeDir="false" afterPath="$PROJECT_DIR$/logs/ordercenter-api/access.log" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/logs/ordercenter-api/error.log" beforeDir="false" afterPath="$PROJECT_DIR$/logs/ordercenter-api/error.log" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/logs/ordercenter-api/slow.log" beforeDir="false" afterPath="$PROJECT_DIR$/logs/ordercenter-api/slow.log" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/logs/ordercenter-api/stat.log" beforeDir="false" afterPath="$PROJECT_DIR$/logs/ordercenter-api/stat.log" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/model/ordermodel.go" beforeDir="false" afterPath="$PROJECT_DIR$/model/ordermodel.go" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/model/ordermodel_gen.go" beforeDir="false" afterPath="$PROJECT_DIR$/model/ordermodel_gen.go" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/rpc/ordercenter/etc/ordercenter-rpc.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/rpc/ordercenter/etc/ordercenter-rpc.yaml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/rpc/ordercenter/internal/config/config.go" beforeDir="false" afterPath="$PROJECT_DIR$/rpc/ordercenter/internal/config/config.go" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/rpc/ordercenter/internal/logic/getorderlogic.go" beforeDir="false" afterPath="$PROJECT_DIR$/rpc/ordercenter/internal/logic/getorderlogic.go" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/rpc/ordercenter/internal/logic/sendmessagelogic.go" beforeDir="false" afterPath="$PROJECT_DIR$/rpc/ordercenter/internal/logic/sendmessagelogic.go" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/rpc/ordercenter/internal/server/ordercenterserver.go" beforeDir="false" afterPath="$PROJECT_DIR$/rpc/ordercenter/internal/server/ordercenterserver.go" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/rpc/ordercenter/internal/svc/servicecontext.go" beforeDir="false" afterPath="$PROJECT_DIR$/rpc/ordercenter/internal/svc/servicecontext.go" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/rpc/ordercenter/ordercenter.go" beforeDir="false" afterPath="$PROJECT_DIR$/rpc/ordercenter/ordercenter.go" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/rpc/ordercenter/ordercenter.proto" beforeDir="false" afterPath="$PROJECT_DIR$/rpc/ordercenter/ordercenter.proto" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/rpc/ordercenter/ordercenterclient/ordercenter.go" beforeDir="false" afterPath="$PROJECT_DIR$/rpc/ordercenter/ordercenterclient/ordercenter.go" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/rpc/ordercenter/pb/ordercenter/ordercenter.pb.go" beforeDir="false" afterPath="$PROJECT_DIR$/rpc/ordercenter/pb/ordercenter/ordercenter.pb.go" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/rpc/ordercenter/pb/ordercenter/ordercenter_grpc.pb.go" beforeDir="false" afterPath="$PROJECT_DIR$/rpc/ordercenter/pb/ordercenter/ordercenter_grpc.pb.go" afterDir="false" />
+    </list>
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="FileTemplateManagerImpl">
+    <option name="RECENT_TEMPLATES">
+      <list>
+        <option value="HTTP Public Environment File" />
+      </list>
+    </option>
+  </component>
+  <component name="GOROOT" url="file:///usr/local/go" />
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+  </component>
+  <component name="HighlightingSettingsPerFile">
+    <setting file="file://$USER_HOME$/go/pkg/mod/github.com/zeromicro/go-zero@v1.9.3/zrpc/internal/server.go" root0="SKIP_INSPECTION" />
+    <setting file="file://$USER_HOME$/go/pkg/mod/github.com/zeromicro/go-zero@v1.9.3/zrpc/server.go" root0="SKIP_INSPECTION" />
+    <setting file="file://$USER_HOME$/go/pkg/mod/google.golang.org/grpc@v1.65.0/interceptor.go" root0="SKIP_INSPECTION" />
+  </component>
+  <component name="HttpClientSelectedEnvironments">
+    <file url="file://$PROJECT_DIR$/tools/smoke/spec3/spec3-smoke.http" environment="dev" />
+  </component>
+  <component name="KubernetesApiPersistence">{}</component>
+  <component name="KubernetesApiProvider">{
+  &quot;isMigrated&quot;: true
+}</component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 0
+}</component>
+  <component name="ProjectId" id="3BRKXhyzeDSLXd1ZyO6HyvQSwLj" />
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "Go Build.beanstalkd-consumer.go.executor": "Debug",
+    "Go Build.consumer-beanstalkd.executor": "Debug",
+    "Go Build.consumer-kafka.executor": "Debug",
+    "Go Build.gateway-bootstrap-etcd.executor": "Debug",
+    "Go Build.gateway-bootstrap-nancos.executor": "Debug",
+    "Go Build.gateway-grpc.executor": "Debug",
+    "Go Build.gateway-http.executor": "Debug",
+    "Go Build.gateway.executor": "Debug",
+    "Go Build.go build spec11consumer.go.executor": "Debug",
+    "Go Build.go build usercenter.go.executor": "Debug",
+    "Go Build.kafka-consumer.go.executor": "Debug",
+    "Go Build.ordercenter-api.executor": "Debug",
+    "Go Build.ordercenter-rpc.executor": "Debug",
+    "Go Build.ordercenter-rpc1-observe.executor": "Debug",
+    "Go Build.ordercenter-rpc2-observe.executor": "Debug",
+    "Go Build.ordercenter-rpc2.executor": "Debug",
+    "Go Build.ordercenter.go.executor": "Debug",
+    "Go Build.usercenter-api-observe.executor": "Debug",
+    "Go Build.usercenter-api.executor": "Debug",
+    "Go Build.usercenter.executor": "Debug",
+    "HTTP Request.spec10-smoke | -----------------------------.executor": "Run",
+    "HTTP Request.spec10-smoke | 1) 通过网关登录（适用于 etcd 模式 / nacos 模式）.executor": "Run",
+    "HTTP Request.spec10-smoke | 2) 通过网关调用 gRPC ping（验证 HTTP -> gRPC 链路）.executor": "Run",
+    "HTTP Request.spec10-smoke | 3) 查看网关健康检查.executor": "Run",
+    "HTTP Request.spec10-smoke | 5) 在终端执行（etcd 模式）：.executor": "Run",
+    "HTTP Request.spec10-smoke | 6) 再调 ping（期望非 200，通常是 401/50x）.executor": "Run",
+    "HTTP Request.spec10-smoke | 7) 把 Auth.AccessSecret 改回 shared-access-secret-change-me 并重新发布.executor": "Run",
+    "HTTP Request.spec10-smoke | 8) 再调 ping（期望恢复 200）.executor": "Run",
+    "HTTP Request.spec11-smoke | 1) Kafka 成功链路：发布订单事件.executor": "Run",
+    "HTTP Request.spec11-smoke | 10) Beanstalkd 延时任务：查询 At 任务状态.executor": "Run",
+    "HTTP Request.spec11-smoke | 2) Kafka 成功链路：查询事件状态.executor": "Run",
+    "HTTP Request.spec11-smoke | 3) Kafka DLQ 链路：发布一个必然失败到 DLQ 的事件.executor": "Run",
+    "HTTP Request.spec11-smoke | 4) Kafka DLQ 链路：查询事件状态，最终应看到 dlq_consumed.executor": "Run",
+    "HTTP Request.spec11-smoke | 5) Beanstalkd 延时任务：使用 Delay 方式投递成功任务.executor": "Run",
+    "HTTP Request.spec11-smoke | 6) Beanstalkd 延时任务：查询 Delay 任务状态.executor": "Run",
+    "HTTP Request.spec11-smoke | 7) Beanstalkd 延时任务：发布一个需要重试 2 次的 Delay 任务.executor": "Run",
+    "HTTP Request.spec11-smoke | 8) Beanstalkd 延时任务：查询重试任务状态，History 中应能看到 retry.executor": "Run",
+    "HTTP Request.spec11-smoke | 9) Beanstalkd 延时任务：使用 At（executeAtUnix精确时间） 方式投递.executor": "Run",
+    "HTTP Request.spec14-smoke | 1) 注册用户.executor": "Run",
+    "HTTP Request.spec14-smoke | 2) 登录获取 access/refresh token.executor": "Run",
+    "HTTP Request.spec14-smoke | 3) refresh token 续期 access token.executor": "Run",
+    "HTTP Request.spec14-smoke | 4) JWT 保护接口：查询用户.executor": "Run",
+    "HTTP Request.spec14-smoke | 5) JWT 保护接口：创建订单.executor": "Run",
+    "HTTP Request.spec14-smoke | 6) 查询订单详情.executor": "Run",
+    "HTTP Request.spec14-smoke | 7) usercenter -> rpc(ordercenter) 依赖链路.executor": "Run",
+    "HTTP Request.spec3-smoke | 1) 注册用户.executor": "Run",
+    "HTTP Request.spec3-smoke | 10) 雪花 ID（最后一步，批量观察 sequence）.executor": "Run",
+    "HTTP Request.spec3-smoke | 2) 查询用户.executor": "Run",
+    "HTTP Request.spec3-smoke | 3) 登录.executor": "Run",
+    "HTTP Request.spec3-smoke | 4) 无 token 访问受保护接口（因为没传jwt，预期 401）.executor": "Run",
+    "HTTP Request.spec3-smoke | 5) 使用 token 创建订单.executor": "Run",
+    "HTTP Request.spec3-smoke | 6) 使用 token 查询订单.executor": "Run",
+    "HTTP Request.spec3-smoke | 7) 文件上传.executor": "Run",
+    "HTTP Request.spec3-smoke | 8) public-ip.executor": "Run",
+    "HTTP Request.spec4-smoke | 1) 登录（获取 access token）.executor": "Run",
+    "HTTP Request.spec4-smoke | 2) 验证 usercenter 通过 RPC 获取用户订单（JWT 保护）.executor": "Run",
+    "HTTP Request.spec4-smoke | 3) 非法 userId（与 token userId 不一致，预期 403）.executor": "Run",
+    "HTTP Request.spec4-smoke | 4) gRPC Unary: Ping 一元流失rpc接口验证.executor": "Run",
+    "HTTP Request.spec4-smoke | 4) gRPC Unary: Ping 一元流式rpc接口验证.executor": "Run",
+    "HTTP Request.spec4-smoke | 4) gRPC Unary: Ping.executor": "Run",
+    "HTTP Request.spec4-smoke | 5) gRPC Unary: GetUserOrders 一元流式rpc接口验证.executor": "Run",
+    "HTTP Request.spec4-smoke | 6) gRPC Server Stream: GetMessage.executor": "Run",
+    "HTTP Request.spec4-smoke | 7) gRPC Auth Fail（预期 Unauthenticated）.executor": "Run",
+    "HTTP Request.spec5-smoke | 0) 前置：两个 RPC 实例都注册到 etcd（终端执行）.executor": "Run",
+    "HTTP Request.spec5-smoke | 10) 阶段5：Redis 固定窗口限流（窗口内快速请求触发 429；若 Redis 不可用会返回 503）.executor": "Run",
+    "HTTP Request.spec5-smoke | 10) 阶段6：降载演示入口（单次）.executor": "Run",
+    "HTTP Request.spec5-smoke | 11) gRPC 直连实例1：GetInstance（观察 instanceName）.executor": "Run",
+    "HTTP Request.spec5-smoke | 11) 阶段6：降载演示入口（单次）.executor": "Run",
+    "HTTP Request.spec5-smoke | 12) gRPC 直连实例1：GetInstance（观察 instanceName）.executor": "Run",
+    "HTTP Request.spec5-smoke | 12) gRPC 直连实例2：GetInstance（观察 instanceName）.executor": "Run",
+    "HTTP Request.spec5-smoke | 13) gRPC 失败接口（用于理解熔断前置条件）.executor": "Run",
+    "HTTP Request.spec5-smoke | 13) gRPC 直连实例2：GetInstance（观察 instanceName）.executor": "Run",
+    "HTTP Request.spec5-smoke | 2) 登录（拿 access token）.executor": "Run",
+    "HTTP Request.spec5-smoke | 3) 阶段1：API -> RPC 主链路.executor": "Run",
+    "HTTP Request.spec5-smoke | 4) 阶段2：负载均衡观测（建议执行多次）.executor": "Run",
+    "HTTP Request.spec5-smoke | 4) 阶段2：负载均衡观测（建议执行多次，这里是请求30次调用，后端多协程调用rpc）.executor": "Run",
+    "HTTP Request.spec5-smoke | 5) 阶段3：RPC 客户端超时 + API fallback.executor": "Run",
+    "HTTP Request.spec5-smoke | 6) 阶段3：HTTP 服务超时演示（usercenter Timeout=3000ms）.executor": "Run",
+    "HTTP Request.spec5-smoke | 7) 阶段4：熔断观测（连续失败）.executor": "Run",
+    "HTTP Request.spec5-smoke | 8) 阶段4：降级返回（fallback）.executor": "Run",
+    "HTTP Request.spec5-smoke | 9) 阶段5：Redis 令牌桶限流（快速重复点击，多次执行触发 429）.executor": "Run",
+    "HTTP Request.spec5-smoke | 9) 阶段5：限流接口（快速重复点击，多次执行触发 429）.executor": "Run",
+    "HTTP Request.spec6-smoke | 1) 注册一个新用户.executor": "Run",
+    "HTTP Request.spec6-smoke | 2) 登录拿 access token.executor": "Run",
+    "HTTP Request.spec6-smoke | 3) spec6 日志演示.executor": "Run",
+    "HTTP Request.spec7-smoke | 1) 注册一个新用户.executor": "Run",
+    "HTTP Request.spec7-smoke | 10) 再创建第 2 笔订单，触发 Cache-Aside 失效.executor": "Run",
+    "HTTP Request.spec7-smoke | 11) 再查用户订单列表，验证失效后已重新回填.executor": "Run",
+    "HTTP Request.spec7-smoke | 12) 再查统计缓存，观察删除后重建.executor": "Run",
+    "HTTP Request.spec7-smoke | 2) 登录拿 access token.executor": "Run",
+    "HTTP Request.spec7-smoke | 3) 读取当前用户订单列表基线.executor": "Run",
+    "HTTP Request.spec7-smoke | 4) 创建第 1 笔订单.executor": "Run",
+    "HTTP Request.spec7-smoke | 5) 主键缓存演示：按 id 查询订单.executor": "Run",
+    "HTTP Request.spec7-smoke | 6) 唯一索引双层缓存演示：按 orderCode 查询订单.executor": "Run",
+    "HTTP Request.spec7-smoke | 7) 业务 Redis 缓存演示：按用户查询订单列表.executor": "Run",
+    "HTTP Request.spec7-smoke | 8) 聚合统计缓存演示.executor": "Run",
+    "HTTP Request.spec7-smoke | 9) 二级缓存演示：订单详情查询.executor": "Run",
+    "HTTP Request.spec9-smoke | 1) HTTP Gateway 健康检查.executor": "Run",
+    "HTTP Request.spec9-smoke | 1) Main Gateway 健康检查.executor": "Run",
+    "HTTP Request.spec9-smoke | 10) 通过统一网关查询 gRPC 订单.executor": "Run",
+    "HTTP Request.spec9-smoke | 11) 通过统一网关查询 gRPC 用户订单列表.executor": "Run",
+    "HTTP Request.spec9-smoke | 12) 通过统一网关查询当前 RPC 实例.executor": "Run",
+    "HTTP Request.spec9-smoke | 13) 通过统一网关调用 ProtoSets Ping.executor": "Run",
+    "HTTP Request.spec9-smoke | 14) 通过统一网关查询 ProtoSets 订单.executor": "Run",
+    "HTTP Request.spec9-smoke | 15) 通过统一网关查询 ProtoSets 用户订单列表.executor": "Run",
+    "HTTP Request.spec9-smoke | 2) Main Gateway 指标端点.executor": "Run",
+    "HTTP Request.spec9-smoke | 2) gRPC Gateway 健康检查.executor": "Run",
+    "HTTP Request.spec9-smoke | 3) 通过统一网关注册用户.executor": "Run",
+    "HTTP Request.spec9-smoke | 4) 通过统一网关登录.executor": "Run",
+    "HTTP Request.spec9-smoke | 5) 通过统一网关查询用户.executor": "Run",
+    "HTTP Request.spec9-smoke | 6) 通过统一网关刷新 access token.executor": "Run",
+    "HTTP Request.spec9-smoke | 7) 通过统一网关创建订单.executor": "Run",
+    "HTTP Request.spec9-smoke | 8) 通过统一网关查询订单.executor": "Run",
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "RunOnceActivity.GoLinterPluginOnboarding": "true",
+    "RunOnceActivity.GoLinterPluginStorageMigration": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.go.formatter.settings.were.checked": "true",
+    "RunOnceActivity.go.migrated.go.modules.settings": "true",
+    "RunOnceActivity.go.modules.go.list.on.any.changes.was.set": "true",
+    "SHELLCHECK.PATH": "/Users/miwucc/Library/Application Support/JetBrains/GoLand2025.1/plugins/Shell Script/shellcheck",
+    "git-widget-placeholder": "master",
+    "go.import.settings.migrated": "true",
+    "go.sdk.automatically.set": "true",
+    "last_opened_file_path": "/Users/miwucc/GolandProjects/gozerosample/spec",
+    "node.js.detected.package.eslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "run.configurations.included.in.services": "true",
+    "settings.editor.selected.configurable": "preferences.editor.code.editing"
+  },
+  "keyToStringList": {
+    "DatabaseDriversLRU": [
+      "redis",
+      "mysql"
+    ]
+  }
+}]]></component>
+  <component name="RecentsManager">
+    <key name="CopyFile.RECENT_KEYS">
+      <recent name="$PROJECT_DIR$/spec" />
+    </key>
+  </component>
+  <component name="RunDashboard">
+    <option name="configurationTypes">
+      <set>
+        <option value="GoApplicationRunConfiguration" />
+      </set>
+    </option>
+  </component>
+  <component name="RunManager" selected="HTTP Request.spec14-smoke | 7) usercenter -&gt; rpc(ordercenter) 依赖链路">
+    <configuration name="gateway-bootstrap-etcd" type="GoApplicationRunConfiguration" factoryName="Go Application">
+      <module name="gozerosample" />
+      <working_directory value="$PROJECT_DIR$/gateway/maingateway" />
+      <parameters value="-bootstrap etc/main-gateway.bootstrap.etcd.yaml" />
+      <kind value="FILE" />
+      <package value="gozerosample" />
+      <directory value="$PROJECT_DIR$" />
+      <filePath value="$PROJECT_DIR$/gateway/maingateway/gateway.go" />
+      <method v="2" />
+    </configuration>
+    <configuration name="gateway-bootstrap-nancos" type="GoApplicationRunConfiguration" factoryName="Go Application">
+      <module name="gozerosample" />
+      <working_directory value="$PROJECT_DIR$/gateway/maingateway" />
+      <parameters value="-bootstrap etc/main-gateway.bootstrap.nacos.yaml" />
+      <kind value="FILE" />
+      <package value="gozerosample" />
+      <directory value="$PROJECT_DIR$" />
+      <filePath value="$PROJECT_DIR$/gateway/maingateway/gateway.go" />
+      <method v="2" />
+    </configuration>
+    <configuration name="gateway-local" type="GoApplicationRunConfiguration" factoryName="Go Application">
+      <module name="gozerosample" />
+      <working_directory value="$PROJECT_DIR$/gateway/maingateway" />
+      <parameters value="-f etc/main-gateway.yaml" />
+      <kind value="FILE" />
+      <package value="gozerosample" />
+      <directory value="$PROJECT_DIR$" />
+      <filePath value="$PROJECT_DIR$/gateway/maingateway/gateway.go" />
+      <method v="2" />
+    </configuration>
+    <configuration name="ordercenter-api" type="GoApplicationRunConfiguration" factoryName="Go Application">
+      <module name="gozerosample" />
+      <working_directory value="$PROJECT_DIR$/api/ordercenter" />
+      <parameters value="-f etc/ordercenter-api.yaml" />
+      <kind value="FILE" />
+      <package value="gozerosample" />
+      <directory value="$PROJECT_DIR$" />
+      <filePath value="$PROJECT_DIR$/api/ordercenter/ordercenter.go" />
+      <method v="2" />
+    </configuration>
+    <configuration name="ordercenter-rpc" type="GoApplicationRunConfiguration" factoryName="Go Application">
+      <module name="gozerosample" />
+      <working_directory value="$PROJECT_DIR$/rpc/ordercenter" />
+      <parameters value="-f etc/ordercenter-rpc.yaml" />
+      <kind value="FILE" />
+      <package value="gozerosample" />
+      <directory value="$PROJECT_DIR$" />
+      <filePath value="$PROJECT_DIR$/rpc/ordercenter/ordercenter.go" />
+      <method v="2" />
+    </configuration>
+    <configuration name="ordercenter-rpc1-observe" type="GoApplicationRunConfiguration" factoryName="Go Application">
+      <module name="gozerosample" />
+      <working_directory value="$PROJECT_DIR$/rpc/ordercenter" />
+      <parameters value="-f etc/ordercenter-rpc-observe.yaml" />
+      <kind value="FILE" />
+      <package value="gozerosample" />
+      <directory value="$PROJECT_DIR$" />
+      <filePath value="$PROJECT_DIR$/rpc/ordercenter/ordercenter.go" />
+      <method v="2" />
+    </configuration>
+    <configuration name="ordercenter-rpc2-observe" type="GoApplicationRunConfiguration" factoryName="Go Application">
+      <module name="gozerosample" />
+      <working_directory value="$PROJECT_DIR$/rpc/ordercenter/" />
+      <parameters value="-f etc/ordercenter-rpc-2-observe.yaml" />
+      <kind value="FILE" />
+      <package value="gozerosample" />
+      <directory value="$PROJECT_DIR$" />
+      <filePath value="$PROJECT_DIR$/rpc/ordercenter/ordercenter.go" />
+      <method v="2" />
+    </configuration>
+    <configuration name="ordercenter-rpc2" type="GoApplicationRunConfiguration" factoryName="Go Application">
+      <module name="gozerosample" />
+      <working_directory value="$PROJECT_DIR$/rpc/ordercenter/" />
+      <parameters value="-f etc/ordercenter-rpc-2.yaml" />
+      <kind value="FILE" />
+      <package value="gozerosample" />
+      <directory value="$PROJECT_DIR$" />
+      <filePath value="$PROJECT_DIR$/rpc/ordercenter/ordercenter.go" />
+      <method v="2" />
+    </configuration>
+    <configuration name="usercenter-api-observe" type="GoApplicationRunConfiguration" factoryName="Go Application">
+      <module name="gozerosample" />
+      <working_directory value="$PROJECT_DIR$/api/usercenter" />
+      <parameters value="-f etc/usercenter-api-observe.yaml" />
+      <kind value="FILE" />
+      <package value="gozerosample" />
+      <directory value="$PROJECT_DIR$" />
+      <filePath value="$PROJECT_DIR$/api/usercenter/usercenter.go" />
+      <method v="2" />
+    </configuration>
+    <configuration name="usercenter-api" type="GoApplicationRunConfiguration" factoryName="Go Application">
+      <module name="gozerosample" />
+      <working_directory value="$PROJECT_DIR$/api/usercenter" />
+      <parameters value="-f etc/usercenter-api.yaml" />
+      <kind value="FILE" />
+      <package value="gozerosample" />
+      <directory value="$PROJECT_DIR$" />
+      <filePath value="$PROJECT_DIR$/api/usercenter/usercenter.go" />
+      <method v="2" />
+    </configuration>
+    <configuration name="spec14-smoke | 3) refresh token 续期 access token" type="HttpClient.HttpRequestRunConfigurationType" factoryName="HTTP Request" temporary="true" nameIsGenerated="true" path="$PROJECT_DIR$/tools/smoke/spec14/spec14-smoke.http" executionIdentifier="3) refresh token 续期 access token" index="3" runType="Run single request">
+      <method v="2" />
+    </configuration>
+    <configuration name="spec14-smoke | 4) JWT 保护接口：查询用户" type="HttpClient.HttpRequestRunConfigurationType" factoryName="HTTP Request" temporary="true" nameIsGenerated="true" path="$PROJECT_DIR$/tools/smoke/spec14/spec14-smoke.http" executionIdentifier="4) JWT 保护接口：查询用户" index="4" runType="Run single request">
+      <method v="2" />
+    </configuration>
+    <configuration name="spec14-smoke | 5) JWT 保护接口：创建订单" type="HttpClient.HttpRequestRunConfigurationType" factoryName="HTTP Request" temporary="true" nameIsGenerated="true" path="$PROJECT_DIR$/tools/smoke/spec14/spec14-smoke.http" executionIdentifier="5) JWT 保护接口：创建订单" index="5" runType="Run single request">
+      <method v="2" />
+    </configuration>
+    <configuration name="spec14-smoke | 6) 查询订单详情" type="HttpClient.HttpRequestRunConfigurationType" factoryName="HTTP Request" temporary="true" nameIsGenerated="true" path="$PROJECT_DIR$/tools/smoke/spec14/spec14-smoke.http" executionIdentifier="6) 查询订单详情" index="6" runType="Run single request">
+      <method v="2" />
+    </configuration>
+    <configuration name="spec14-smoke | 7) usercenter -&gt; rpc(ordercenter) 依赖链路" type="HttpClient.HttpRequestRunConfigurationType" factoryName="HTTP Request" temporary="true" nameIsGenerated="true" path="$PROJECT_DIR$/tools/smoke/spec14/spec14-smoke.http" executionIdentifier="7) usercenter -&gt; rpc(ordercenter) 依赖链路" index="7" runType="Run single request">
+      <method v="2" />
+    </configuration>
+    <list>
+      <item itemvalue="Go Build.gateway-bootstrap-etcd" />
+      <item itemvalue="Go Build.gateway-bootstrap-nancos" />
+      <item itemvalue="Go Build.gateway-local" />
+      <item itemvalue="Go Build.ordercenter-rpc1-observe" />
+      <item itemvalue="Go Build.ordercenter-rpc2-observe" />
+      <item itemvalue="Go Build.usercenter-api-observe" />
+      <item itemvalue="Go Build.ordercenter-rpc2" />
+      <item itemvalue="Go Build.usercenter-api" />
+      <item itemvalue="Go Build.ordercenter-api" />
+      <item itemvalue="Go Build.ordercenter-rpc" />
+      <item itemvalue="HTTP Request.spec14-smoke | 3) refresh token 续期 access token" />
+      <item itemvalue="HTTP Request.spec14-smoke | 4) JWT 保护接口：查询用户" />
+      <item itemvalue="HTTP Request.spec14-smoke | 5) JWT 保护接口：创建订单" />
+      <item itemvalue="HTTP Request.spec14-smoke | 6) 查询订单详情" />
+      <item itemvalue="HTTP Request.spec14-smoke | 7) usercenter -&gt; rpc(ordercenter) 依赖链路" />
+    </list>
+    <recent_temporary>
+      <list>
+        <item itemvalue="HTTP Request.spec14-smoke | 7) usercenter -&gt; rpc(ordercenter) 依赖链路" />
+        <item itemvalue="HTTP Request.spec14-smoke | 6) 查询订单详情" />
+        <item itemvalue="HTTP Request.spec14-smoke | 5) JWT 保护接口：创建订单" />
+        <item itemvalue="HTTP Request.spec14-smoke | 4) JWT 保护接口：查询用户" />
+        <item itemvalue="HTTP Request.spec14-smoke | 3) refresh token 续期 access token" />
+      </list>
+    </recent_temporary>
+  </component>
+  <component name="SharedIndexes">
+    <attachedChunks>
+      <set>
+        <option value="bundled-gosdk-3b128438d3f6-07d2d2d66b1e-org.jetbrains.plugins.go.sharedIndexes.bundled-GO-251.29188.14" />
+        <option value="bundled-js-predefined-d6986cc7102b-09060db00ec0-JavaScript-GO-251.29188.14" />
+      </set>
+    </attachedChunks>
+  </component>
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="3b4c3396-d78e-431c-876b-b12575c09a39" name="Changes" comment="" />
+      <created>1774446483356</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1774446483356</updated>
+    </task>
+    <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
+  </component>
+  <component name="VgoProject">
+    <settings-migrated>true</settings-migrated>
+  </component>
+</project>

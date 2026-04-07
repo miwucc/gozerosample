@@ -1,0 +1,80 @@
+name: gozerosample-dev
+
+services:
+  ordercenter-rpc:
+    build:
+      context: ../../..
+      dockerfile: rpc/ordercenter/Dockerfile
+    image: gozerosample/ordercenter-rpc:dev
+    container_name: ordercenter-rpc-dev
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+      - "6470:6470"
+    volumes:
+      - ../../../logs/ordercenter-rpc:/app/logs/ordercenter-rpc
+    networks:
+      - gozerosample_net
+
+  ordercenter-api:
+    build:
+      context: ../../..
+      dockerfile: api/ordercenter/Dockerfile
+    image: gozerosample/ordercenter-api:dev
+    container_name: ordercenter-api-dev
+    restart: unless-stopped
+    depends_on:
+      ordercenter-rpc:
+        condition: service_started
+    ports:
+      - "8888:8888"
+      - "9091:9091"
+    volumes:
+      - ../../../logs/ordercenter-api:/app/logs/ordercenter-api
+      - ../../../uploads:/app/uploads
+    networks:
+      - gozerosample_net
+
+  usercenter-api:
+    build:
+      context: ../../..
+      dockerfile: api/usercenter/Dockerfile
+    image: gozerosample/usercenter-api:dev
+    container_name: usercenter-api-dev
+    restart: unless-stopped
+    depends_on:
+      ordercenter-rpc:
+        condition: service_started
+    ports:
+      - "8889:8889"
+      - "9092:9092"
+    volumes:
+      - ../../../logs/usercenter-api:/app/logs/usercenter-api
+    networks:
+      - gozerosample_net
+
+  main-gateway:
+    build:
+      context: ../../..
+      dockerfile: gateway/maingateway/Dockerfile
+    image: gozerosample/main-gateway:dev
+    container_name: main-gateway-dev
+    restart: unless-stopped
+    depends_on:
+      usercenter-api:
+        condition: service_started
+      ordercenter-api:
+        condition: service_started
+      ordercenter-rpc:
+        condition: service_started
+    ports:
+      - "8890:8890"
+      - "9095:9095"
+    volumes:
+      - ../../../logs/main-gateway:/app/logs/main-gateway
+    networks:
+      - gozerosample_net
+
+networks:
+  gozerosample_net:
+    driver: bridge

@@ -1,0 +1,14 @@
+FROM gcr.io/distroless/base-debian12
+
+WORKDIR /app
+
+# 使用“宿主机先编译好的二进制”，避免镜像构建阶段依赖 golang builder 镜像。
+COPY .dist/ordercenter-api /app/ordercenter-api
+COPY api/ordercenter/etc/ordercenter-api-docker.yaml /app/etc/ordercenter-api.yaml
+
+USER 0
+
+EXPOSE 8888
+EXPOSE 9091
+
+CMD ["/app/ordercenter-api", "-f", "/app/etc/ordercenter-api.yaml"]

@@ -1,0 +1,98 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: main-gateway-config
+  namespace: spec14
+data:
+  main-gateway-k8s.yaml: |
+    Name: main-gateway
+    Host: 0.0.0.0
+    Port: 8890
+    Mode: dev
+    Timeout: 3000
+
+    DevServer:
+      Enabled: true
+      Port: 9095
+      HealthPath: /healthz
+      MetricsPath: /metrics
+      EnableMetrics: true
+
+    Log:
+      ServiceName: main-gateway
+      Mode: file
+      Encoding: json
+      Path: /app/logs/main-gateway
+      Level: info
+      Rotation: daily
+      KeepDays: 7
+      MaxBackups: 10
+      Compress: true
+      Stat: true
+
+    Auth:
+      AccessSecret: "placeholder-overridden-by-env"
+
+    Upstreams:
+      - Name: usercenter-api
+        Http:
+          Target: usercenter-api-svc.spec14.svc.cluster.local:8889
+          Timeout: 3000
+        Mappings:
+          - Method: post
+            Path: /api/usercenter/auth/login
+          - Method: post
+            Path: /api/usercenter/auth/refresh
+          - Method: post
+            Path: /api/usercenter/users/register
+          - Method: get
+            Path: /api/usercenter/users/:id
+          - Method: get
+            Path: /api/usercenter/user/:userId/orders
+          - Method: get
+            Path: /api/usercenter/tools/snowflake/next
+      - Name: ordercenter-api
+        Http:
+          Target: ordercenter-api-svc.spec14.svc.cluster.local:8888
+          Timeout: 3000
+        Mappings:
+          - Method: post
+            Path: /api/ordercenter/orders/create
+          - Method: get
+            Path: /api/ordercenter/orders/:id
+          - Method: get
+            Path: /api/ordercenter/orders/user/:userId
+          - Method: get
+            Path: /api/ordercenter/orders/code/:orderCode
+          - Method: get
+            Path: /api/ordercenter/order-details/:id
+          - Method: get
+            Path: /api/ordercenter/orders/count-stat
+      - Name: ordercenter-rpc
+        Grpc:
+          Endpoints:
+            - ordercenter-rpc-svc.spec14.svc.cluster.local:8080
+          Timeout: 3000
+          KeepaliveTime: 20s
+        Mappings:
+          - Method: post
+            Path: /api/rpc/ordercenter/ping
+            RpcPath: ordercenter.OrderCenter/Ping
+          - Method: post
+            Path: /api/rpc/ordercenter/get
+            RpcPath: ordercenter.OrderCenter/GetOrder
+          - Method: post
+            Path: /api/rpc/ordercenter/user-orders
+            RpcPath: ordercenter.OrderCenter/GetUserOrders
+      - Name: ordercenter-rpc-protoset
+        Grpc:
+          Endpoints:
+            - ordercenter-rpc-svc.spec14.svc.cluster.local:8080
+          Timeout: 3000
+          KeepaliveTime: 20s
+        ProtoSets:
+          - /app/protosets/ordercenter.pb
+        Mappings:
+          - Method: post
+            Path: /api/rpc-protoset/ordercenter/ping
+            RpcPath: ordercenter.OrderCenter/Ping

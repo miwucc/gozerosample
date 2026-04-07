@@ -1,0 +1,103 @@
+@userBase = http://127.0.0.1:8889
+@rpcTarget1 = 127.0.0.1:8080
+@rpcTarget2 = 127.0.0.1:8081
+@timestamp = {{$timestamp}}
+
+### 0) 前置：两个 RPC 实例都注册到 etcd（终端执行）
+# etcdctl --endpoints=127.0.0.1:2379 get ordercenter.rpc --prefix --keys-only
+
+### 1) 注册用户
+POST {{userBase}}/users/register
+Content-Type: application/json
+
+{
+  "username": "spec5_{{timestamp}}",
+  "email": "spec5_{{timestamp}}@example.com"
+}
+
+> {%
+client.test("register ok", function() {
+  client.assert(response.status === 200, "status is not 200")
+  client.assert(response.body.id > 0, "id should be > 0")
+})
+client.global.set("spec5UserId", response.body.id)
+%}
+
+### 2) 登录（拿 access token）
+POST {{userBase}}/auth/login
+Content-Type: application/json
+
+{
+  "userId": {{spec5UserId}}
+}
+
+> {%
+client.test("login ok", function() {
+  client.assert(response.status === 200, "status is not 200")
+  client.assert(response.body.token && response.body.token.length > 0, "token missing")
+})
+client.global.set("spec5Token", response.body.token)
+%}
+
+### 3) 阶段1：API -> RPC 主链路
+GET {{userBase}}/user/{{spec5UserId}}/orders
+Authorization: Bearer {{spec5Token}}
+
+### 4) 阶段2：负载均衡观测（建议执行多次，这里是请求30次调用，后端多协程调用rpc）
+GET {{userBase}}/tools/spec5/lb/instances?times=30
+Authorization: Bearer {{spec5Token}}
+
+### 5) 阶段3：RPC 客户端超时 + API fallback
+GET {{userBase}}/tools/spec5/timeout/rpc?sleepMs=1500&timeoutMs=300
+Authorization: Bearer {{spec5Token}}
+
+### 6) 阶段3：HTTP 服务超时演示（usercenter Timeout=3000ms）
+### 预期：当 sleepMs=4500 时，请求会被框架超时中间件提前结束
+GET {{userBase}}/tools/spec5/http/sleep?sleepMs=4500
+
+### 7) 阶段4：熔断观测（连续失败）
+GET {{userBase}}/tools/spec5/breaker/raw?repeat=25&reason=manual
+Authorization: Bearer {{spec5Token}}
+
+### 8) 阶段4：降级返回（fallback）
+GET {{userBase}}/tools/spec5/breaker/fallback?reason=manual
+Authorization: Bearer {{spec5Token}}
+
+### 9) 阶段5：Redis 令牌桶限流（快速重复点击，多次执行触发 429）
+GET {{userBase}}/tools/spec5/ratelimit/token
+Authorization: Bearer {{spec5Token}}
+
+### 10) 阶段5：Redis 固定窗口限流（窗口内快速请求触发 429；若 Redis 不可用会返回 503）
+GET {{userBase}}/tools/spec5/ratelimit/period
+Authorization: Bearer {{spec5Token}}
+
+### 11) 阶段6：降载演示入口（单次）
+GET {{userBase}}/tools/spec5/load/work?sleepMs=200
+
+### 12) gRPC 直连实例1：GetInstance（观察 instanceName）
+GRPC {{rpcTarget1}}/ordercenter.OrderCenter/GetInstance
+authorization: Bearer {{spec5Token}}
+x-user-id: {{spec5UserId}}
+Content-Type: application/json
+
+{}
+
+### 13) gRPC 直连实例2：GetInstance（观察 instanceName）
+GRPC {{rpcTarget2}}/ordercenter.OrderCenter/GetInstance
+authorization: Bearer {{spec5Token}}
+x-user-id: {{spec5UserId}}
+Content-Type: application/json
+
+{}
+
+### 14) gRPC 失败接口（用于理解熔断前置条件）
+GRPC {{rpcTarget1}}/ordercenter.OrderCenter/Fail
+authorization: Bearer {{spec5Token}}
+x-user-id: {{spec5UserId}}
+Content-Type: application/json
+
+{
+  "reason": "grpc manual fail"
+}
+
+### end

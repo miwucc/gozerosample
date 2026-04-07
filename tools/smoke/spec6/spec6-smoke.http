@@ -1,0 +1,59 @@
+@userBase = http://127.0.0.1:8889
+@timestamp = {{$timestamp}}
+
+### 1) 注册一个新用户
+POST {{userBase}}/users/register
+Content-Type: application/json
+
+{
+  "username": "spec6_{{timestamp}}",
+  "email": "spec6_{{timestamp}}@example.com"
+}
+
+> {%
+client.test("register ok", function() {
+  client.assert(response.status === 200, "status is not 200")
+  client.assert(response.body.id > 0, "id should be > 0")
+})
+client.global.set("spec6UserId", response.body.id)
+client.global.set("spec6Username", "spec6_" + response.body.id)
+%}
+
+### 2) 登录拿 access token
+POST {{userBase}}/auth/login
+Content-Type: application/json
+
+{
+  "userId": {{spec6UserId}}
+}
+
+> {%
+client.test("login ok", function() {
+  client.assert(response.status === 200, "status is not 200")
+  client.assert(response.body.token && response.body.token.length > 0, "token missing")
+})
+client.global.set("spec6Token", response.body.token)
+%}
+
+### 3) spec6 日志演示
+GET {{userBase}}/tools/spec6/log/demo?name={{spec6Username}}&phone=13800138000&email=spec6_{{timestamp}}@example.com&secret=refresh-token-demo&repeat=5&sleepMs=120&emitError=true
+Authorization: Bearer {{spec6Token}}
+
+> {%
+client.test("spec6 ok", function() {
+  client.assert(response.status === 200, "status is not 200")
+  client.assert(response.body.userId === client.global.get("spec6UserId"), "userId mismatch")
+  client.assert(String(response.body.maskedPhone).includes("****"), "phone should be masked")
+  client.assert(String(response.body.maskedEmail).includes("***"), "email should be masked")
+})
+%}
+
+### 4) 观察日志文件
+# 启动服务后请查看：
+# - logs/usercenter-api/access.log
+# - logs/usercenter-api/error.log
+# - logs/usercenter-api/slow.log
+# 重点关注：
+# - access.log 是否出现 spec6 logx/logc structured payload
+# - error.log 是否出现 spec6 logx/logc error sample，以及 LessLogger 只打印 1 次
+# - slow.log 是否出现 spec6 logx/logc slow path

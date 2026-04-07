@@ -26,6 +26,9 @@ const (
 	OrderCenter_GetOrder_FullMethodName      = "/ordercenter.OrderCenter/GetOrder"
 	OrderCenter_GetUserOrders_FullMethodName = "/ordercenter.OrderCenter/GetUserOrders"
 	OrderCenter_Ping_FullMethodName          = "/ordercenter.OrderCenter/Ping"
+	OrderCenter_GetInstance_FullMethodName   = "/ordercenter.OrderCenter/GetInstance"
+	OrderCenter_Sleep_FullMethodName         = "/ordercenter.OrderCenter/Sleep"
+	OrderCenter_Fail_FullMethodName          = "/ordercenter.OrderCenter/Fail"
 	OrderCenter_SendMessage_FullMethodName   = "/ordercenter.OrderCenter/SendMessage"
 	OrderCenter_GetMessage_FullMethodName    = "/ordercenter.OrderCenter/GetMessage"
 	OrderCenter_PushMessage_FullMethodName   = "/ordercenter.OrderCenter/PushMessage"
@@ -43,6 +46,12 @@ type OrderCenterClient interface {
 	GetUserOrders(ctx context.Context, in *GetUserOrdersReq, opts ...grpc.CallOption) (*GetUserOrdersResp, error)
 	// 健康检查
 	Ping(ctx context.Context, in *Request, opts ...grpc.CallOption) (*Response, error)
+	// 返回当前实例信息，用于负载均衡观测
+	GetInstance(ctx context.Context, in *GetInstanceReq, opts ...grpc.CallOption) (*GetInstanceResp, error)
+	// 人为慢接口，用于超时演示
+	Sleep(ctx context.Context, in *SleepReq, opts ...grpc.CallOption) (*SleepResp, error)
+	// 人为失败接口，用于熔断/降级演示
+	Fail(ctx context.Context, in *FailReq, opts ...grpc.CallOption) (*FailResp, error)
 	// 定义客户端流式 rpc stream 是 Protocol Buffers 中用于定义流式 RPC 调用的关键字，表示数据可以以流的形式发送或接收，实现客户端流、服务端流或双向流式通信。
 	SendMessage(ctx context.Context, opts ...grpc.CallOption) (grpc.ClientStreamingClient[SendMessageReq, SendMessageResp], error)
 	// 定义服务端流式 rpc
@@ -83,6 +92,36 @@ func (c *orderCenterClient) Ping(ctx context.Context, in *Request, opts ...grpc.
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(Response)
 	err := c.cc.Invoke(ctx, OrderCenter_Ping_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *orderCenterClient) GetInstance(ctx context.Context, in *GetInstanceReq, opts ...grpc.CallOption) (*GetInstanceResp, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(GetInstanceResp)
+	err := c.cc.Invoke(ctx, OrderCenter_GetInstance_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *orderCenterClient) Sleep(ctx context.Context, in *SleepReq, opts ...grpc.CallOption) (*SleepResp, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(SleepResp)
+	err := c.cc.Invoke(ctx, OrderCenter_Sleep_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *orderCenterClient) Fail(ctx context.Context, in *FailReq, opts ...grpc.CallOption) (*FailResp, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(FailResp)
+	err := c.cc.Invoke(ctx, OrderCenter_Fail_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -146,6 +185,12 @@ type OrderCenterServer interface {
 	GetUserOrders(context.Context, *GetUserOrdersReq) (*GetUserOrdersResp, error)
 	// 健康检查
 	Ping(context.Context, *Request) (*Response, error)
+	// 返回当前实例信息，用于负载均衡观测
+	GetInstance(context.Context, *GetInstanceReq) (*GetInstanceResp, error)
+	// 人为慢接口，用于超时演示
+	Sleep(context.Context, *SleepReq) (*SleepResp, error)
+	// 人为失败接口，用于熔断/降级演示
+	Fail(context.Context, *FailReq) (*FailResp, error)
 	// 定义客户端流式 rpc stream 是 Protocol Buffers 中用于定义流式 RPC 调用的关键字，表示数据可以以流的形式发送或接收，实现客户端流、服务端流或双向流式通信。
 	SendMessage(grpc.ClientStreamingServer[SendMessageReq, SendMessageResp]) error
 	// 定义服务端流式 rpc
@@ -170,6 +215,15 @@ func (UnimplementedOrderCenterServer) GetUserOrders(context.Context, *GetUserOrd
 }
 func (UnimplementedOrderCenterServer) Ping(context.Context, *Request) (*Response, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method Ping not implemented")
+}
+func (UnimplementedOrderCenterServer) GetInstance(context.Context, *GetInstanceReq) (*GetInstanceResp, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method GetInstance not implemented")
+}
+func (UnimplementedOrderCenterServer) Sleep(context.Context, *SleepReq) (*SleepResp, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method Sleep not implemented")
+}
+func (UnimplementedOrderCenterServer) Fail(context.Context, *FailReq) (*FailResp, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method Fail not implemented")
 }
 func (UnimplementedOrderCenterServer) SendMessage(grpc.ClientStreamingServer[SendMessageReq, SendMessageResp]) error {
 	return status.Errorf(codes.Unimplemented, "method SendMessage not implemented")
@@ -255,6 +309,60 @@ func _OrderCenter_Ping_Handler(srv interface{}, ctx context.Context, dec func(in
 	return interceptor(ctx, in, info, handler)
 }
 
+func _OrderCenter_GetInstance_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetInstanceReq)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(OrderCenterServer).GetInstance(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: OrderCenter_GetInstance_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(OrderCenterServer).GetInstance(ctx, req.(*GetInstanceReq))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _OrderCenter_Sleep_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(SleepReq)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(OrderCenterServer).Sleep(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: OrderCenter_Sleep_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(OrderCenterServer).Sleep(ctx, req.(*SleepReq))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _OrderCenter_Fail_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(FailReq)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(OrderCenterServer).Fail(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: OrderCenter_Fail_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(OrderCenterServer).Fail(ctx, req.(*FailReq))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _OrderCenter_SendMessage_Handler(srv interface{}, stream grpc.ServerStream) error {
 	return srv.(OrderCenterServer).SendMessage(&grpc.GenericServerStream[SendMessageReq, SendMessageResp]{ServerStream: stream})
 }
@@ -298,6 +406,18 @@ var OrderCenter_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "Ping",
 			Handler:    _OrderCenter_Ping_Handler,
+		},
+		{
+			MethodName: "GetInstance",
+			Handler:    _OrderCenter_GetInstance_Handler,
+		},
+		{
+			MethodName: "Sleep",
+			Handler:    _OrderCenter_Sleep_Handler,
+		},
+		{
+			MethodName: "Fail",
+			Handler:    _OrderCenter_Fail_Handler,
 		},
 	},
 	Streams: []grpc.StreamDesc{

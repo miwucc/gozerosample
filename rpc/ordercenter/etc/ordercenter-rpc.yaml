@@ -22,9 +22,22 @@ Etcd:
 #宽松的错误处理：在某些中间件或组件中，开发模式可能对非致命错误容忍度更高，或直接返回详细错误信息给客户端。
 #简单来说，就是为了让你在写代码和调试时能看到更多信息，更容易发现 Bug。
 Mode: dev
+# 实例名建议通过环境变量注入，避免在配置里写死：
+# 优先级：INSTANCE_NAME > POD_NAME > HOSTNAME > ListenOn
+# InstanceName: ""
 
 # 数据库连接
-DataSource: root:123456@tcp(localhost:3306)/gozerosample?charset=utf8&parseTime=true
+DataSource: root:123456@tcp(localhost:3306)/gozerosample?charset=utf8&parseTime=true&loc=Asia%2FShanghai&time_zone=%27%2B08:00%27
+
+# model 缓存配置（避免 model.NewOrderModel 空 CacheConf 启动失败）
+Cache:
+  - Host: 127.0.0.1:6379
+    Type: node
+    Pass: ""
+
+# Demo auth metadata check for spec4 custom interceptor.
+RpcAuth:
+  AccessSecret: "shared-access-secret-change-me"
 
 #打开开发诊断端口，用于k8s内部健康检查，这个是http检查端口
 DevServer:
@@ -86,4 +99,3 @@ DevServer:
 #      periodSeconds: 10
 #      failureThreshold: 3
 #  livenessProbe 用 DevServer HTTP 端口，readinessProbe 用 grpc_health_probe 探测 gRPC 端口。 两者职责不同，组合使用才是最完整的 RPC 服务健康检查方案。单独只查 HTTP 健康端口，在 gRPC 端口异常时 K8s 感知不到，流量仍会打进来造成调用失败。
-

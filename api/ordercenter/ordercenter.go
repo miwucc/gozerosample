@@ -7,6 +7,10 @@ import (
 	"context"
 	"flag"
 	"fmt"
+	"os"
+	"strings"
+	"time"
+
 	"github.com/zeromicro/go-zero/core/conf"
 	"github.com/zeromicro/go-zero/core/logc"
 	"github.com/zeromicro/go-zero/core/logx"
@@ -14,8 +18,6 @@ import (
 	"gozerosample/api/ordercenter/internal/config"
 	"gozerosample/api/ordercenter/internal/handler"
 	"gozerosample/api/ordercenter/internal/svc"
-	"os"
-	"time"
 )
 
 var configFile = flag.String("f", "etc/ordercenter-api.yaml", "the config file")
@@ -25,11 +27,16 @@ func main() {
 
 	var c config.Config
 	conf.MustLoad(*configFile, &c)
+	applyEnvOverrides(&c)
 
 	// config.go文件中的 rest.RestConf中引用了logx.conf,所以可以直接读取log的相关配置
 	// 设置日志配置，增加console打印，这样yaml配置里面配置文件打印，代码同时配置console打印
 	logx.MustSetup(c.RestConf.Log)
 	logx.AddWriter(logx.NewWriter(os.Stdout))
+	logx.AddGlobalFields(
+		logx.Field("service", c.Name),
+		logx.Field("listenOn", fmt.Sprintf("%s:%d", c.Host, c.Port)),
+	)
 
 	// 创建 REST 服务器实例，使用配置文件中定义的 REST 配置
 	server := rest.MustNewServer(c.RestConf)
@@ -108,5 +115,12 @@ func startLogTest() {
 				logx.Info(fmt.Sprintf("已打印 %d 条测试日志", i))
 			}
 		}
+	}
+}
+
+func applyEnvOverrides(c *config.Config) {
+	// K8s 发布时通过 Secret 注入 JWT 共享密钥，避免出现在 ConfigMap 明文中。
+	if v := strings.TrimSpace(os.Getenv("ACCESS_SECRET")); v != "" {
+		c.Auth.AccessSecret = v
 	}
 }

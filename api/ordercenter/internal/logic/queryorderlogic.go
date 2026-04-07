@@ -5,14 +5,14 @@ package logic
 
 import (
 	"context"
+	"errors"
 	"fmt"
-	//"time"
-
-	"gozerosample/model"
-	"gozerosample/api/ordercenter/internal/svc"
-	"gozerosample/api/ordercenter/internal/types"
 
 	"github.com/zeromicro/go-zero/core/logx"
+	"github.com/zeromicro/go-zero/core/stores/sqlc"
+	"github.com/zeromicro/go-zero/core/stores/sqlx"
+	"gozerosample/api/ordercenter/internal/svc"
+	"gozerosample/api/ordercenter/internal/types"
 )
 
 type QueryOrderLogic struct {
@@ -30,61 +30,35 @@ func NewQueryOrderLogic(ctx context.Context, svcCtx *svc.ServiceContext) *QueryO
 }
 
 func (l *QueryOrderLogic) QueryOrder(req *types.GetOrderReq) (resp *types.GetOrderResp, err error) {
-	// todo: add your logic here and delete this line
-
-	//return l.svcCtx..GetUser(l.ctx, id)
-
-	//mock代码暂时注释掉
-	//if req.Id == 123 {
-	//	return &types.GetOrderResp{
-	//		Order: types.OrderInfo{
-	//			Id:        req.Id,
-	//			UserId:    1001,
-	//			ProductId: 2001,
-	//			Quantity:  2,
-	//			Status:    "created",
-	//			CreatedAt: time.Now().Format("2006-01-02 15:04:05"),
-	//		},
-	//	}, nil
-	//} else {
-	//	return nil, nil
-	//}
-
-	//下面改为通过id从数据库中查询订单信息
-
-	// 参数验证
-	if req == nil {
-		return nil, fmt.Errorf("request cannot be nil")
-	}
-
 	if req.Id <= 0 {
 		return nil, fmt.Errorf("invalid order id: %d", req.Id)
 	}
 
-	// ✅ 使用缓存层查询订单（自动处理缓存逻辑）
-	// 流程：先查缓存 -> 未命中则查数据库 -> 自动回填缓存
-	order, err := l.svcCtx.OrderCache.GetOrder(l.ctx, req.Id)
+	// ─── 使用 sqlc.CachedConn 主键缓存 ───────────────────────────
+	//
+	// ✅ 直接调用 OrderModel.FindOne，框架自动处理 Redis 缓存：
+	//   流程：读 Redis → 命中直接返回 → 未命中走 SingleFlight 查 DB → 回填 Redis
+	//   缓存 key：cache:gozerosample:order:id:{id}
+	//   TTL：由 config.Cache 中 WithExpiry 控制（默认 7×24h）
+	// 显式标记读副本：走 go-zero 官方读写分离路由。
+	readCtx := sqlx.WithReadReplica(l.ctx)
+	order, err := l.svcCtx.OrderModel.FindOne(readCtx, req.Id)
 	if err != nil {
-		if err == model.ErrNotFound {
-			return nil, fmt.Errorf("order not found with id: %d", req.Id)
+		if errors.Is(err, sqlc.ErrNotFound) {
+			return nil, fmt.Errorf("order not found: %d", req.Id)
 		}
-		l.Logger.Errorf("Failed to query order from cache: %v", err)
 		return nil, err
 	}
 
-	// 构造响应
-	resp = &types.GetOrderResp{
+	return &types.GetOrderResp{
 		Order: types.OrderInfo{
 			Id:        order.Id,
+			OrderCode: order.OrderCode,
 			UserId:    order.UserId,
 			ProductId: order.ProductId,
 			Quantity:  int(order.Quantity),
 			Status:    order.Status,
 			CreatedAt: order.CreatedAt.Format("2006-01-02 15:04:05"),
 		},
-	}
-
-	l.Logger.Infof("Successfully queried order with ID: %d (with cache)", order.Id)
-	return resp, nil
-
+	}, nil
 }

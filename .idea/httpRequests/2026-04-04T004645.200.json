@@ -1,0 +1,13 @@
+{
+  "taskId": "task-1775234798703477000-5-19",
+  "taskType": "delay.check",
+  "status": "scheduled",
+  "lastAttempt": 0,
+  "lastError": "",
+  "scheduledAt": "2033-05-18 11:33:20",
+  "updatedAt": "2026-04-04 00:46:38",
+  "history": [
+    "2026-04-04 00:46:38 | delay task scheduled by at",
+    "2026-04-04 00:46:38 | task queued, type=delay.check"
+  ]
+}

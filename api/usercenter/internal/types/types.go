@@ -11,6 +11,17 @@ type GetUserOrdersResponse struct {
 	Orders []OrderInfo `json:"orders"`
 }
 
+type LoginReq struct {
+	UserId int64 `json:"userId"`
+}
+
+type LoginResp struct {
+	Token         string `json:"token"`
+	ExpireAt      int64  `json:"expireAt"`
+	RefreshToken  string `json:"refreshToken"`
+	RefreshExpire int64  `json:"refreshExpire"`
+}
+
 type OrderInfo struct {
 	Id        int64  `json:"id"`
 	UserId    int64  `json:"userId"`
@@ -18,4 +29,159 @@ type OrderInfo struct {
 	Quantity  int32  `json:"quantity"`
 	Status    string `json:"status"`
 	CreatedAt string `json:"createdAt"`
+}
+
+type QueryUserReq struct {
+	Id int64 `path:"id"`
+}
+
+type QueryUserResp struct {
+	Id        int64  `json:"id"`
+	Username  string `json:"username"`
+	Email     string `json:"email"`
+	Status    string `json:"status"`
+	CreatedAt string `json:"createdAt"`
+	UpdatedAt string `json:"updatedAt"`
+}
+
+type RefreshTokenReq struct {
+	RefreshToken string `json:"refreshToken"`
+}
+
+type RefreshTokenResp struct {
+	Token    string `json:"token"`
+	ExpireAt int64  `json:"expireAt"`
+}
+
+type SnowflakeNextReq struct {
+	Count int64 `form:"count,optional"`
+}
+
+type SnowflakeNextResp struct {
+	Id        int64 `json:"id"`
+	WorkerId  int64 `json:"workerId"`
+	Timestamp int64 `json:"timestamp"`
+	Sequence  int64 `json:"sequence"`
+}
+
+type Spec5BreakerFallbackResp struct {
+	FallbackUsed bool   `json:"fallbackUsed"`
+	Message      string `json:"message"`
+	Source       string `json:"source"`
+}
+
+type Spec5BreakerRawResp struct {
+	Attempts        int64  `json:"attempts"`
+	Failed          int64  `json:"failed"`
+	BreakerRejected int64  `json:"breakerRejected"`
+	LastError       string `json:"lastError"`
+}
+
+type Spec5BreakerReq struct {
+	Reason string `form:"reason,optional"`
+	Repeat int64  `form:"repeat,optional"`
+}
+
+type Spec5HttpSleepReq struct {
+	SleepMs int64 `form:"sleepMs,optional"`
+}
+
+type Spec5HttpSleepResp struct {
+	SleptMs int64  `json:"sleptMs"`
+	Message string `json:"message"`
+}
+
+type Spec5LbHit struct {
+	Instance string `json:"instance"`
+	ListenOn string `json:"listenOn"`
+	Count    int64  `json:"count"`
+}
+
+type Spec5LbInstancesReq struct {
+	Times int64 `form:"times,optional"`
+}
+
+type Spec5LbInstancesResp struct {
+	Total    int64        `json:"total"`
+	Unique   int64        `json:"unique"`
+	Hits     []Spec5LbHit `json:"hits"`
+	Sequence []string     `json:"sequence"`
+}
+
+type Spec5LoadWorkReq struct {
+	SleepMs int64 `form:"sleepMs,optional"`
+}
+
+type Spec5LoadWorkResp struct {
+	SleptMs int64  `json:"sleptMs"`
+	Message string `json:"message"`
+}
+
+type Spec5RateLimitPeriodResp struct {
+	Message string `json:"message"`
+	NowUnix int64  `json:"nowUnix"`
+}
+
+type Spec5RateLimitTokenResp struct {
+	Message string `json:"message"`
+	NowUnix int64  `json:"nowUnix"`
+}
+
+type Spec5RpcTimeoutReq struct {
+	SleepMs   int64 `form:"sleepMs,optional"`
+	TimeoutMs int64 `form:"timeoutMs,optional"`
+}
+
+type Spec5RpcTimeoutResp struct {
+	SleepMs      int64  `json:"sleepMs"`
+	TimeoutMs    int64  `json:"timeoutMs"`
+	ElapsedMs    int64  `json:"elapsedMs"`
+	TimedOut     bool   `json:"timedOut"`
+	FallbackUsed bool   `json:"fallbackUsed"`
+	Instance     string `json:"instance"`
+	Message      string `json:"message"`
+}
+
+type Spec6LogDemoReq struct {
+	Name      string `form:"name,optional"`
+	Phone     string `form:"phone,optional"`
+	Email     string `form:"email,optional"`
+	Secret    string `form:"secret,optional"`
+	Repeat    int64  `form:"repeat,optional"`
+	SleepMs   int64  `form:"sleepMs,optional"`
+	EmitError bool   `form:"emitError,optional"`
+}
+
+type Spec6LogDemoResp struct {
+	Message     string `json:"message"`
+	UserId      int64  `json:"userId"`
+	MaskedPhone string `json:"maskedPhone"`
+	MaskedEmail string `json:"maskedEmail"`
+	Repeat      int64  `json:"repeat"`
+}
+
+type Spec8ObserveBusyReq struct {
+	CpuMs   int64 `form:"cpuMs,optional"`
+	AllocMb int64 `form:"allocMb,optional"`
+}
+
+type Spec8ObserveBusyResp struct {
+	Message      string `json:"message"`
+	CpuMs        int64  `json:"cpuMs"`
+	AllocMb      int64  `json:"allocMb"`
+	Iterations   int64  `json:"iterations"`
+	Checksum     uint64 `json:"checksum"`
+	AllocatedLen int    `json:"allocatedLen"`
+}
+
+type UserRegisterReq struct {
+	Username string `json:"username"`
+	Email    string `json:"email"`
+}
+
+type UserRegisterResp struct {
+	Id       int64  `json:"id"`
+	Username string `json:"username"`
+	Email    string `json:"email"`
+	Status   string `json:"status"`
 }

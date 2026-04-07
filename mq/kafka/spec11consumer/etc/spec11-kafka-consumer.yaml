@@ -1,0 +1,28 @@
+Main:
+  Name: spec11-kafka-main-consumer
+  Brokers:
+    - 127.0.0.1:29092
+  Group: spec11-order-created-group
+  Topic: spec11.order.created
+  Consumers: 1
+  Processors: 1
+  ForceCommit: true
+  Offset: first
+
+Dlq:
+  Name: spec11-kafka-dlq-consumer
+  Brokers:
+    - 127.0.0.1:29092
+  Group: spec11-order-created-dlq-group
+  Topic: spec11.order.created.dlq
+  Consumers: 1
+  Processors: 1
+  ForceCommit: true
+  Offset: first
+
+State:
+  Host: 127.0.0.1:6379
+  Type: node
+
+Retry:
+  MaxRetry: 3

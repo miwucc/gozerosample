@@ -1,0 +1,709 @@
+GET http://127.0.0.1:8890/api/usercenter/user/28/orders
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE3NzU1NTM1ODUsImlhdCI6MTc3NTQ2NzE4NSwidG9rZW5UeXBlIjoiYWNjZXNzIiwidXNlcklkIjoyOH0.iPX6-7gHUOoq95QCUrLLsfVDW2yV3-Kop1Cm7bhNxMs
+User-Agent: IntelliJ HTTP Client/GoLand 2025.1.7
+Accept-Encoding: br, deflate, gzip, x-gzip
+Accept: */*
+
+<> 2026-04-06T171954.200.json
+
+###
+
+GET http://127.0.0.1:8890/api/ordercenter/orders/32
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE3NzU1NTM1ODUsImlhdCI6MTc3NTQ2NzE4NSwidG9rZW5UeXBlIjoiYWNjZXNzIiwidXNlcklkIjoyOH0.iPX6-7gHUOoq95QCUrLLsfVDW2yV3-Kop1Cm7bhNxMs
+User-Agent: IntelliJ HTTP Client/GoLand 2025.1.7
+Accept-Encoding: br, deflate, gzip, x-gzip
+Accept: */*
+
+<> 2026-04-06T171952.200.json
+
+###
+
+POST http://127.0.0.1:8890/api/ordercenter/orders/create
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE3NzU1NTM1ODUsImlhdCI6MTc3NTQ2NzE4NSwidG9rZW5UeXBlIjoiYWNjZXNzIiwidXNlcklkIjoyOH0.iPX6-7gHUOoq95QCUrLLsfVDW2yV3-Kop1Cm7bhNxMs
+Content-Type: application/json
+Content-Length: 57
+User-Agent: IntelliJ HTTP Client/GoLand 2025.1.7
+Accept-Encoding: br, deflate, gzip, x-gzip
+Accept: */*
+
+{
+  "userId": 28,
+  "productId": 10001,
+  "quantity": 2
+}
+
+<> 2026-04-06T171950.200.json
+
+###
+
+GET http://127.0.0.1:8890/api/usercenter/users/28
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE3NzU1NTM1ODUsImlhdCI6MTc3NTQ2NzE4NSwidG9rZW5UeXBlIjoiYWNjZXNzIiwidXNlcklkIjoyOH0.iPX6-7gHUOoq95QCUrLLsfVDW2yV3-Kop1Cm7bhNxMs
+User-Agent: IntelliJ HTTP Client/GoLand 2025.1.7
+Accept-Encoding: br, deflate, gzip, x-gzip
+Accept: */*
+
+<> 2026-04-06T171948.200.json
+
+###
+
+POST http://127.0.0.1:8890/api/usercenter/auth/refresh
+Content-Type: application/json
+Content-Length: 197
+User-Agent: IntelliJ HTTP Client/GoLand 2025.1.7
+Accept-Encoding: br, deflate, gzip, x-gzip
+Accept: */*
+
+{
+  "refreshToken": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE3NzYwNzE5ODEsImlhdCI6MTc3NTQ2NzE4MSwidG9rZW5UeXBlIjoicmVmcmVzaCIsInVzZXJJZCI6Mjh9.twONfBZS6fCPgCTaDJleWSS7Olc3VyF8bROljf6h3oA"
+}
+
+<> 2026-04-06T171945.200.json
+
+###
+
+POST http://127.0.0.1:8890/api/usercenter/auth/login
+Content-Type: application/json
+Content-Length: 18
+User-Agent: IntelliJ HTTP Client/GoLand 2025.1.7
+Accept-Encoding: br, deflate, gzip, x-gzip
+Accept: */*
+
+{
+  "userId": 28
+}
+
+<> 2026-04-06T171941.200.json
+
+###
+
+POST http://127.0.0.1:8890/api/usercenter/users/register
+Content-Type: application/json
+Content-Length: 86
+User-Agent: IntelliJ HTTP Client/GoLand 2025.1.7
+Accept-Encoding: br, deflate, gzip, x-gzip
+Accept: */*
+
+{
+  "username": "spec14_user_1775467178",
+  "email": "spec14_1775467178@example.com"
+}
+
+<> 2026-04-06T171938.200.json
+
+###
+
+GET http://127.0.0.1:8888/tools/spec11/tasks/task-1775234798703477000-5-19
+User-Agent: IntelliJ HTTP Client/GoLand 2025.1.7
+Accept-Encoding: br, deflate, gzip, x-gzip
+Accept: */*
+
+<> 2026-04-04T004645.200.json
+
+###
+
+POST http://127.0.0.1:8888/tools/spec11/tasks/delay
+Content-Type: application/json
+Content-Length: 121
+User-Agent: IntelliJ HTTP Client/GoLand 2025.1.7
+Accept-Encoding: br, deflate, gzip, x-gzip
+Accept: */*
+
+{
+  "taskName": "check-order-timeout-at",
+  "payload": "delay-at-demo",
+  "executeAtUnix": 2000000000,
+  "failTimes": 0
+}
+
+<> 2026-04-04T004638.200.json
+
+###
+
+GET http://127.0.0.1:8888/tools/spec11/tasks/task-1775234736210111000-4-902
+User-Agent: IntelliJ HTTP Client/GoLand 2025.1.7
+Accept-Encoding: br, deflate, gzip, x-gzip
+Accept: */*
+
+<> 2026-04-04T004546.200.json
+
+###
+
+POST http://127.0.0.1:8888/tools/spec11/tasks/delay
+Content-Type: application/json
+Content-Length: 112
+User-Agent: IntelliJ HTTP Client/GoLand 2025.1.7
+Accept-Encoding: br, deflate, gzip, x-gzip
+Accept: */*
+
+{
+  "taskName": "check-order-timeout-retry",
+  "payload": "delay-retry",
+  "delaySeconds": 1,
+  "failTimes": 2
+}
+
+<> 2026-04-04T004536.200.json
+
+###
+
+GET http://127.0.0.1:8888/tools/spec11/tasks/task-1775234722765195000-3-426
+User-Agent: IntelliJ HTTP Client/GoLand 2025.1.7
+Accept-Encoding: br, deflate, gzip, x-gzip
+Accept: */*
+
+<> 2026-04-04T004530.200.json
+
+###
+
+POST http://127.0.0.1:8888/tools/spec11/tasks/delay
+Content-Type: application/json
+Content-Length: 105
+User-Agent: IntelliJ HTTP Client/GoLand 2025.1.7
+Accept-Encoding: br, deflate, gzip, x-gzip
+Accept: */*
+
+{
+  "taskName": "check-order-timeout",
+  "payload": "delay-demo",
+  "delaySeconds": 5,
+  "failTimes": 0
+}
+
+<> 2026-04-04T004522.200.json
+
+###
+
+GET http://127.0.0.1:8888/tools/spec11/kafka/events/evt-1775234553659164000-2-687
+User-Agent: IntelliJ HTTP Client/GoLand 2025.1.7
+Accept-Encoding: br, deflate, gzip, x-gzip
+Accept: */*
+
+<> 2026-04-04T004309.200.json
+
+###
+
+GET http://127.0.0.1:8888/tools/spec11/kafka/events/evt-1775234553659164000-2-687
+User-Agent: IntelliJ HTTP Client/GoLand 2025.1.7
+Accept-Encoding: br, deflate, gzip, x-gzip
+Accept: */*
+
+<> 2026-04-04T004243.200.json
+
+###
+
+POST http://127.0.0.1:8888/tools/spec11/kafka/publish
+Content-Type: application/json
+Content-Length: 73
+User-Agent: IntelliJ HTTP Client/GoLand 2025.1.7
+Accept-Encoding: br, deflate, gzip, x-gzip
+Accept: */*
+
+{
+  "userId": 1002,
+  "orderCode": "SPEC11-KAFKA-DLQ",
+  "failTimes": 9
+}
+
+<> 2026-04-04T004234.200.json
+
+###
+
+GET http://127.0.0.1:8888/tools/spec11/kafka/events/evt-1775234520430665000-1-250
+User-Agent: IntelliJ HTTP Client/GoLand 2025.1.7
+Accept-Encoding: br, deflate, gzip, x-gzip
+Accept: */*
+
+<> 2026-04-04T004213.200.json
+
+###
+
+GET http://127.0.0.1:8888/tools/spec11/kafka/events/evt-1775234520430665000-1-250
+User-Agent: IntelliJ HTTP Client/GoLand 2025.1.7
+Accept-Encoding: br, deflate, gzip, x-gzip
+Accept: */*
+
+<> 2026-04-04T004204.200.json
+
+###
+
+POST http://127.0.0.1:8888/tools/spec11/kafka/publish
+Content-Type: application/json
+Content-Length: 72
+User-Agent: IntelliJ HTTP Client/GoLand 2025.1.7
+Accept-Encoding: br, deflate, gzip, x-gzip
+Accept: */*
+
+{
+  "userId": 1001,
+  "orderCode": "SPEC11-KAFKA-OK",
+  "failTimes": 0
+}
+
+<> 2026-04-04T004201.200.json
+
+###
+
+GET http://127.0.0.1:8888/tools/spec11/kafka/events/evt-1775220671345503000-1-195
+User-Agent: IntelliJ HTTP Client/GoLand 2025.1.7
+Accept-Encoding: br, deflate, gzip, x-gzip
+Accept: */*
+
+<> 2026-04-03T205217.200.json
+
+###
+
+POST http://127.0.0.1:8888/tools/spec11/kafka/publish
+Content-Type: application/json
+Content-Length: 72
+User-Agent: IntelliJ HTTP Client/GoLand 2025.1.7
+Accept-Encoding: br, deflate, gzip, x-gzip
+Accept: */*
+
+{
+  "userId": 1001,
+  "orderCode": "SPEC11-KAFKA-OK",
+  "failTimes": 0
+}
+
+<> 2026-04-03T205112.200.json
+
+###
+
+POST http://127.0.0.1:8890/api/rpc/ordercenter/ping
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE3NzUyMzQ5MDEsImlhdCI6MTc3NTE0ODUwMSwidG9rZW5UeXBlIjoiYWNjZXNzIiwidXNlcklkIjoxfQ.SNZ95xdUeXQgzYHFUDfFGtCot0Ge_Hud5jCXeHmlr3Q
+Content-Length: 36
+User-Agent: IntelliJ HTTP Client/GoLand 2025.1.7
+Accept-Encoding: br, deflate, gzip, x-gzip
+Accept: */*
+
+{
+  "ping": "after-secret-restore"
+}
+
+<> 2026-04-03T004827.200.json
+
+###
+
+POST http://127.0.0.1:8890/api/usercenter/auth/login
+Content-Type: application/json
+Content-Length: 17
+User-Agent: IntelliJ HTTP Client/GoLand 2025.1.7
+Accept-Encoding: br, deflate, gzip, x-gzip
+Accept: */*
+
+{
+  "userId": 1
+}
+
+<> 2026-04-03T004821.200.json
+
+###
+
+POST http://127.0.0.1:8890/api/rpc/ordercenter/ping
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE3NzUyMzQ4NjEsImlhdCI6MTc3NTE0ODQ2MSwidG9rZW5UeXBlIjoiYWNjZXNzIiwidXNlcklkIjoxfQ.MHFLkjiKTtk4Mme6bbJbYZG4fch30TOj2ZnYQ6T1Ocs
+Content-Length: 39
+User-Agent: IntelliJ HTTP Client/GoLand 2025.1.7
+Accept-Encoding: br, deflate, gzip, x-gzip
+Accept: */*
+
+{
+  "ping": "after-bad-secret-change"
+}
+
+<> 2026-04-03T004743.401.txt
+
+###
+
+POST http://127.0.0.1:8890/api/usercenter/auth/login
+Content-Type: application/json
+Content-Length: 17
+User-Agent: IntelliJ HTTP Client/GoLand 2025.1.7
+Accept-Encoding: br, deflate, gzip, x-gzip
+Accept: */*
+
+{
+  "userId": 1
+}
+
+<> 2026-04-03T004741.200.json
+
+###
+
+POST http://127.0.0.1:8890/api/rpc/ordercenter/ping
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE3NzUyMzQ4MDAsImlhdCI6MTc3NTE0ODQwMCwidG9rZW5UeXBlIjoiYWNjZXNzIiwidXNlcklkIjoxfQ.KljUrmd1cJxPExsnBXAwgaelk4lahPjUqvuUWnSL9B4
+Content-Length: 36
+User-Agent: IntelliJ HTTP Client/GoLand 2025.1.7
+Accept-Encoding: br, deflate, gzip, x-gzip
+Accept: */*
+
+{
+  "ping": "before-secret-change"
+}
+
+<> 2026-04-03T004646.200.json
+
+###
+
+GET http://127.0.0.1:9095/healthz
+User-Agent: IntelliJ HTTP Client/GoLand 2025.1.7
+Accept-Encoding: br, deflate, gzip, x-gzip
+Accept: */*
+
+<> 2026-04-03T004642.200.txt
+
+###
+
+POST http://127.0.0.1:8890/api/rpc/ordercenter/ping
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE3NzUyMzQ4MDAsImlhdCI6MTc3NTE0ODQwMCwidG9rZW5UeXBlIjoiYWNjZXNzIiwidXNlcklkIjoxfQ.KljUrmd1cJxPExsnBXAwgaelk4lahPjUqvuUWnSL9B4
+Content-Length: 29
+User-Agent: IntelliJ HTTP Client/GoLand 2025.1.7
+Accept-Encoding: br, deflate, gzip, x-gzip
+Accept: */*
+
+{
+  "ping": "spec10-manual"
+}
+
+<> 2026-04-03T004641.200.json
+
+###
+
+POST http://127.0.0.1:8890/api/usercenter/auth/login
+Content-Type: application/json
+Content-Length: 17
+User-Agent: IntelliJ HTTP Client/GoLand 2025.1.7
+Accept-Encoding: br, deflate, gzip, x-gzip
+Accept: */*
+
+{
+  "userId": 1
+}
+
+<> 2026-04-03T004640.200.json
+
+###
+
+POST http://127.0.0.1:8890/api/rpc/ordercenter/ping
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE3NzUyMzQxMDEsImlhdCI6MTc3NTE0NzcwMSwidG9rZW5UeXBlIjoiYWNjZXNzIiwidXNlcklkIjoxfQ.-0gDXJ4bou6ohN3UAPTwaYIUfnH4EoR5-zXL75fbo3s
+Content-Length: 36
+User-Agent: IntelliJ HTTP Client/GoLand 2025.1.7
+Accept-Encoding: br, deflate, gzip, x-gzip
+Accept: */*
+
+{
+  "ping": "after-secret-restore"
+}
+
+<> 2026-04-03T003504.200.json
+
+###
+
+POST http://127.0.0.1:8890/api/usercenter/auth/login
+Content-Type: application/json
+Content-Length: 17
+User-Agent: IntelliJ HTTP Client/GoLand 2025.1.7
+Accept-Encoding: br, deflate, gzip, x-gzip
+Accept: */*
+
+{
+  "userId": 1
+}
+
+<> 2026-04-03T003501.200.json
+
+###
+
+POST http://127.0.0.1:8890/api/rpc/ordercenter/ping
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE3NzUyMzQwMzgsImlhdCI6MTc3NTE0NzYzOCwidG9rZW5UeXBlIjoiYWNjZXNzIiwidXNlcklkIjoxfQ.12IwkiFyCi01vICjDLyhwjZhIj8Gwlpq_zfukz938kE
+Content-Length: 39
+User-Agent: IntelliJ HTTP Client/GoLand 2025.1.7
+Accept-Encoding: br, deflate, gzip, x-gzip
+Accept: */*
+
+{
+  "ping": "after-bad-secret-change"
+}
+
+<> 2026-04-03T003400.401.txt
+
+###
+
+POST http://127.0.0.1:8890/api/usercenter/auth/login
+Content-Type: application/json
+Content-Length: 17
+User-Agent: IntelliJ HTTP Client/GoLand 2025.1.7
+Accept-Encoding: br, deflate, gzip, x-gzip
+Accept: */*
+
+{
+  "userId": 1
+}
+
+<> 2026-04-03T003358.200.json
+
+###
+
+POST http://127.0.0.1:8890/api/rpc/ordercenter/ping
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE3NzUyMzQwMDUsImlhdCI6MTc3NTE0NzYwNSwidG9rZW5UeXBlIjoiYWNjZXNzIiwidXNlcklkIjoxfQ.NdrsBxdihU4lKxn4E7YPLIVrHaj2MaVsFv1Xu-jD52I
+Content-Length: 36
+User-Agent: IntelliJ HTTP Client/GoLand 2025.1.7
+Accept-Encoding: br, deflate, gzip, x-gzip
+Accept: */*
+
+{
+  "ping": "before-secret-change"
+}
+
+<> 2026-04-03T003330.200.json
+
+###
+
+GET http://127.0.0.1:9095/healthz
+User-Agent: IntelliJ HTTP Client/GoLand 2025.1.7
+Accept-Encoding: br, deflate, gzip, x-gzip
+Accept: */*
+
+<> 2026-04-03T003329.200.txt
+
+###
+
+POST http://127.0.0.1:8890/api/rpc/ordercenter/ping
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE3NzUyMzQwMDUsImlhdCI6MTc3NTE0NzYwNSwidG9rZW5UeXBlIjoiYWNjZXNzIiwidXNlcklkIjoxfQ.NdrsBxdihU4lKxn4E7YPLIVrHaj2MaVsFv1Xu-jD52I
+Content-Length: 29
+User-Agent: IntelliJ HTTP Client/GoLand 2025.1.7
+Accept-Encoding: br, deflate, gzip, x-gzip
+Accept: */*
+
+{
+  "ping": "spec10-manual"
+}
+
+<> 2026-04-03T003327.200.json
+
+###
+
+POST http://127.0.0.1:8890/api/usercenter/auth/login
+Content-Type: application/json
+Content-Length: 17
+User-Agent: IntelliJ HTTP Client/GoLand 2025.1.7
+Accept-Encoding: br, deflate, gzip, x-gzip
+Accept: */*
+
+{
+  "userId": 1
+}
+
+<> 2026-04-03T003325.200.json
+
+###
+
+POST http://127.0.0.1:8890/api/rpc/ordercenter/ping
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE3NzUyMzI3NTYsImlhdCI6MTc3NTE0NjM1NiwidG9rZW5UeXBlIjoiYWNjZXNzIiwidXNlcklkIjoxfQ.6q9AxpXnudA3NbrdesoCQdQUQwFPRpWpwBpo29ECEU4
+Content-Length: 29
+User-Agent: IntelliJ HTTP Client/GoLand 2025.1.7
+Accept-Encoding: br, deflate, gzip, x-gzip
+Accept: */*
+
+{
+  "ping": "spec10-manual"
+}
+
+<> 2026-04-03T001238.401.txt
+
+###
+
+POST http://127.0.0.1:8890/api/usercenter/auth/login
+Content-Type: application/json
+Content-Length: 17
+User-Agent: IntelliJ HTTP Client/GoLand 2025.1.7
+Accept-Encoding: br, deflate, gzip, x-gzip
+Accept: */*
+
+{
+  "userId": 1
+}
+
+<> 2026-04-03T001236.200.json
+
+###
+
+POST http://127.0.0.1:8890/api/rpc/ordercenter/ping
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE3NzUyMzI3NTAsImlhdCI6MTc3NTE0NjM1MCwidG9rZW5UeXBlIjoiYWNjZXNzIiwidXNlcklkIjoxfQ.eEmws0wfSMUv9mj3Ur6nNGg3IXLxorp1lViIy4vjP-g
+Content-Length: 36
+User-Agent: IntelliJ HTTP Client/GoLand 2025.1.7
+Accept-Encoding: br, deflate, gzip, x-gzip
+Accept: */*
+
+{
+  "ping": "after-secret-restore"
+}
+
+<> 2026-04-03T001232.401.txt
+
+###
+
+POST http://127.0.0.1:8890/api/usercenter/auth/login
+Content-Type: application/json
+Content-Length: 17
+User-Agent: IntelliJ HTTP Client/GoLand 2025.1.7
+Accept-Encoding: br, deflate, gzip, x-gzip
+Accept: */*
+
+{
+  "userId": 1
+}
+
+<> 2026-04-03T001230.200.json
+
+###
+
+POST http://127.0.0.1:8890/api/rpc/ordercenter/ping
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE3NzUyMzI3MjMsImlhdCI6MTc3NTE0NjMyMywidG9rZW5UeXBlIjoiYWNjZXNzIiwidXNlcklkIjoxfQ.frSZPt8IqZgjYXX57zDD4b7doe-HXBBCSauGtYhwh_o
+Content-Length: 36
+User-Agent: IntelliJ HTTP Client/GoLand 2025.1.7
+Accept-Encoding: br, deflate, gzip, x-gzip
+Accept: */*
+
+{
+  "ping": "after-secret-restore"
+}
+
+<> 2026-04-03T001205.401.txt
+
+###
+
+POST http://127.0.0.1:8890/api/usercenter/auth/login
+Content-Type: application/json
+Content-Length: 17
+User-Agent: IntelliJ HTTP Client/GoLand 2025.1.7
+Accept-Encoding: br, deflate, gzip, x-gzip
+Accept: */*
+
+{
+  "userId": 1
+}
+
+<> 2026-04-03T001203.200.json
+
+###
+
+POST http://127.0.0.1:8890/api/rpc/ordercenter/ping
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE3NzUyMzI2MTAsImlhdCI6MTc3NTE0NjIxMCwidG9rZW5UeXBlIjoiYWNjZXNzIiwidXNlcklkIjoxfQ.0XcGyg0-td1DURj6_5IW3Ct5Zrb--DlKsArrloEUbTk
+Content-Length: 36
+User-Agent: IntelliJ HTTP Client/GoLand 2025.1.7
+Accept-Encoding: br, deflate, gzip, x-gzip
+Accept: */*
+
+{
+  "ping": "after-secret-restore"
+}
+
+<> 2026-04-03T001013.401.txt
+
+###
+
+POST http://127.0.0.1:8890/api/usercenter/auth/login
+Content-Type: application/json
+Content-Length: 17
+User-Agent: IntelliJ HTTP Client/GoLand 2025.1.7
+Accept-Encoding: br, deflate, gzip, x-gzip
+Accept: */*
+
+{
+  "userId": 1
+}
+
+<> 2026-04-03T001010.200.json
+
+###
+
+POST http://127.0.0.1:8890/api/rpc/ordercenter/ping
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE3NzUyMzI1NzQsImlhdCI6MTc3NTE0NjE3NCwidG9rZW5UeXBlIjoiYWNjZXNzIiwidXNlcklkIjoxfQ.KhXklwOsedQYw88aWB9xGPc-osG71dXs0Aco1tNICHg
+Content-Length: 36
+User-Agent: IntelliJ HTTP Client/GoLand 2025.1.7
+Accept-Encoding: br, deflate, gzip, x-gzip
+Accept: */*
+
+{
+  "ping": "after-secret-restore"
+}
+
+<> 2026-04-03T000936.401.txt
+
+###
+
+POST http://127.0.0.1:8890/api/usercenter/auth/login
+Content-Type: application/json
+Content-Length: 17
+User-Agent: IntelliJ HTTP Client/GoLand 2025.1.7
+Accept-Encoding: br, deflate, gzip, x-gzip
+Accept: */*
+
+{
+  "userId": 1
+}
+
+<> 2026-04-03T000934.200.json
+
+###
+
+POST http://127.0.0.1:8890/api/rpc/ordercenter/ping
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE3NzUyMzI1NjYsImlhdCI6MTc3NTE0NjE2NiwidG9rZW5UeXBlIjoiYWNjZXNzIiwidXNlcklkIjoxfQ.V6JyrUZEQGNCSbV1wYGQ6-U7lUz89vndYyLZ_LtMEGw
+Content-Length: 36
+User-Agent: IntelliJ HTTP Client/GoLand 2025.1.7
+Accept-Encoding: br, deflate, gzip, x-gzip
+Accept: */*
+
+{
+  "ping": "after-secret-restore"
+}
+
+<> 2026-04-03T000929.401.txt
+
+###
+
+POST http://127.0.0.1:8890/api/usercenter/auth/login
+Content-Type: application/json
+Content-Length: 17
+User-Agent: IntelliJ HTTP Client/GoLand 2025.1.7
+Accept-Encoding: br, deflate, gzip, x-gzip
+Accept: */*
+
+{
+  "userId": 1
+}
+
+<> 2026-04-03T000926.200.json
+
+###
+
+POST http://127.0.0.1:8890/api/rpc/ordercenter/ping
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE3NzUyMzI1MzAsImlhdCI6MTc3NTE0NjEzMCwidG9rZW5UeXBlIjoiYWNjZXNzIiwidXNlcklkIjoxfQ.Cwey1ARsGIgvrcg2Pt01VB3x0-Y6kYMHzvLVEDoitHI
+Content-Length: 39
+User-Agent: IntelliJ HTTP Client/GoLand 2025.1.7
+Accept-Encoding: br, deflate, gzip, x-gzip
+Accept: */*
+
+{
+  "ping": "after-bad-secret-change"
+}
+
+<> 2026-04-03T000904.401.txt
+
+###
+

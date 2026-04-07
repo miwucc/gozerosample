@@ -1,0 +1,98 @@
+Name: usercenter-api
+Host: 0.0.0.0
+Port: 8889
+Mode: dev
+Timeout: 3000
+
+DB:
+  DataSource: root:123456@tcp(localhost:3306)/gozerosample?charset=utf8&parseTime=true&loc=Asia%2FShanghai&time_zone=%27%2B08:00%27
+  Replicas:
+    - root:123456@tcp(localhost:3306)/gozerosample?charset=utf8&parseTime=true&loc=Asia%2FShanghai&time_zone=%27%2B08:00%27
+  Policy: round-robin
+
+Auth:
+  AccessSecret: "shared-access-secret-change-me"
+  AccessExpire: 86400
+  RefreshSecret: "shared-refresh-secret-change-me"
+  RefreshExpire: 604800
+
+IdGen:
+  Etcd:
+    Enabled: true
+    Endpoints:
+      - 127.0.0.1:2379
+    DialTimeoutMs: 3000
+    LeaseTTL: 30
+    Prefix: /gozerosample/idgen/snowflake/workers
+    WorkerIDBits: 10
+    SequenceBits: 12
+    EpochMs: 1704067200000
+
+OrderCenterRpc:
+  Etcd:
+    Hosts:
+      - 127.0.0.1:2379
+    Key: ordercenter.rpc
+    Timeout: 2000
+    KeepaliveTime: 20000
+  Middlewares:
+    Trace: true
+    Prometheus: true
+
+Log:
+  ServiceName: usercenter-api
+  Mode: file
+  Encoding: json
+  Path: ./logs/usercenter-api
+  Level: info
+  Rotation: daily
+  KeepDays: 7
+  MaxBackups: 10
+  Compress: true
+  Stat: true
+
+DevServer:
+  Enabled: true
+  Port: 9092
+  HealthPath: /healthz
+  MetricsPath: /metrics
+  EnableMetrics: true
+
+Telemetry:
+  Name: usercenter-api
+  Endpoint: 127.0.0.1:4318
+  Batcher: otlphttp
+  OtlpHttpPath: /v1/traces
+  OtlpHttpSecure: false
+  Sampler: 1.0
+
+Profiling:
+  Name: usercenter-api
+  ServerAddr: http://127.0.0.1:4040
+  CpuThreshold: 0
+  CheckInterval: 10s
+  ProfilingDuration: 2m
+  UploadRate: 15s
+  ProfileType:
+    CPU: true
+    Goroutines: true
+    Memory: true
+    Mutex: false
+    Block: false
+
+Spec5:
+  RateLimit:
+    Enabled: true
+    Debug: true
+    Redis:
+      Host: 127.0.0.1:6379
+      Type: node
+      Pass: ""
+    Token:
+      Rate: 5
+      Burst: 10
+      KeyPrefix: "spec5:rl:token:"
+    Period:
+      PeriodSeconds: 10
+      Quota: 5
+      KeyPrefix: "spec5:rl:period:"

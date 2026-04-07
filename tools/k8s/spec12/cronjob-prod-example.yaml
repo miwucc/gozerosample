@@ -1,0 +1,44 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: spec12-print-prod-example
+  namespace: spec12
+  labels:
+    app: spec12-job
+spec:
+  # 每 2 小时执行一次（生产示例）
+  schedule: "0 */2 * * *"
+  concurrencyPolicy: Forbid
+  startingDeadlineSeconds: 300
+  successfulJobsHistoryLimit: 5
+  failedJobsHistoryLimit: 5
+  # 教学示例默认挂起，避免误触发。
+  suspend: true
+  jobTemplate:
+    spec:
+      backoffLimit: 2
+      template:
+        metadata:
+          labels:
+            app: spec12-job
+        spec:
+          restartPolicy: Never
+          containers:
+            - name: spec12-job
+              image: spec12-job:dev
+              imagePullPolicy: IfNotPresent
+              env:
+                - name: POD_NAME
+                  valueFrom:
+                    fieldRef:
+                      fieldPath: metadata.name
+              command: ["/app/spec12-job"]
+              args:
+                - "-f"
+                - "/app/etc/spec12-job.yaml"
+                - "print-demo"
+                - "--job-name=spec12-cron-prod-example"
+                - "--shard-total=4"
+                - "--shard-index=0"
+                - "--sleep-seconds=2"
+

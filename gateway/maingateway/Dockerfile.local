@@ -1,0 +1,15 @@
+FROM gcr.io/distroless/base-debian12
+
+WORKDIR /app
+
+# 使用“宿主机先编译好的二进制”，避免镜像构建阶段依赖 golang builder 镜像。
+COPY .dist/main-gateway /app/main-gateway
+COPY gateway/maingateway/etc/main-gateway.docker.yaml /app/etc/main-gateway.yaml
+COPY gateway/maingateway/protosets /app/protosets
+
+USER 0
+
+EXPOSE 8890
+EXPOSE 9095
+
+CMD ["/app/main-gateway", "-f", "/app/etc/main-gateway.yaml"]
