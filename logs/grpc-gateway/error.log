@@ -1,2 +1,0 @@
-{"@timestamp":"2026-03-31T23:26:52.174+08:00","caller":"internal/rpclogger.go:30","content":"[transport]Client received GoAway with error code ENHANCE_YOUR_CALM and debug data equal to ASCII \"too_many_pings\".","level":"error"}
-{"@timestamp":"2026-03-31T23:30:22.727+08:00","caller":"internal/discovbuilder.go:35","content":"bad resolver state","level":"error"}
